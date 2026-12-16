@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Análise comparativa entre Henry Mosquera e Andrés Gómez com dados do DataFut via SuperVasco — Brasileirão Série A 2026.">
+<meta name="theme-color" content="#070d1c">
+<title>Mosquera x Gómez: a contratação do Vasco em dados</title>
+<style>
+  /* ============================================================
+     Design tokens
+     ============================================================ */
+  :root {
+    --bg:            #070d1c;
+    --bg-2:          #0b1428;
+    --surface:       rgba(255, 255, 255, 0.045);
+    --surface-2:     rgba(255, 255, 255, 0.075);
+    --border:        rgba(255, 255, 255, 0.10);
+    --text:          #eef3ff;
+    --text-muted:    #a7b4cf;
+    --text-dim:      #7d8bab;
+    --blue:          #3b82f6;
+    --blue-bright:   #69a6ff;
+    --blue-soft:     rgba(59, 130, 246, 0.16);
+    --violet:        #a78bfa;
+    --violet-soft:   rgba(167, 139, 250, 0.16);
+    --red:           #ef4444;
+    --red-soft:      rgba(239, 68, 68, 0.14);
+    --green:         #34d399;
+    --radius:        18px;
+    --radius-sm:     12px;
+    --shadow:        0 18px 45px rgba(0, 0, 0, 0.35);
+    --maxw:          1100px;
+    --font:          Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  /* ============================================================
+     Reset & base
+     ============================================================ */
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: var(--font);
+    color: var(--text);
+    background:
+      radial-gradient(1100px 620px at 12% -8%, rgba(59, 130, 246, 0.18), transparent 62%),
+      radial-gradient(900px 560px at 92% 4%, rgba(167, 139, 250, 0.13), transparent 60%),
+      linear-gradient(180deg, var(--bg-2) 0%, var(--bg) 55%);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, p, figure, blockquote { margin: 0; }
+  ul { margin: 0; padding: 0; list-style: none; }
+  a { color: var(--blue-bright); }
+
+  .wrap {
+    width: min(100% - 2.5rem, var(--maxw));
+    margin-inline: auto;
+  }
+
+  .section { padding-block: clamp(3rem, 7vw, 5.5rem); }
+  .section + .section { border-top: 1px solid rgba(255, 255, 255, 0.055); }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    font-size: .74rem;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--blue-bright);
+  }
+  .eyebrow::before {
+    content: "";
+    width: 22px;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+  }
+
+  .section-title {
+    font-size: clamp(1.6rem, 4.2vw, 2.35rem);
+    font-weight: 800;
+    letter-spacing: -.025em;
+    line-height: 1.18;
+    margin-top: .75rem;
+  }
+
+  .section-lead {
+    color: var(--text-muted);
+    max-width: 62ch;
+    margin-top: .85rem;
+    font-size: clamp(.95rem, 2vw, 1.05rem);
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    padding: .3rem .7rem;
+    border-radius: 999px;
+    font-size: .74rem;
+    font-weight: 700;
+    letter-spacing: .03em;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-muted);
+  }
+  .pill--data { color: var(--blue-bright); border-color: rgba(59, 130, 246, .35); background: var(--blue-soft); }
+
+  /* ============================================================
+     Hero
+     ============================================================ */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    padding-block: clamp(3.5rem, 10vw, 7rem) clamp(3rem, 7vw, 4.5rem);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(59,130,246,.65), rgba(167,139,250,.55), transparent);
+  }
+  .hero .wrap { position: relative; z-index: 1; }
+
+  .hero h1 {
+    font-size: clamp(2.1rem, 6.6vw, 4.05rem);
+    font-weight: 800;
+    line-height: 1.06;
+    letter-spacing: -.035em;
+    margin-top: 1.1rem;
+    max-width: 20ch;
+  }
+  .hero h1 .vs {
+    color: var(--text-dim);
+    font-weight: 500;
+    font-style: italic;
+    padding-inline: .12em;
+  }
+  .hero h1 .accent {
+    background: linear-gradient(100deg, var(--blue-bright), var(--violet));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .hero .subtitle {
+    margin-top: 1.4rem;
+    max-width: 63ch;
+    color: var(--text-muted);
+    font-size: clamp(1rem, 2.4vw, 1.18rem);
+  }
+  .hero .subtitle strong { color: var(--text); font-weight: 600; }
+  .hero-tags { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.8rem; }
+
+  /* ============================================================
+     Player cards
+     ============================================================ */
+  .cards-grid {
+    display: grid;
+    gap: 1.15rem;
+    grid-template-columns: 1fr;
+    margin-top: 2.2rem;
+  }
+  @media (min-width: 768px) {
+    .cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  .player-card {
+    position: relative;
+    overflow: hidden;
+    padding: 1.6rem 1.5rem 1.5rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    transition: transform .25s ease, border-color .25s ease;
+  }
+  .player-card:hover { transform: translateY(-4px); }
+  .player-card::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 4px;
+    background: var(--pc, var(--blue));
+  }
+  .player-card--mosquera { --pc: var(--blue); --pc-soft: var(--blue-soft); }
+  .player-card--gomez     { --pc: var(--violet); --pc-soft: var(--violet-soft); }
+
+  .pc-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+  .pc-name { font-size: 1.5rem; font-weight: 800; letter-spacing: -.02em; line-height: 1.1; }
+  .pc-role { color: var(--pc); font-weight: 700; font-size: .82rem; margin-top: .35rem; letter-spacing: .02em; }
+  .pc-badge {
+    flex: none;
+    width: 52px; height: 52px;
+    display: grid; place-items: center;
+    border-radius: 15px;
+    background: var(--pc-soft);
+    border: 1px solid var(--pc);
+    color: var(--pc);
+    font-weight: 800;
+    font-size: 1.05rem;
+  }
+  .pc-meta {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .75rem 1rem;
+    margin-top: 1.4rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border);
+  }
+  .pc-meta div span { display: block; }
+  .pc-label { font-size: .7rem; text-transform: uppercase; letter-spacing: .1em; color: var(--text-dim); font-weight: 700; }
+  .pc-value { font-size: .95rem; font-weight: 600; margin-top: .15rem; }
+  .pc-note {
+    margin-top: 1.25rem;
+    font-size: .85rem;
+    color: var(--text-muted);
+    padding: .75rem .9rem;
+    border-radius: var(--radius-sm);
+    background: var(--pc-soft);
+    border-left: 3px solid var(--pc);
+  }
+  .pc-note strong { color: var(--text); }
+
+  /* ============================================================
+     Highlight — dribble success
+     ============================================================ */
+  .highlight {
+    border-radius: var(--radius);
+    border: 1px solid rgba(59, 130, 246, .28);
+    background:
+      radial-gradient(700px 300px at 50% -20%, rgba(59,130,246,.14), transparent 70%),
+      var(--surface);
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    padding: clamp(1.4rem, 4vw, 2.5rem);
+    margin-top: 2.2rem;
+  }
+  .highlight-head { text-align: center; }
+  .highlight-head .kicker {
+    display: inline-block;
+    font-size: .72rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--blue-bright);
+    border: 1px solid rgba(59,130,246,.4);
+    background: var(--blue-soft);
+    padding: .35rem .8rem; border-radius: 999px;
+  }
+  .highlight-head h2 { font-size: clamp(1.5rem, 4.5vw, 2.2rem); font-weight: 800; letter-spacing: -.025em; margin-top: 1rem; }
+  .highlight-head p { color: var(--text-muted); margin-top: .6rem; font-size: .98rem; }
+
+  .donut-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin-top: 2.2rem;
+    align-items: center;
+  }
+  @media (min-width: 640px) {
+    .donut-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; }
+    .donut-vs { display: none; }
+  }
+  .donut-card {
+    display: flex; flex-direction: column; align-items: center; text-align: center;
+    padding: 1.2rem;
+    border-radius: var(--radius-sm);
+    background: rgba(255,255,255,.025);
+    border: 1px solid var(--border);
+  }
+  .donut { width: 172px; height: 172px; display: block; }
+  .donut text.pct { font-size: 2.05rem; font-weight: 800; fill: var(--text); }
+  .donut text.lbl { font-size: .62rem; font-weight: 700; fill: var(--text-dim); letter-spacing: .12em; }
+  .donut .track { stroke: var(--red-soft); }
+  .donut .value { stroke: var(--blue); stroke-linecap: round; transform: rotate(-90deg); transform-origin: 50% 50%; }
+  .donut-name { font-weight: 700; font-size: 1.05rem; margin-top: .9rem; }
+  .donut-sub { color: var(--text-dim); font-size: .8rem; margin-top: .15rem; }
+  .donut-vs { text-align: center; color: var(--text-dim); font-weight: 800; font-style: italic; }
+
+  .delta {
+    margin: 1.9rem auto 0;
+    max-width: 620px;
+    text-align: center;
+    padding: 1rem 1.2rem;
+    border-radius: var(--radius-sm);
+    background: linear-gradient(100deg, var(--blue-soft), var(--violet-soft));
+    border: 1px solid rgba(59,130,246,.3);
+  }
+  .delta strong { display: block; font-size: clamp(1.25rem, 3.5vw, 1.7rem); font-weight: 800; color: var(--text); }
+  .delta span { color: var(--text-muted); font-size: .88rem; }
+
+  .legend {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: .55rem 1.4rem;
+    margin-top: 1.5rem; font-size: .85rem; color: var(--text-muted);
+  }
+  .legend span { display: inline-flex; align-items: center; gap: .45rem; }
+  .swatch { width: 13px; height: 13px; border-radius: 4px; display: inline-block; }
+  .swatch--ok { background: var(--blue); }
+  .swatch--err { background: var(--red); }
+
+  /* ============================================================
+     Rankings
+     ============================================================ */
+  .rank-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem; }
+  .hint {
+    font-size: .82rem; color: var(--text-muted);
+    background: var(--surface); border: 1px solid var(--border);
+    padding: .5rem .85rem; border-radius: 999px;
+  }
+  .hint strong { color: var(--blue-bright); }
+
+  .rank-list { display: grid; gap: .8rem; margin-top: 2rem; }
+  .rank-row {
+    display: grid;
+    gap: .9rem;
+    padding: 1.1rem 1.2rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--surface);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+  @media (min-width: 860px) {
+    .rank-row { grid-template-columns: minmax(210px, 1.1fr) minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
+  }
+  .rank-metric { font-weight: 700; font-size: .98rem; }
+  .rank-metric small { display: block; color: var(--text-dim); font-weight: 500; font-size: .75rem; margin-top: .15rem; }
+
+  .rank-bars { display: grid; gap: .55rem; }
+  .rank-bar { display: grid; grid-template-columns: 74px 1fr 46px; align-items: center; gap: .6rem; }
+  .rank-who { font-size: .78rem; font-weight: 700; color: var(--text-muted); }
+  .rank-who--m { color: var(--blue-bright); }
+  .rank-who--g { color: var(--violet); }
+  .track-bar {
+    height: 10px; border-radius: 999px; background: rgba(255,255,255,.07); overflow: hidden;
+  }
+  .fill-bar {
+    height: 100%; border-radius: 999px;
+    animation: barGrow .95s cubic-bezier(.22,.9,.32,1) both;
+    transform-origin: left center;
+  }
+  .fill-bar--m { background: linear-gradient(90deg, var(--blue), var(--blue-bright)); }
+  .fill-bar--g { background: linear-gradient(90deg, var(--violet), #c4b5fd); }
+  .rank-pos {
+    font-variant-numeric: tabular-nums;
+    font-weight: 800; font-size: .9rem; text-align: right;
+  }
+  .rank-pos small { font-size: .7rem; font-weight: 600; color: var(--text-dim); }
+  @keyframes barGrow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+  /* ============================================================
+     Table
+     ============================================================ */
+  .table-wrap {
+    margin-top: 2rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  table { width: 100%; border-collapse: collapse; min-width: 600px; font-variant-numeric: tabular-nums; }
+  caption { text-align: left; padding: 1.1rem 1.2rem; color: var(--text-muted); font-size: .85rem; border-bottom: 1px solid var(--border); }
+  thead th {
+    text-align: right; padding: 1rem 1.2rem;
+    font-size: .76rem; text-transform: uppercase; letter-spacing: .08em;
+    color: var(--text-dim); background: rgba(255,255,255,.03);
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  thead th:first-child { text-align: left; }
+  thead th.col-m { color: var(--blue-bright); }
+  thead th.col-g { color: var(--violet); }
+  tbody th, tbody td { padding: .85rem 1.2rem; border-bottom: 1px solid rgba(255,255,255,.055); }
+  tbody th { text-align: left; font-weight: 600; color: var(--text); }
+  tbody td { text-align: right; font-weight: 700; }
+  tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+  tbody tr:hover { background: rgba(255,255,255,.035); }
+  .table-note { margin-top: .9rem; color: var(--text-dim); font-size: .82rem; }
+
+  /* ============================================================
+     Verdict
+     ============================================================ */
+  .verdict {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius);
+    border: 1px solid rgba(52, 211, 153, .3);
+    background:
+      radial-gradient(600px 280px at 100% 0%, rgba(52,211,153,.12), transparent 65%),
+      var(--surface);
+    box-shadow: var(--shadow);
+    padding: clamp(1.6rem, 4.5vw, 3rem);
+    text-align: center;
+  }
+  .verdict::before {
+    content: "";
+    position: absolute; inset: 0 0 auto 0; height: 4px;
+    background: linear-gradient(90deg, var(--blue), var(--green));
+  }
+  .verdict .stamp {
+    display: inline-block; color: var(--green);
+    font-size: .75rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase;
+    border: 1px solid rgba(52,211,153,.42); background: rgba(52,211,153,.1);
+    padding: .4rem .9rem; border-radius: 999px;
+  }
+  .verdict h2 {
+    font-size: clamp(2rem, 6vw, 3.4rem); font-weight: 800; letter-spacing: -.035em;
+    margin-top: 1rem;
+  }
+  .verdict .role {
+    display: block; color: var(--blue-bright); font-size: clamp(1rem, 2.6vw, 1.25rem);
+    font-weight: 700; margin-top: .2rem;
+  }
+  .verdict p { color: var(--text-muted); max-width: 70ch; margin: 1.3rem auto 0; font-size: clamp(.95rem, 2vw, 1.05rem); }
+  .verdict .narrative { text-align: left; margin-top: 1.8rem; display: grid; gap: .7rem; }
+  .verdict .narrative li {
+    display: grid; grid-template-columns: 22px 1fr; gap: .7rem; align-items: start;
+    color: var(--text-muted); font-size: .93rem;
+  }
+  .verdict .narrative li::before { content: "→"; color: var(--green); font-weight: 800; }
+
+  /* ============================================================
+     Footer
+     ============================================================ */
+  footer {
+    border-top: 1px solid rgba(255,255,255,.07);
+    padding-block: 2.2rem;
+    text-align: center;
+    color: var(--text-dim);
+    font-size: .85rem;
+  }
+  footer strong { color: var(--text-muted); font-weight: 600; }
+
+  /* ============================================================
+     Entrance animations — CSS only, always end visible
+     ============================================================ */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: none; }
+  }
+  .player-card, .highlight, .rank-row, .table-wrap, .verdict {
+    animation: fadeUp .6s cubic-bezier(.22,.9,.32,1) both;
+  }
+  .player-card:nth-child(2) { animation-delay: .12s; }
+  .rank-row:nth-child(2) { animation-delay: .07s; }
+  .rank-row:nth-child(3) { animation-delay: .14s; }
+  .rank-row:nth-child(4) { animation-delay: .21s; }
+  .rank-row:nth-child(5) { animation-delay: .28s; }
+  .rank-row:nth-child(6) { animation-delay: .35s; }
+  .rank-row:nth-child(7) { animation-delay: .42s; }
+  .delta { animation: fadeUp .6s ease .25s both; }
+
+  /* ============================================================
+     Reduced motion
+     ============================================================ */
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+  }
+
+  :focus-visible { outline: 3px solid var(--blue-bright); outline-offset: 3px; border-radius: 4px; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="pill pill--data">DataFut · Brasileirão Série A 2026</span>
+    <h1>Mosquera <span class="vs">x</span> <span class="accent">Gómez</span>: a contratação do Vasco em dados</h1>
+    <p class="subtitle">
+      O Vasco acertou a contratação do ponta colombiano <strong>Henry Mosquera</strong>, de 25 anos,
+      vindo do Red Bull Bragantino. O <strong>DataFut</strong> comparou seu perfil com o de
+      <strong>Andrés Gómez</strong>, atacante do Vasco, para responder: a contratação faz sentido?
+    </p>
+    <div class="hero-tags">
+      <span class="pill">📊 Análise per 90 min</span>
+      <span class="pill">⚽ Brasileirão 2026</span>
+      <span class="pill">🔵 Dribles certos · 🔴 errados</span>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- ================= JOGADORES ================= -->
+  <section class="section" id="jogadores" aria-labelledby="titulo-jogadores">
+    <div class="wrap">
+      <span class="eyebrow">Os comparados</span>
+      <h2 class="section-title" id="titulo-jogadores">Dois atacantes, dois momentos</h2>
+      <p class="section-lead">
+        Mosquera chega como reforço após se destacar em conduções e dribles pelo Bragantino; Gómez
+        é o atacante com mais minutagem e gols do Vasco na temporada.
+      </p>
+
+      <div class="cards-grid">
+        <article class="player-card player-card--mosquera" aria-labelledby="nome-mosquera">
+          <div class="pc-head">
+            <div>
+              <div class="pc-name" id="nome-mosquera">Henry Mosquera</div>
+              <div class="pc-role">PONTA · COLOMBIANO</div>
+            </div>
+            <div class="pc-badge" aria-hidden="true">HM</div>
+          </div>
+          <div class="pc-meta">
+            <div><span class="pc-label">Clube atual</span><span class="pc-value">Vasco da Gama</span></div>
+            <div><span class="pc-label">Idade</span><span class="pc-value">25 anos</span></div>
+            <div><span class="pc-label">Origem</span><span class="pc-value">Red Bull Bragantino</span></div>
+            <div><span class="pc-label">Situação</span><span class="pc-value">Novo contratado</span></div>
+          </div>
+          <p class="pc-note">
+            <strong>1°</strong> em dribles certos, dribles tentados e conduções para a área por 90 min.
+          </p>
+        </article>
+
+        <article class="player-card player-card--gomez" aria-labelledby="nome-gomez">
+          <div class="pc-head">
+            <div>
+              <div class="pc-name" id="nome-gomez">Andrés Gómez</div>
+              <div class="pc-role">ATACANTE</div>
+            </div>
+            <div class="pc-badge" aria-hidden="true">AG</div>
+          </div>
+          <div class="pc-meta">
+            <div><span class="pc-label">Clube</span><span class="pc-value">Vasco da Gama</span></div>
+            <div><span class="pc-label">Minutagem</span><span class="pc-value">2.593 min</span></div>
+            <div><span class="pc-label">Gols</span><span class="pc-value">5 gols</span></div>
+            <div><span class="pc-label">Titularidades</span><span class="pc-value">30 de 32 jogos</span></div>
+          </div>
+          <p class="pc-note">
+            <strong>4°</strong> em finalizações por 90 min — o melhor dos dois nesse fundamento.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= DESTAQUE DRIBLES ================= -->
+  <section class="section" id="dribles" aria-labelledby="titulo-dribles">
+    <div class="wrap">
+      <div class="highlight">
+        <div class="highlight-head">
+          <span class="kicker">O destaque da análise</span>
+          <h2 id="titulo-dribles">A taxa de acerto no drible</h2>
+          <p>É aqui que a diferença entre os dois é mais evidente — e onde o DataFut sustenta o veredito.</p>
+        </div>
+
+        <div class="donut-row">
+          <figure class="donut-card">
+            <svg class="donut" viewBox="0 0 160 160" role="img" aria-label="Henry Mosquera: 59,5% de acerto no drible">
+              <circle class="track" cx="80" cy="80" r="56" fill="none" stroke-width="14"></circle>
+              <circle class="value" cx="80" cy="80" r="56" fill="none" stroke-width="14"
+                      stroke-dasharray="351.86" stroke-dashoffset="351.86">
+                <animate attributeName="stroke-dashoffset" from="351.86" to="142.50" dur="1s" fill="freeze" calcMode="spline" keySplines="0.22 0.9 0.32 1" keyTimes="0;1"></animate>
+              </circle>
+              <text class="pct" x="80" y="78" text-anchor="middle">59,5%</text>
+              <text class="lbl" x="80" y="99" text-anchor="middle">ACERTO</text>
+            </svg>
+            <figcaption class="donut-name">Henry Mosquera</figcaption>
+            <div class="donut-sub">quase 6 em cada 10 dribles certos</div>
+          </figure>
+
+          <div class="donut-vs" aria-hidden="true">VS</div>
+
+          <figure class="donut-card donut-card--gomez">
+            <svg class="donut" viewBox="0 0 160 160" role="img" aria-label="Andrés Gómez: 35,7% de acerto no drible">
+              <circle class="track" cx="80" cy="80" r="56" fill="none" stroke-width="14"></circle>
+              <circle class="value" cx="80" cy="80" r="56" fill="none" stroke-width="14"
+                      stroke-dasharray="351.86" stroke-dashoffset="351.86">
+                <animate attributeName="stroke-dashoffset" from="351.86" to="226.24" dur="1s" fill="freeze" calcMode="spline" keySplines="0.22 0.9 0.32 1" keyTimes="0;1"></animate>
+              </circle>
+              <text class="pct" x="80" y="78" text-anchor="middle">35,7%</text>
+              <text class="lbl" x="80" y="99" text-anchor="middle">ACERTO</text>
+            </svg>
+            <figcaption class="donut-name">Andrés Gómez</figcaption>
+            <div class="donut-sub" aria-label="mais de 6 em cada 10 dribles não terminam em êxito">mais da metade dos dribles não vinga</div>
+          </figure>
+        </div>
+
+        <div class="delta">
+          <strong>+23,8 pontos percentuais de diferença</strong>
+          <span>Mosquera (59,5%) converte o drible com bastante mais eficiência que Gómez (35,7%).</span>
+        </div>
+
+        <div class="legend" aria-label="Legenda das cores dos dribles">
+          <span><i class="swatch swatch--ok" aria-hidden="true"></i> Dribles Certos</span>
+          <span><i class="swatch swatch--err" aria-hidden="true"></i> Dribles Errados</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= RANKINGS ================= -->
+  <section class="section" id="rankings" aria-labelledby="titulo-rankings">
+    <div class="wrap">
+      <div class="rank-head">
+        <div>
+          <span class="eyebrow">Per 90 minutos</span>
+          <h2 class="section-title" id="titulo-rankings">Rankings entre os jogadores avaliados</h2>
+        </div>
+        <span class="hint"><strong>Menor posição = melhor.</strong> Barra maior indica melhor colocação.</span>
+      </div>
+      <p class="section-lead">
+        Mosquera lidera os fundamentos de progressão e drible; Gómez aparece melhor apenas em finalizações.
+        A escala das barras é o inverso da posição — não é uma contagem de eventos.
+      </p>
+
+      <div class="rank-list">
+
+        <article class="rank-row" aria-label="Conduções progressivas por 90 minutos: Mosquera 2°, Gómez 6°">
+          <div class="rank-metric">Conduções progressivas p/90<small>Avanço com a bola</small></div>
+          <div class="rank-bars">
+            <div class="rank-bar"><span class="rank-who rank-who--m">Mosquera</span><div class="track-bar"><div class="fill-bar fill-bar--m" style="width:71%"></div></div><span class="rank-pos">2<small>°</small></span></div>
+            <div class="rank-bar"><span class="rank-who rank-who--g">Gómez</span><div class="track-bar"><div class="fill-bar fill-bar--g" style="width:41%"></div></div><span class="rank-pos">6<small>°</small></span></div>
+          </div>
+        </article>
+
+        <article class="rank-row" aria-label="Conduções para o terço final por 90 minutos: Mosquera 3°, Gómez 10°">
+          <div class="rank-metric">Conduções p/ terço final p/90<small>Chegada ao campo de ataque</small></div>
+          <div class="rank-bars">
+            <div class="rank-bar"><span class="rank-who rank-who--m">Mosquera</span><div class="track-bar"><div class="fill-bar fill-bar--m" style="width:58%"></div></div><span class="rank-pos">3<small>°</small></span></div>
+            <div class="rank-bar"><span class="rank-who rank-who--g">Gómez</span><div class="track-bar"><div class="fill-bar fill-bar--g" style="width:32%"></div></div><span class="rank-pos">10<small>°</small></span></div>
+          </div>
+        </article>
+
+        <article class="rank-row" aria-label="Conduções para a área por 90 minutos: Mosquera 1°, Gómez 2°">
+          <div class="rank-metric">Conduções para a área p/90<small>Progressão até a área adversária</small></div>
+          <div class="rank-bars">
+            <div class="rank-bar"><span class="rank-who rank-who--m">Mosquera</span><div class="track-bar"><div class="fill-bar fill-bar--m" style="width:100%"></div></div><span class="rank-pos">1<small>°</small></span></div>
+            <div class="rank-bar"><span class="rank-who rank-who--g">Gómez</span><div class="track-bar"><div class="fill-bar fill-bar--g" style="width:71%"></div></div><span class="rank-pos">2<small>°</small></span></div>
+          </div>
+        </article>
+
+        <article class="rank-row" aria-label="Dribles tentados por 90 minutos: Mosquera 1°, Gómez 2°">
+          <div class="rank-metric">Dribles tentados p/90<small>Volume de dribles</small></div>
+          <div class="rank-bars">
+            <div class="rank-bar"><span class="rank-who rank-who--m">Mosquera</span><div class="track-bar"><div class="fill-bar fill-bar--m" style="width:100%"></div></div><span class="rank-pos">1<small>°</small></span></div>
+            <div class="rank-bar"><span class="rank-who rank-who--g">Gómez</span><div class="track-bar"><div class="fill-bar fill-bar--g" style="width:71%"></div></div><span class="rank-pos">2<small>°</small></span></div>
+          </div>
+        </article>
+
+        <article class="rank-row" aria-label="Dribles certos por 90 minutos: Mosquera 1°, Gómez 5°">
+          <div class="rank-metric">Dribles certos p/90<small>Dribles concluídos com êxito</small></div>
+          <div class="rank-bars">
+            <div class="rank-bar"><span class="rank-who rank-who--m">Mosquera</span><div class="track-bar"><div class="fill-bar fill-bar--m" style="width:100%"></div></div><span class="rank-pos">1<small>°</small></span></div>
+            <div class="rank-bar"><span class="rank-who rank-who--g">Gómez</span><div class="track-bar"><div class="fill-bar fill-bar--g" style="width:45%"></div></div><span class="rank-pos">5<small>°</small></span></div>
+          </div>
+        </article>
+
+        <article class="rank-row" aria-label="Finalizações por 90 minutos: Gómez 4°, Mosquera 26°">
+          <div class="rank-metric">Finalizações p/90<small>Chutes a gol — melhor dos dois: Gómez</small></div>
+          <div class="rank-bars">
+            <div class="rank-bar"><span class="rank-who rank-who--m">Mosquera</span><div class="track-bar"><div class="fill-bar fill-bar--m" style="width:20%"></div></div><span class="rank-pos">26<small>°</small></span></div>
+            <div class="rank-bar"><span class="rank-who rank-who--g">Gómez</span><div class="track-bar"><div class="fill-bar fill-bar--g" style="width:50%"></div></div><span class="rank-pos">4<small>°</small></span></div>
+          </div>
+        </article>
+
+        <article class="rank-row" aria-label="Chances criadas: Mosquera 11°, Gómez 45°">
+          <div class="rank-metric">Chances criadas<small>Passes para finalização</small></div>
+          <div class="rank-bars">
+            <div class="rank-bar"><span class="rank-who rank-who--m">Mosquera</span><div class="track-bar"><div class="fill-bar fill-bar--m" style="width:30%"></div></div><span class="rank-pos">11<small>°</small></span></div>
+            <div class="rank-bar"><span class="rank-who rank-who--g">Gómez</span><div class="track-bar"><div class="fill-bar fill-bar--g" style="width:15%"></div></div><span class="rank-pos">45<small>°</small></span></div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TABELA ================= -->
+  <section class="section" id="tabela" aria-labelledby="titulo-tabela">
+    <div class="wrap">
+      <span class="eyebrow">Números da temporada</span>
+      <h2 class="section-title" id="titulo-tabela">Brasileirão Série A 2026 — totais</h2>
+      <p class="section-lead">Valores absolutos da temporada. Mosquera atuou pelo Bragantino antes da transferência ao Vasco.</p>
+
+      <div class="table-wrap">
+        <table>
+          <caption>Comparativo de números totais — Brasileirão Série A 2026</caption>
+          <thead>
+            <tr>
+              <th scope="col">Métrica</th>
+              <th scope="col" class="col-g">Andrés Gómez (Vasco)</th>
+              <th scope="col" class="col-m">Henry Mosquera (RB Bragantino)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Jogos</th><td>32</td><td>28</td></tr>
+            <tr><th scope="row">Titular</th><td>30</td><td>16</td></tr>
+            <tr><th scope="row">Reserva (entrou no decorrer)</th><td>2</td><td>12</td></tr>
+            <tr><th scope="row">Minutos em campo</th><td>2.593</td><td>1.595</td></tr>
+            <tr><th scope="row">Gols</th><td>5</td><td>2</td></tr>
+            <tr><th scope="row">Assistências</th><td>5</td><td>5</td></tr>
+            <tr><th scope="row">Cartões amarelos</th><td>10</td><td>5</td></tr>
+            <tr><th scope="row">Cartões vermelhos</th><td>0</td><td>0</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Ambos com aproveitamento de acerto nos alvos abaixo de 32%.</p>
+    </div>
+  </section>
+
+  <!-- ================= CONCLUSÃO ================= -->
+  <section class="section" id="conclusao" aria-labelledby="titulo-conclusao">
+    <div class="wrap">
+      <div class="verdict">
+        <span class="stamp">Veredito do DataFut</span>
+        <h2 id="titulo-conclusao">Boa contratação.</h2>
+        <span class="role">Perfil de jogador de rotação</span>
+        <p>
+          Mosquera é semelhante a Gómez na condução de bola, mas cria mais chances e é muito mais
+          eficiente no drible. Gómez finaliza mais e teve maior minutagem — porém os dois convertem
+          pouco o que geram. Para o Vasco, chega um ponta que soma em contextos específicos.
+        </p>
+        <ul class="narrative" aria-label="Pontos da análise">
+          <li>Semelhantes em condução de bola; Mosquera cria mais chances (11° vs 45°), Gómez finaliza mais (4° vs 26°), mas ambos convertem abaixo da média.</li>
+          <li>Mosquera alternou entre time titular e banco — 16 titularidades em 28 jogos —, perfil de rotação que ajuda em determinados contextos.</li>
+          <li>Gómez teve mais minutagem (2.593 min) e mais gols (5), enquanto Mosquera foi melhor nos dribles (59,5% de acerto).</li>
+          <li>Ambos com aproveitamento de acerto nos alvos abaixo de 32% — o ponto em que nenhum dos dois se destaca.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    Dados: <strong>DataFut via SuperVasco</strong> | Brasileirão Série A 2026
+  </div>
+</footer>
+
+</body>
+</html>
