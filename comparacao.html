@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Comparação per90 entre Henry Mosquera e Andrés Gómez — Brasileirão Série A 2026.">
+<meta name="theme-color" content="#070d1c">
+<link rel="icon" href="data:,">
+<title>Comparação per90 | Mosquera x Gómez</title>
+<style>
+  :root {
+    --bg: #070d1c;
+    --bg-2: #0b1428;
+    --surface: linear-gradient(180deg, rgba(20, 34, 64, .72), rgba(11, 20, 40, .58));
+    --surface-2: rgba(255, 255, 255, .06);
+    --border: rgba(148, 163, 184, .18);
+    --text: #eef3ff;
+    --text-muted: #b6c2d9;
+    --text-dim: #8b99b8;
+    --blue: #38bdf8;
+    --blue-bright: #7dd3fc;
+    --blue-soft: rgba(56, 189, 248, .14);
+    --violet: #a78bfa;
+    --violet-soft: rgba(167, 139, 250, .14);
+    --red: #fb7185;
+    --red-soft: rgba(251, 113, 133, .14);
+    --green: #34d399;
+    --amber: #fbbf24;
+    --radius: 20px;
+    --radius-sm: 14px;
+    --shadow: 0 22px 55px rgba(0, 0, 0, .38), inset 0 1px 0 rgba(255, 255, 255, .04);
+    --maxw: 1120px;
+    --font: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { max-width: 100%; scroll-behavior: smooth; }
+  body {
+    margin: 0; min-height: 100vh; overflow-x: clip;
+    font-family: var(--font); color: var(--text); line-height: 1.55;
+    background:
+      radial-gradient(1100px 620px at 10% -8%, rgba(56, 189, 248, 0.17), transparent 62%),
+      radial-gradient(950px 580px at 92% 2%, rgba(167, 139, 250, 0.14), transparent 60%),
+      linear-gradient(180deg, var(--bg-2) 0%, var(--bg) 55%);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, p, figure { margin: 0; }
+  ul { margin: 0; padding: 0; list-style: none; }
+  a { color: var(--blue-bright); }
+  ::selection { background: rgba(56, 189, 248, .3); }
+  :focus-visible { outline: 3px solid var(--blue-bright); outline-offset: 3px; border-radius: 4px; }
+  .wrap { width: min(100% - 2rem, var(--maxw)); margin-inline: auto; }
+  .section { padding-block: clamp(2.4rem, 5.5vw, 4rem); }
+  .section + .section {
+    background: linear-gradient(90deg, transparent, rgba(56, 189, 248, .35), rgba(167, 139, 250, .3), transparent) top / 100% 1px no-repeat;
+  }
+  section[id], footer[id] { scroll-margin-top: 85px; }
+  .skip-link {
+    position: absolute; left: -9999px; top: 0; z-index: 200;
+    padding: .7rem 1rem; border-radius: 0 0 var(--radius-sm) 0;
+    background: var(--blue); color: #04101f; font-weight: 800; text-decoration: none;
+  }
+  .skip-link:focus { left: 0; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: .5rem;
+    font-size: .74rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--blue-bright);
+  }
+  .eyebrow::before { content: ""; width: 22px; height: 2px; border-radius: 2px; background: currentColor; }
+  .section-title { font-size: clamp(1.6rem, 4.2vw, 2.35rem); font-weight: 800; letter-spacing: -.03em; line-height: 1.18; margin-top: .75rem; }
+  .section-lead { color: var(--text-muted); max-width: 66ch; margin-top: .85rem; font-size: clamp(.95rem, 2vw, 1.05rem); }
+
+  /* Header */
+  .site-top {
+    position: sticky; top: 0; z-index: 120;
+    background: rgba(7, 13, 28, .88);
+    border-bottom: 1px solid rgba(148, 163, 184, .16);
+    backdrop-filter: blur(18px) saturate(140%); -webkit-backdrop-filter: blur(18px) saturate(140%);
+  }
+  .site-header__inner {
+    display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between;
+    gap: .5rem .8rem; padding-block: .55rem;
+  }
+  .brand { display: inline-flex; align-items: center; gap: .6rem; color: var(--text); text-decoration: none; flex: none; }
+  .brand__mark {
+    display: grid; place-items: center; width: 32px; height: 32px; border-radius: 10px;
+    background: linear-gradient(135deg, rgba(56, 189, 248, .24), rgba(167, 139, 250, .24));
+    border: 1px solid rgba(56, 189, 248, .36); color: var(--blue-bright);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), 0 6px 16px rgba(56, 189, 248, .12);
+  }
+  .brand__text { display: grid; line-height: 1.1; }
+  .brand__text strong { font-size: .92rem; font-weight: 800; letter-spacing: -.01em; }
+  .brand__text small { font-size: .64rem; color: var(--text-dim); font-weight: 600; letter-spacing: .04em; }
+  .main-nav {
+    display: flex; align-items: center; gap: .4rem; overflow-x: auto; max-width: 100%;
+    min-width: 0; margin-left: auto; justify-content: flex-end;
+    padding-bottom: 2px; scrollbar-width: none;
+  }
+  .main-nav::-webkit-scrollbar { display: none; }
+  .nav-pill {
+    display: inline-flex; align-items: center; gap: .35rem; white-space: nowrap;
+    padding: .38rem .72rem; border-radius: 999px; text-decoration: none;
+    font-size: .78rem; font-weight: 700; color: var(--text-muted);
+    border: 1px solid rgba(148, 163, 184, .18); background: rgba(255, 255, 255, .04);
+    transition: color .2s ease, border-color .2s ease, background .2s ease;
+  }
+  .nav-pill:hover { color: var(--text); border-color: rgba(56, 189, 248, .45); }
+  .nav-pill[aria-current="page"] {
+    color: #04101f; background: linear-gradient(100deg, var(--blue), #7dd3fc);
+    border-color: transparent; box-shadow: 0 6px 16px rgba(56, 189, 248, .22);
+  }
+  @media (max-width: 520px) {
+    .brand__mark { width: 28px; height: 28px; border-radius: 9px; }
+    .brand__text strong { font-size: .84rem; }
+    .brand__text small { display: none; }
+    .nav-pill { padding: .33rem .58rem; font-size: .72rem; }
+  }
+
+  /* Hero */
+  .hero {
+    position: relative; overflow: hidden;
+    padding-block: clamp(2.1rem, 5.5vw, 4rem) clamp(1.9rem, 5vw, 3rem);
+    border-bottom: 1px solid rgba(255, 255, 255, .07);
+  }
+  .hero::after {
+    content: ""; position: absolute; inset: auto 0 0 0; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(56,189,248,.65), rgba(167,139,250,.55), transparent);
+  }
+  .hero h1 {
+    font-size: clamp(2rem, 5.8vw, 3.7rem); font-weight: 800; line-height: 1.06;
+    letter-spacing: -.035em; margin-top: .8rem; max-width: 22ch;
+  }
+  .hero h1 .vs { color: var(--text-dim); font-weight: 500; font-style: italic; padding-inline: .12em; }
+  .hero h1 .accent {
+    background: linear-gradient(100deg, var(--blue-bright), var(--violet));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .hero .subtitle { margin-top: 1.05rem; max-width: 68ch; color: var(--text-muted); font-size: clamp(.96rem, 2.2vw, 1.08rem); }
+  .hero .subtitle strong { color: var(--text); font-weight: 600; }
+  .hero-tags { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.25rem; }
+  .pill {
+    display: inline-flex; align-items: center; gap: .4rem; padding: .3rem .7rem; border-radius: 999px;
+    font-size: .74rem; font-weight: 700; letter-spacing: .03em;
+    border: 1px solid var(--border); background: rgba(255, 255, 255, .045); color: var(--text-muted);
+  }
+  .pill--data { color: var(--blue-bright); border-color: rgba(56, 189, 248, .35); background: var(--blue-soft); }
+  .pill--link { text-decoration: none; transition: color .2s ease, border-color .2s ease, background .2s ease; }
+  .pill--link:hover, .pill--link:focus-visible { color: var(--text); border-color: rgba(56, 189, 248, .45); background: var(--blue-soft); }
+  .quick-links { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-top: 1.1rem; }
+  .quick-links__label { font-size: .68rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--text-dim); }
+  .quick-link {
+    display: inline-flex; align-items: center; gap: .4rem; text-decoration: none;
+    padding: .42rem .82rem; border-radius: 999px; font-size: .8rem; font-weight: 700; color: var(--text);
+    border: 1px solid rgba(56, 189, 248, .3);
+    background: linear-gradient(120deg, rgba(56, 189, 248, .12), rgba(167, 139, 250, .09));
+    transition: transform .2s ease, border-color .2s ease, background .2s ease;
+  }
+  .quick-link:hover, .quick-link:focus-visible {
+    transform: translateY(-2px); border-color: rgba(56, 189, 248, .62);
+    background: linear-gradient(120deg, rgba(56, 189, 248, .22), rgba(167, 139, 250, .15));
+  }
+  @media (max-width: 520px) { .quick-link { font-size: .75rem; padding: .38rem .68rem; } }
+
+  /* KPI strip */
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(168px, 1fr)); gap: .85rem; margin-top: 1.8rem; }
+  .kpi-card {
+    padding: 1rem 1rem .95rem; border-radius: var(--radius-sm);
+    border: 1px solid var(--border); background: var(--surface); box-shadow: var(--shadow);
+    display: flex; flex-direction: column; gap: .35rem;
+  }
+  .kpi-label { font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--text-dim); }
+  .kpi-values { display: flex; align-items: baseline; gap: .4rem; flex-wrap: wrap; font-variant-numeric: tabular-nums; }
+  .kpi-val { font-size: 1.32rem; font-weight: 800; letter-spacing: -.02em; }
+  .kpi-val--m { color: var(--blue-bright); }
+  .kpi-val--g { color: var(--violet); }
+  .kpi-vs { color: var(--text-dim); font-weight: 700; font-size: .78rem; }
+  .kpi-sub { color: var(--text-dim); font-size: .74rem; }
+  .winner-badge {
+    align-self: flex-start; display: inline-flex; align-items: center; gap: .3rem;
+    padding: .18rem .55rem; border-radius: 999px; font-size: .68rem; font-weight: 800;
+    letter-spacing: .03em; border: 1px solid var(--border); color: var(--text-muted); background: rgba(255,255,255,.04);
+  }
+  .winner-badge--m { color: var(--blue-bright); border-color: rgba(56, 189, 248, .4); background: var(--blue-soft); }
+  .winner-badge--g { color: #c4b5fd; border-color: rgba(167, 139, 250, .42); background: var(--violet-soft); }
+  .winner-badge--tie { color: var(--amber); border-color: rgba(251, 191, 36, .4); background: rgba(251, 191, 36, .1); }
+
+  /* Controls */
+  .controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem; margin-top: 1.6rem; }
+  .chips { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .chip-btn {
+    appearance: none; cursor: pointer; font: inherit; font-size: .76rem; font-weight: 700;
+    padding: .42rem .78rem; border-radius: 999px; color: var(--text-muted);
+    border: 1px solid var(--border); background: rgba(255,255,255,.045);
+    transition: color .2s ease, border-color .2s ease, background .2s ease;
+  }
+  .chip-btn:hover { color: var(--text); border-color: rgba(56, 189, 248, .45); }
+  .chip-btn[aria-pressed="true"] {
+    color: #04101f; background: linear-gradient(100deg, var(--blue), #7dd3fc);
+    border-color: transparent; box-shadow: 0 5px 14px rgba(56, 189, 248, .22);
+  }
+  .segmented { display: inline-flex; border: 1px solid var(--border); border-radius: 999px; padding: .18rem; background: rgba(255,255,255,.04); }
+  .seg-btn {
+    appearance: none; cursor: pointer; font: inherit; font-size: .76rem; font-weight: 800;
+    padding: .36rem .72rem; border-radius: 999px; color: var(--text-muted); background: transparent; border: 0;
+  }
+  .seg-btn[aria-pressed="true"] { color: #04101f; background: linear-gradient(100deg, var(--blue-bright), var(--violet)); }
+
+  /* Table */
+  .table-wrap {
+    margin-top: 1rem; border-radius: var(--radius); border: 1px solid var(--border);
+    background: var(--surface); box-shadow: var(--shadow); overflow-x: auto; -webkit-overflow-scrolling: touch;
+  }
+  table { width: 100%; border-collapse: collapse; min-width: 760px; font-variant-numeric: tabular-nums; }
+  caption { text-align: left; padding: 1rem 1.1rem; color: var(--text-dim); font-size: .82rem; border-bottom: 1px solid var(--border); }
+  thead th {
+    text-align: right; padding: .85rem 1rem; font-size: .72rem; text-transform: uppercase; letter-spacing: .08em;
+    color: var(--text-dim); background: rgba(255,255,255,.03); border-bottom: 1px solid var(--border); white-space: nowrap;
+  }
+  thead th:first-child { text-align: left; }
+  thead th.col-m { color: var(--blue-bright); }
+  thead th.col-g { color: var(--violet); }
+  tbody th, tbody td { padding: .8rem 1rem; border-bottom: 1px solid rgba(255,255,255,.055); vertical-align: middle; }
+  tbody th { text-align: left; font-weight: 600; }
+  tbody td { text-align: right; font-weight: 700; }
+  tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+  tbody tr:hover { background: rgba(255,255,255,.035); }
+  .metric-name { display: block; font-size: .92rem; }
+  .metric-note { display: block; color: var(--text-dim); font-size: .72rem; font-weight: 500; margin-top: .12rem; max-width: 38ch; }
+  .cell-val { display: block; font-size: .95rem; }
+  .cell-val--m { color: var(--blue-bright); }
+  .cell-val--g { color: #c4b5fd; }
+  .cell-bar { display: block; height: 5px; border-radius: 999px; background: rgba(255,255,255,.07); overflow: hidden; margin-top: .3rem; }
+  .cell-bar > i { display: block; height: 100%; border-radius: 999px; }
+  .cell-bar--m > i { background: linear-gradient(90deg, var(--blue), var(--blue-bright)); }
+  .cell-bar--g > i { background: linear-gradient(90deg, var(--violet), #c4b5fd); }
+  .table-note { margin-top: .7rem; color: var(--text-dim); font-size: .8rem; }
+
+  /* Category diverging chart */
+  .chart-card {
+    margin-top: 1.7rem; padding: 1.3rem; border-radius: var(--radius);
+    border: 1px solid var(--border); background: var(--surface); box-shadow: var(--shadow);
+  }
+  .chart-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem; }
+  .chart-head h3 { font-size: 1.05rem; font-weight: 800; letter-spacing: -.01em; }
+  .chart-legend { display: flex; flex-wrap: wrap; gap: .5rem 1rem; color: var(--text-muted); font-size: .78rem; }
+  .chart-legend span { display: inline-flex; align-items: center; gap: .4rem; }
+  .swatch { width: 12px; height: 12px; border-radius: 4px; display: inline-block; }
+  .swatch--m { background: var(--blue); }
+  .swatch--g { background: var(--violet); }
+  .axis { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; margin: 1rem 0 .35rem; color: var(--text-dim); font-size: .68rem; font-weight: 700; letter-spacing: .08em; }
+  .axis span:nth-child(1) { text-align: left; }
+  .axis span:nth-child(2) { text-align: center; }
+  .axis span:nth-child(3) { text-align: right; }
+  .cat-rows { display: grid; gap: .85rem; }
+  .cat-row { display: grid; gap: .3rem; }
+  .cat-top { display: flex; align-items: baseline; justify-content: space-between; gap: .6rem; font-size: .84rem; }
+  .cat-top strong { font-weight: 700; }
+  .cat-top .cat-vals { font-variant-numeric: tabular-nums; font-weight: 800; font-size: .82rem; white-space: nowrap; }
+  .cat-vals .m { color: var(--blue-bright); }
+  .cat-vals .g { color: #c4b5fd; }
+  .cat-track {
+    position: relative; height: 18px; border-radius: 999px; overflow: hidden;
+    background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.06);
+  }
+  .cat-track::after {
+    content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 1px;
+    background: rgba(255,255,255,.4); transform: translateX(-.5px);
+  }
+  .cat-fill { position: absolute; top: 0; bottom: 0; display: block; }
+  .cat-fill--m { left: 0; background: linear-gradient(90deg, var(--blue), var(--blue-bright)); border-radius: 999px 0 0 999px; }
+  .cat-fill--g { right: 0; background: linear-gradient(90deg, #c4b5fd, var(--violet)); border-radius: 0 999px 999px 0; }
+
+  /* Info cards */
+  .cards-2 { display: grid; grid-template-columns: 1fr; gap: 1.1rem; margin-top: 1.8rem; }
+  @media (min-width: 860px) { .cards-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .info-card {
+    padding: 1.4rem; border-radius: var(--radius); border: 1px solid var(--border);
+    background: var(--surface); box-shadow: var(--shadow);
+  }
+  .info-card--verdict { border-color: rgba(52, 211, 153, .3); background: radial-gradient(600px 280px at 100% 0%, rgba(52,211,153,.1), transparent 65%), var(--surface); }
+  .info-card--sources { border-color: rgba(251, 191, 36, .28); }
+  .info-card h3 { font-size: clamp(1.18rem, 2.8vw, 1.45rem); font-weight: 800; letter-spacing: -.02em; margin-top: .55rem; }
+  .info-card p { color: var(--text-muted); margin-top: .65rem; font-size: .92rem; }
+  .info-card p strong { color: var(--text); font-weight: 600; }
+  .bullet-list { display: grid; gap: .55rem; margin-top: .9rem; }
+  .bullet-list li { display: grid; grid-template-columns: 14px 1fr; gap: .55rem; color: var(--text-muted); font-size: .9rem; }
+  .bullet-list li::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--blue); margin-top: .48rem; }
+  .info-card--verdict .bullet-list li::before { background: var(--green); }
+  .info-card--sources .bullet-list li::before { background: var(--amber); }
+  .source-table { width: 100%; min-width: 0; margin-top: .9rem; border-collapse: collapse; font-size: .82rem; }
+  .source-table th, .source-table td { text-align: left; padding: .5rem .55rem; border-bottom: 1px solid rgba(255,255,255,.07); }
+  .source-table th { color: var(--text-dim); font-size: .68rem; text-transform: uppercase; letter-spacing: .08em; }
+  .source-table td { color: var(--text-muted); }
+  .source-table td strong { color: var(--text); }
+  .source-table tr:last-child td { border-bottom: 0; }
+  .cards-2 .info-card { min-width: 0; }
+
+  /* CTA links */
+  .cta-row { display: grid; grid-template-columns: 1fr; gap: .85rem; margin-top: 1.8rem; }
+  @media (min-width: 760px) { .cta-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .cta-card {
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    padding: 1.1rem 1.25rem; border-radius: var(--radius); text-decoration: none; color: var(--text);
+    border: 1px solid rgba(56, 189, 248, .3);
+    background: radial-gradient(500px 200px at 100% 50%, rgba(167, 139, 250, .14), transparent 70%), linear-gradient(120deg, rgba(56, 189, 248, .10), rgba(167, 139, 250, .07));
+    box-shadow: var(--shadow); transition: transform .2s ease, border-color .2s ease;
+  }
+  .cta-card:hover { transform: translateY(-2px); border-color: rgba(56, 189, 248, .6); }
+  .cta-card strong { display: block; font-size: 1.02rem; font-weight: 800; letter-spacing: -.01em; }
+  .cta-card span.cta-sub { display: block; color: var(--text-muted); font-size: .8rem; margin-top: .2rem; }
+  .cta-card__arrow {
+    flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
+    background: linear-gradient(120deg, var(--blue), var(--violet)); color: #04101f; font-size: 1.2rem; font-weight: 800;
+  }
+
+  footer {
+    border-top: 1px solid rgba(255,255,255,.07); background: rgba(7, 13, 28, .5);
+    padding-block: 2.2rem; text-align: center; color: var(--text-dim); font-size: .85rem;
+  }
+  footer strong { color: var(--text-muted); font-weight: 600; }
+  .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem .9rem; margin-top: .6rem; }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  .hero .wrap, .kpi-card, .chart-card, .info-card, .cta-card { animation: fadeUp .55s cubic-bezier(.22,.9,.32,1) both; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+  }
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+<div class="site-top">
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <a class="brand" href="index.html" aria-label="Análises Brasileirão 2026 — página inicial">
+        <span class="brand__mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M12 7.2l4.3 3.1-1.6 5H9.3l-1.6-5L12 7.2z"></path>
+            <path d="M12 3.2v4M4.4 9.7l3.3.6M19.6 9.7l-3.3.6M6.9 18.1l2.4-2.8M17.1 18.1l-2.4-2.8M12 20.8v-5.5"></path>
+          </svg>
+        </span>
+        <span class="brand__text"><strong>Análises</strong><small>Brasileirão 2026</small></span>
+      </a>
+      <nav class="main-nav" aria-label="Navegação principal">
+        <a href="index.html" class="nav-pill">Visão geral</a>
+        <a href="mapas.html" class="nav-pill">Mapas &amp; densidade</a>
+        <a href="comparacao.html" class="nav-pill" aria-current="page">Comparação</a>
+        <a href="indice.html" class="nav-pill">Índice</a>
+      </nav>
+    </div>
+  </header>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="pill pill--data">Comparação normalizada por 90 minutos · Brasileirão Série A 2026</span>
+    <h1>Comparação <span class="accent">per90</span>: Mosquera <span class="vs">x</span> Gómez</h1>
+    <p class="subtitle">
+      Por 90 minutos, quem produz mais? <strong>Henry Mosquera</strong> (RB Bragantino) e
+      <strong>Andrés Gómez</strong> (Vasco) comparados em 20 métricas de criação, finalização,
+      condução, decisividade, defesa e disciplina — com totais e per90.
+    </p>
+    <div class="hero-tags">
+      <span class="pill">20 métricas</span>
+      <span class="pill">FotMob + DataFut</span>
+      <span class="pill">Base: 1.586 x 2.593 minutos</span>
+    </div>
+    <nav class="quick-links" aria-label="Atalhos para as páginas da análise">
+      <span class="quick-links__label">Ir para:</span>
+      <a class="quick-link" href="indice.html">Índice parametrizável</a>
+      <a class="quick-link" href="mapas.html#densidade">Mapas &amp; densidade</a>
+      <a class="quick-link" href="analise/relatorio.md" target="_blank" rel="noopener">Relatório completo</a>
+    </nav>
+  </div>
+</header>
+
+<main id="conteudo">
+
+  <section class="section" id="kpis" aria-labelledby="titulo-kpis">
+    <div class="wrap">
+      <span class="eyebrow">Painel rápido</span>
+      <h2 class="section-title" id="titulo-kpis">Seis números para abrir a conversa</h2>
+      <p class="section-lead">Valores por 90 minutos, exceto os minutos totais (contexto). Cada card aponta quem leva a métrica.</p>
+
+      <div class="kpi-grid" aria-label="Indicadores-chave por 90 minutos">
+        <article class="kpi-card">
+          <span class="kpi-label">G+A por 90</span>
+          <div class="kpi-values"><span class="kpi-val kpi-val--m">0,40</span><span class="kpi-vs">x</span><span class="kpi-val kpi-val--g">0,31</span></div>
+          <span class="winner-badge winner-badge--m">Mosquera</span>
+          <span class="kpi-sub">7 x 9 participações totais</span>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">xG + xA por 90</span>
+          <div class="kpi-values"><span class="kpi-val kpi-val--m">0,50</span><span class="kpi-vs">x</span><span class="kpi-val kpi-val--g">0,44</span></div>
+          <span class="winner-badge winner-badge--m">Mosquera</span>
+          <span class="kpi-sub">Envolvimento ofensivo</span>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">Chances criadas/90</span>
+          <div class="kpi-values"><span class="kpi-val kpi-val--m">2,50</span><span class="kpi-vs">x</span><span class="kpi-val kpi-val--g">1,53</span></div>
+          <span class="winner-badge winner-badge--m">Mosquera</span>
+          <span class="kpi-sub">44 x 44 totais</span>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">Dribles certos/90</span>
+          <div class="kpi-values"><span class="kpi-val kpi-val--m">5,39</span><span class="kpi-vs">x</span><span class="kpi-val kpi-val--g">2,29</span></div>
+          <span class="winner-badge winner-badge--m">Mosquera</span>
+          <span class="kpi-sub">66,4% x 40,5% de acerto</span>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">Finalizações/90</span>
+          <div class="kpi-values"><span class="kpi-val kpi-val--m">2,67</span><span class="kpi-vs">x</span><span class="kpi-val kpi-val--g">3,40</span></div>
+          <span class="winner-badge winner-badge--g">Gómez</span>
+          <span class="kpi-sub">47 x 98 finalizações totais</span>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">Minutos</span>
+          <div class="kpi-values"><span class="kpi-val kpi-val--m">1.586</span><span class="kpi-vs">x</span><span class="kpi-val kpi-val--g">2.593</span></div>
+          <span class="winner-badge winner-badge--tie">Contexto</span>
+          <span class="kpi-sub">28 x 32 jogos · 16 x 30 titular</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="tabela" aria-labelledby="titulo-tabela">
+    <div class="wrap">
+      <span class="eyebrow">Tabela comparativa</span>
+      <h2 class="section-title" id="titulo-tabela">Per90 e totais, métrica por métrica</h2>
+      <p class="section-lead">Filtre por categoria e alterne entre per90 e totais. A direção de cada métrica é respeitada (em rank e disciplina, menor é melhor).</p>
+
+      <div class="controls">
+        <div class="chips" role="group" aria-label="Filtrar métricas por categoria" id="category-filters"></div>
+        <div class="segmented" role="group" aria-label="Modo de exibição dos valores">
+          <button type="button" class="seg-btn" data-mode="per90" aria-pressed="true">Per90</button>
+          <button type="button" class="seg-btn" data-mode="totals" aria-pressed="false">Totais</button>
+        </div>
+      </div>
+
+      <div class="table-wrap" role="region" aria-labelledby="titulo-tabela" tabindex="0">
+        <table>
+          <caption id="table-caption">Métricas por 90 minutos — FotMob/DataFut · ordenadas por categoria</caption>
+          <thead>
+            <tr>
+              <th scope="col">Métrica</th>
+              <th scope="col" class="col-m">Henry Mosquera</th>
+              <th scope="col" class="col-g">Andrés Gómez</th>
+              <th scope="col">Vantagem</th>
+            </tr>
+          </thead>
+          <tbody id="metrics-body"></tbody>
+        </table>
+      </div>
+      <p class="table-note" id="table-note">Passe o cursor ou foque cada métrica para ver a fonte e a nota. Valores em pt-BR (vírgula decimal).</p>
+    </div>
+  </section>
+
+  <section class="section" id="perfil" aria-labelledby="titulo-perfil">
+    <div class="wrap">
+      <span class="eyebrow">Perfil por categoria</span>
+      <h2 class="section-title" id="titulo-perfil">Onde cada um se destaca</h2>
+      <p class="section-lead">Scores 0–100 relativos entre os dois jogadores, pelas médias das métricas de cada categoria (pesos padrão do índice).</p>
+
+      <div class="chart-card">
+        <div class="chart-head">
+          <h3>Scores padrão por categoria</h3>
+          <div class="chart-legend">
+            <span><i class="swatch swatch--m" aria-hidden="true"></i> Mosquera</span>
+            <span><i class="swatch swatch--g" aria-hidden="true"></i> Gómez</span>
+          </div>
+        </div>
+        <div class="axis" aria-hidden="true"><span>0</span><span>Escala 0–100 · centro 50</span><span>100</span></div>
+        <div class="cat-rows" id="cat-rows"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="decisivo" aria-labelledby="titulo-decisivo">
+    <div class="wrap">
+      <span class="eyebrow">Síntese</span>
+      <h2 class="section-title" id="titulo-decisivo">Quem é mais decisivo?</h2>
+
+      <div class="cards-2">
+        <article class="info-card info-card--verdict">
+          <span class="eyebrow">Leitura equilibrada</span>
+          <h3>Mosquera por minuto; Gómez por volume</h3>
+          <p>
+            <strong>Mosquera é mais decisivo por minuto</strong> em geração, condução e envolvimento ofensivo.
+            <strong>Gómez é mais finalizador</strong> e mais presente na área, com vantagem pequena em gols por 90,
+            sustentada por muito mais minutos.
+          </p>
+          <ul class="bullet-list">
+            <li>Mosquera lidera G+A/90 (0,40 x 0,31), xG+xA/90 (0,50 x 0,44), chances criadas/90 (2,50 x 1,53), grandes chances criadas/90 (0,45 x 0,31) e passes que quebram linhas/90 (3,63 x 3,02).</li>
+            <li>Mosquera domina condução e drible: 5,39 x 2,29 dribles certos/90, 66,4% x 40,5% de acerto, 53,1% x 39,8% nos duelos e 1º x 5º no DataFut em dribles certos p90.</li>
+            <li>Gómez finaliza mais (3,40 x 2,67/90; 98 x 47 totais), marca mais gols (0,17 x 0,11/90; 5 x 2) e pisa mais na área (6,56 x 4,71 toques/90; 189 x 83).</li>
+            <li>Ressalvas: minutos muito diferentes (1.586 x 2.593), amostra pequena de gols (2 x 5), ambos abaixo do xG e da conversão, e divergências entre DataFut e FotMob.</li>
+          </ul>
+        </article>
+
+        <article class="info-card info-card--sources">
+          <span class="eyebrow">Transparência</span>
+          <h3>Divergências entre fontes</h3>
+          <p>As bases não são idênticas. O índice e a tabela usam <strong>FotMob</strong> para totais, minutos e per90; os rankings e o mapa de dribles vêm do <strong>DataFut / WhoScored-Opta</strong>.</p>
+          <div class="table-wrap" style="margin-top:.9rem;border-radius:12px;">
+            <table class="source-table" aria-label="Divergências entre DataFut e FotMob">
+              <thead>
+                <tr><th scope="col">Métrica</th><th scope="col">DataFut</th><th scope="col">FotMob (base)</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Dribles certos</td><td>82 x 47 (59,5% x 35,7%)</td><td><strong>95 x 66 (66,4% x 40,5%)</strong></td></tr>
+                <tr><td>Assistências</td><td>5 x 5</td><td><strong>5 x 4</strong></td></tr>
+                <tr><td>Minutos</td><td>1.595 (Mosquera) x 1.586 (Gómez)</td><td><strong>1.586 x 2.593</strong></td></tr>
+                <tr><td>Mapa de dribles</td><td>Mosquera 80,4% corredor superior, 63,8% terço final; Gómez 58,8% superior, 16,3% central, 25,0% inferior</td><td>Sem mapa equivalente</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>O mapa de dribles é data-driven do DataFut (138 pontos de Mosquera, 160 de Gómez; coordenadas aproximadas por visão computacional). A direção das conclusões se mantém: Mosquera é mais eficiente no drible e mais criador por minuto; Gómez tem mais volume de finalização.</p>
+        </article>
+      </div>
+
+      <div class="cta-row">
+        <a class="cta-card" href="indice.html">
+          <span>
+            <strong>Índice parametrizável de decisividade</strong>
+            <span class="cta-sub">Ajuste os pesos das categorias e veja o resultado mudar ao vivo.</span>
+          </span>
+          <span class="cta-card__arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="cta-card" href="mapas.html#densidade">
+          <span>
+            <strong>Mapas &amp; densidade de drible</strong>
+            <span class="cta-sub">Heatmap interativo e comparativo lado a lado.</span>
+          </span>
+          <span class="cta-card__arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+      <p style="margin-top:1rem">
+        <a class="pill pill--link" href="analise/relatorio.md" target="_blank" rel="noopener">Abrir relatório completo (analise/relatorio.md) em nova aba →</a>
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<footer id="fontes">
+  <div class="wrap">
+    <p>
+      Fontes: <strong>FotMob</strong> — Brasileirão Série A 2026, acesso em 17/12/2026;
+      <strong>DataFut / @DataFutebol</strong> via <strong>WhoScored-Opta</strong> (16/12/2026).
+      Base de minutos: 1.586 (Mosquera) e 2.593 (Gómez).
+    </p>
+    <div class="footer-links">
+      <a href="index.html">Visão geral</a>
+      <a href="mapas.html#densidade">Mapas &amp; densidade</a>
+      <a href="indice.html">Índice</a>
+      <a href="analise/relatorio.md" target="_blank" rel="noopener">Relatório completo</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var DATA = {
+    minutes: { mosquera: 1586, gomez: 2593 },
+    categories: [
+      { id: "creation", label: "Criação", short: "Criação" },
+      { id: "finishing", label: "Finalização", short: "Finalização" },
+      { id: "conduction", label: "Condução e Drible", short: "Condução e Drible" },
+      { id: "decisiveness", label: "Decisividade e Envolvimento", short: "Decisividade" },
+      { id: "defense", label: "Defesa e Recuperação", short: "Defesa" },
+      { id: "discipline", label: "Disciplina", short: "Disciplina" }
+    ],
+    categoryScores: [
+      { id: "creation", label: "Criação", mosquera: 57.42, gomez: 42.58 },
+      { id: "finishing", label: "Finalização", mosquera: 46.87, gomez: 53.13 },
+      { id: "conduction", label: "Condução e Drible", mosquera: 69.10, gomez: 30.90 },
+      { id: "decisiveness", label: "Decisividade e Envolvimento", mosquera: 50.44, gomez: 49.56 },
+      { id: "defense", label: "Defesa e Recuperação", mosquera: 51.52, gomez: 48.48 },
+      { id: "discipline", label: "Disciplina", mosquera: 52.15, gomez: 47.85 }
+    ],
+    metrics: [
+      { id: "xa_p90", label: "xA por 90", category: "creation", unit: "per90", mosquera: 0.28, gomez: 0.24, direction: "higher", source: "FotMob", note: "Totais: 4,94 x 6,86", totalM: 4.94, totalG: 6.86 },
+      { id: "chances_created_p90", label: "Chances criadas por 90", category: "creation", unit: "per90", mosquera: 2.50, gomez: 1.53, direction: "higher", source: "FotMob", note: "Totais iguais: 44 x 44; DataFut ranqueia 11º x 45º", totalM: 44, totalG: 44 },
+      { id: "big_chances_created_p90", label: "Grandes chances criadas por 90", category: "creation", unit: "per90", mosquera: 0.45, gomez: 0.31, direction: "higher", source: "FotMob", note: "Totais: 8 x 9", totalM: 8, totalG: 9 },
+      { id: "line_breaking_passes_p90", label: "Passes que quebram linhas por 90", category: "creation", unit: "per90", mosquera: 3.63, gomez: 3.02, direction: "higher", source: "FotMob", note: "Totais: 64 x 87", totalM: 64, totalG: 87 },
+      { id: "goals_p90", label: "Gols por 90", category: "finishing", unit: "per90", mosquera: 0.11, gomez: 0.17, direction: "higher", source: "FotMob", note: "Totais: 2 x 5", totalM: 2, totalG: 5 },
+      { id: "xg_p90", label: "xG por 90", category: "finishing", unit: "per90", mosquera: 0.22, gomez: 0.20, direction: "higher", source: "FotMob", note: "Totais: 3,80 x 5,74; npxG igual ao xG para ambos", totalM: 3.80, totalG: 5.74 },
+      { id: "xgot_p90", label: "xGOT por 90", category: "finishing", unit: "per90", mosquera: 0.22, gomez: 0.25, direction: "higher", source: "FotMob", note: "Totais: 3,85 x 7,30", totalM: 3.85, totalG: 7.30 },
+      { id: "shots_p90", label: "Finalizações por 90", category: "finishing", unit: "per90", mosquera: 2.67, gomez: 3.40, direction: "higher", source: "FotMob", note: "Totais: 47 x 98; DataFut ranqueia 26º x 4º", totalM: 47, totalG: 98 },
+      { id: "on_target_pct", label: "Acerto no alvo (%)", category: "finishing", unit: "pct", mosquera: 31.91, gomez: 29.59, direction: "higher", source: "FotMob", note: "15/47 x 29/98; DataFut indica <32% para ambos", totalM: 31.91, totalG: 29.59 },
+      { id: "dribbles_completed_p90", label: "Dribles certos por 90", category: "conduction", unit: "per90", mosquera: 5.39, gomez: 2.29, direction: "higher", source: "FotMob", note: "Totais FotMob 95 x 66; DataFut registra 82 x 47 (divergência de fonte)", totalM: 95, totalG: 66 },
+      { id: "dribble_success_pct", label: "Acerto no drible (%)", category: "conduction", unit: "pct", mosquera: 66.40, gomez: 40.50, direction: "higher", source: "FotMob", note: "DataFut registra 59,5% x 35,7% (divergência de fonte)", totalM: 66.40, totalG: 40.50 },
+      { id: "progressive_carries_rank", label: "Rank de conduções progressivas por 90", category: "conduction", unit: "rank", mosquera: 2, gomez: 6, direction: "lower", source: "DataFut / WhoScored-Opta", note: "Ranking entre jogadores da base analisada; 2º x 6º (menor é melhor)", totalM: 2, totalG: 6 },
+      { id: "goal_contrib_p90", label: "Gols + assistências por 90", category: "decisiveness", unit: "per90", mosquera: 0.40, gomez: 0.31, direction: "higher", source: "FotMob", note: "7 x 9 participações diretas em 1.586 x 2.593 minutos", totalM: 7, totalG: 9 },
+      { id: "xg_xa_p90", label: "xG + xA por 90 (envolvimento ofensivo)", category: "decisiveness", unit: "per90", mosquera: 0.50, gomez: 0.44, direction: "higher", source: "FotMob", note: "Totais: 8,74 x 12,60", totalM: 8.74, totalG: 12.60 },
+      { id: "touches_box_p90", label: "Toques na área adversária por 90", category: "decisiveness", unit: "per90", mosquera: 4.71, gomez: 6.56, direction: "higher", source: "FotMob", note: "Totais: 83 x 189", totalM: 83, totalG: 189 },
+      { id: "recoveries_p90", label: "Recuperações por 90", category: "defense", unit: "per90", mosquera: 5.28, gomez: 4.41, direction: "higher", source: "FotMob", note: "Totais: 93 x 127", totalM: 93, totalG: 127 },
+      { id: "recoveries_final_third_p90", label: "Recuperações no terço final por 90", category: "defense", unit: "per90", mosquera: 0.91, gomez: 1.21, direction: "higher", source: "FotMob", note: "Totais: 16 x 35", totalM: 16, totalG: 35 },
+      { id: "duels_won_pct", label: "Duelos vencidos (%)", category: "defense", unit: "pct", mosquera: 53.10, gomez: 39.80, direction: "higher", source: "FotMob", note: "136 x 171 duelos vencidos (53,1% x 39,8%)", totalM: 53.10, totalG: 39.80 },
+      { id: "yellow_cards_p90", label: "Amarelos por 90", category: "discipline", unit: "per90", mosquera: 0.28, gomez: 0.35, direction: "lower", source: "FotMob", note: "Totais: 5 x 10; ambos com 0 vermelhos (menor é melhor)", totalM: 5, totalG: 10 },
+      { id: "fouls_committed_p90", label: "Faltas cometidas por 90", category: "discipline", unit: "per90", mosquera: 1.42, gomez: 1.35, direction: "lower", source: "FotMob", note: "Totais: 25 x 39 (menor é melhor)", totalM: 25, totalG: 39 }
+    ]
+  };
+
+  var state = { category: "all", mode: "per90" };
+
+  function fmt(value, unit, mode) {
+    if (unit === "rank") return String(value) + "º";
+    if (unit === "pct") {
+      return value.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + "%";
+    }
+    if (mode === "totals") {
+      return value.toLocaleString("pt-BR", { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+    }
+    return value.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+
+  function winner(metric, mode) {
+    var m = mode === "totals" ? metric.totalM : metric.mosquera;
+    var g = mode === "totals" ? metric.totalG : metric.gomez;
+    if (m === g) return "tie";
+    if (metric.direction === "lower") return m < g ? "mosquera" : "gomez";
+    return m > g ? "mosquera" : "gomez";
+  }
+
+  function buildFilters() {
+    var host = document.getElementById("category-filters");
+    var items = [{ id: "all", label: "Todas" }].concat(DATA.categories.map(function (c) { return { id: c.id, label: c.short }; }));
+    host.innerHTML = "";
+    items.forEach(function (item) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "chip-btn";
+      btn.textContent = item.label;
+      btn.setAttribute("aria-pressed", state.category === item.id ? "true" : "false");
+      btn.addEventListener("click", function () {
+        state.category = item.id;
+        Array.prototype.forEach.call(host.querySelectorAll(".chip-btn"), function (b) {
+          b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+        });
+        renderTable();
+      });
+      host.appendChild(btn);
+    });
+  }
+
+  function renderTable() {
+    var body = document.getElementById("metrics-body");
+    var metrics = DATA.metrics.filter(function (m) { return state.category === "all" || m.category === state.category; });
+    body.innerHTML = "";
+    metrics.forEach(function (metric) {
+      var mVal = state.mode === "totals" ? metric.totalM : metric.mosquera;
+      var gVal = state.mode === "totals" ? metric.totalG : metric.gomez;
+      var max = Math.max(Math.abs(mVal), Math.abs(gVal), 1);
+      var mPct = Math.max(4, Math.round((Math.abs(mVal) / max) * 100));
+      var gPct = Math.max(4, Math.round((Math.abs(gVal) / max) * 100));
+      var w = winner(metric, state.mode);
+
+      var tr = document.createElement("tr");
+
+      var th = document.createElement("th");
+      th.scope = "row";
+      th.title = "Fonte: " + metric.source + " · " + metric.note + (metric.direction === "lower" ? " · menor é melhor" : "");
+      var name = document.createElement("span");
+      name.className = "metric-name";
+      name.textContent = metric.label;
+      var note = document.createElement("span");
+      note.className = "metric-note";
+      note.textContent = metric.source + " · " + metric.note;
+      th.appendChild(name);
+      th.appendChild(note);
+      tr.appendChild(th);
+
+      var tdM = document.createElement("td");
+      tdM.title = "Mosquera · fonte: " + metric.source + " · " + metric.note;
+      var valM = document.createElement("span");
+      valM.className = "cell-val cell-val--m";
+      valM.textContent = fmt(mVal, metric.unit, state.mode);
+      var barM = document.createElement("span");
+      barM.className = "cell-bar cell-bar--m";
+      var fillM = document.createElement("i");
+      fillM.style.width = mPct + "%";
+      barM.appendChild(fillM);
+      tdM.appendChild(valM);
+      tdM.appendChild(barM);
+      tr.appendChild(tdM);
+
+      var tdG = document.createElement("td");
+      tdG.title = "Gómez · fonte: " + metric.source + " · " + metric.note;
+      var valG = document.createElement("span");
+      valG.className = "cell-val cell-val--g";
+      valG.textContent = fmt(gVal, metric.unit, state.mode);
+      var barG = document.createElement("span");
+      barG.className = "cell-bar cell-bar--g";
+      var fillG = document.createElement("i");
+      fillG.style.width = gPct + "%";
+      barG.appendChild(fillG);
+      tdG.appendChild(valG);
+      tdG.appendChild(barG);
+      tr.appendChild(tdG);
+
+      var tdW = document.createElement("td");
+      var badge = document.createElement("span");
+      badge.className = "winner-badge " + (w === "mosquera" ? "winner-badge--m" : w === "gomez" ? "winner-badge--g" : "winner-badge--tie");
+      badge.textContent = w === "mosquera" ? "Mosquera" : w === "gomez" ? "Gómez" : "Empate";
+      if (w !== "tie") badge.textContent = "Vantagem: " + badge.textContent;
+      tdW.appendChild(badge);
+      tr.appendChild(tdW);
+
+      body.appendChild(tr);
+    });
+
+    document.getElementById("table-caption").textContent = state.mode === "per90"
+      ? "Métricas por 90 minutos — FotMob/DataFut · " + (state.category === "all" ? "todas as categorias" : "categoria filtrada")
+      : "Totais da temporada — FotMob · " + (state.category === "all" ? "todas as categorias" : "categoria filtrada") + " (percentuais e ranks não mudam)";
+    document.getElementById("table-note").textContent = state.mode === "per90"
+      ? "Passe o cursor ou foque cada métrica para ver a fonte e a nota. Valores por 90 minutos sobre 1.586 x 2.593 minutos (FotMob)."
+      : "Modo totais: valores absolutos da temporada (FotMob). Em métricas percentuais e de rank, o valor exibido permanece o mesmo. Barras indicam magnitude, não vantagem.";
+  }
+
+  function renderCategories() {
+    var host = document.getElementById("cat-rows");
+    host.innerHTML = "";
+    DATA.categoryScores.forEach(function (c) {
+      var row = document.createElement("div");
+      row.className = "cat-row";
+      row.setAttribute("role", "group");
+      row.setAttribute("aria-label", c.label + ": Mosquera " + fmt(c.mosquera, "per90", "per90") + ", Gómez " + fmt(c.gomez, "per90", "per90"));
+
+      var top = document.createElement("div");
+      top.className = "cat-top";
+      var label = document.createElement("strong");
+      label.textContent = c.label;
+      var vals = document.createElement("span");
+      vals.className = "cat-vals";
+      var mSpan = document.createElement("span");
+      mSpan.className = "m";
+      mSpan.textContent = fmt(c.mosquera, "per90", "per90");
+      var xSpan = document.createTextNode(" x ");
+      var gSpan = document.createElement("span");
+      gSpan.className = "g";
+      gSpan.textContent = fmt(c.gomez, "per90", "per90");
+      vals.appendChild(mSpan); vals.appendChild(xSpan); vals.appendChild(gSpan);
+      top.appendChild(label); top.appendChild(vals);
+
+      var track = document.createElement("div");
+      track.className = "cat-track";
+      var fm = document.createElement("span");
+      fm.className = "cat-fill cat-fill--m";
+      fm.style.width = Math.max(0, Math.min(100, c.mosquera)) + "%";
+      var fg = document.createElement("span");
+      fg.className = "cat-fill cat-fill--g";
+      fg.style.width = Math.max(0, Math.min(100, c.gomez)) + "%";
+      track.appendChild(fm); track.appendChild(fg);
+
+      row.appendChild(top);
+      row.appendChild(track);
+      host.appendChild(row);
+    });
+  }
+
+  document.querySelectorAll(".seg-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      state.mode = btn.getAttribute("data-mode");
+      document.querySelectorAll(".seg-btn").forEach(function (b) {
+        b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+      });
+      renderTable();
+    });
+  });
+
+  buildFilters();
+  renderTable();
+  renderCategories();
+})();
+</script>
+</body>
+</html>

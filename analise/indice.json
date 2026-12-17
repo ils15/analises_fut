@@ -1,0 +1,613 @@
+{
+  "meta": {
+    "title": "Índice parametrizável de decisividade — Henry Mosquera x Andrés Gómez",
+    "competition": "Brasileirão Série A 2026",
+    "season": "2026",
+    "generatedAt": "2026-12-17",
+    "source": "FotMob (Série A 2026); DataFut / @DataFutebol via WhoScored-Opta (16/12/2026)",
+    "baseMinutes": {
+      "mosquera": 1586,
+      "gomez": 2593
+    },
+    "position": "ponta-esquerda",
+    "normalization": {
+      "method": "participacao_relativa",
+      "range": "0 a 100",
+      "formulaHigher": "score = 50 + 50 * (v - o) / (v + o)",
+      "formulaLower": "score = 50 + 50 * (o - v) / (v + o)",
+      "tieRule": "Se v + o == 0, ambos recebem 50. Empate exato resulta em 50 para ambos.",
+      "note": "A escala proporcional evita a saturação do min-max clássico entre dois jogadores (que transformaria qualquer diferença mínima em 100/0) e preserva a magnitude relativa do gap."
+    },
+    "indexFormula": "score_categoria = média aritmética dos scores 0-100 das métricas da categoria; score_final = soma(peso_categoria * score_categoria) / soma(pesos)",
+    "defaultWeights": {
+      "creation": 0.25,
+      "finishing": 0.25,
+      "conduction": 0.20,
+      "decisiveness": 0.15,
+      "defense": 0.10,
+      "discipline": 0.05
+    }
+  },
+  "players": {
+    "mosquera": {
+      "name": "Henry Mosquera",
+      "team": "RB Bragantino",
+      "age": 25,
+      "position": "ponta-esquerda",
+      "source": "FotMob",
+      "min": 1586,
+      "games": 28,
+      "starts": 16,
+      "rating": 7.13,
+      "goals": 2,
+      "assists": 5,
+      "xG": 3.80,
+      "xGOT": 3.85,
+      "npxG": 3.80,
+      "xA": 4.94,
+      "shots": 47,
+      "shotsOnTarget": 15,
+      "shotsOnTargetPct": 31.91,
+      "headers": 2,
+      "conversionPct": 4.26,
+      "goalContribTotal": 7,
+      "xgXaTotal": 8.74,
+      "xGMinusGoals": 1.80,
+      "xAMinusAssists": -0.06,
+      "xGotMinusXg": 0.05,
+      "passesAccurate": 347,
+      "passAccuracyPct": 82.60,
+      "longBallsAccurate": 14,
+      "longBallAccuracyPct": 60.90,
+      "lineBreakingPasses": 64,
+      "chancesCreated": 44,
+      "bigChancesCreated": 8,
+      "crossesAccurate": 16,
+      "crossAccuracyPct": 30.80,
+      "dribblesCompleted": 95,
+      "dribbleSuccessPct": 66.40,
+      "duelsWon": 136,
+      "duelWinPct": 53.10,
+      "aerialsWon": 7,
+      "aerialWinPct": 70.00,
+      "touches": 870,
+      "touchesBox": 83,
+      "dispossessed": 39,
+      "foulsSuffered": 18,
+      "defensiveContributions": 22,
+      "tackles": 16,
+      "interceptions": 3,
+      "blockedShots": 2,
+      "foulsCommitted": 25,
+      "recoveries": 93,
+      "recoveriesFinalThird": 16,
+      "dribbledPast": 8,
+      "clearances": 1,
+      "yellowCards": 5,
+      "redCards": 0,
+      "datafut": {
+        "minutes": 1595,
+        "dribblesCompleted": 82,
+        "dribbleSuccessPct": 59.5,
+        "assists": 5,
+        "ranks": {
+          "progressiveCarriesP90": 2,
+          "carriesFinalThirdP90": 3,
+          "carriesBoxP90": 1,
+          "dribblesAttemptedP90": 1,
+          "dribblesCompletedP90": 1,
+          "shotsP90": 26,
+          "chancesCreated": 11
+        },
+        "carryMap": {
+          "superiorPct": 80.4,
+          "centralPct": 6.5,
+          "inferiorPct": 13.0,
+          "finalThirdPct": 63.8,
+          "points": 138
+        }
+      }
+    },
+    "gomez": {
+      "name": "Andrés Gómez",
+      "team": "Vasco",
+      "age": 24,
+      "position": "ponta-esquerda",
+      "source": "FotMob",
+      "min": 2593,
+      "games": 32,
+      "starts": 30,
+      "rating": 7.12,
+      "goals": 5,
+      "assists": 4,
+      "xG": 5.74,
+      "xGOT": 7.30,
+      "npxG": 5.74,
+      "xA": 6.86,
+      "shots": 98,
+      "shotsOnTarget": 29,
+      "shotsOnTargetPct": 29.59,
+      "headers": 1,
+      "conversionPct": 5.10,
+      "goalContribTotal": 9,
+      "xgXaTotal": 12.60,
+      "xGMinusGoals": 0.74,
+      "xAMinusAssists": 2.86,
+      "xGotMinusXg": 1.56,
+      "passesAccurate": 452,
+      "passAccuracyPct": 76.10,
+      "longBallsAccurate": 7,
+      "longBallAccuracyPct": 31.80,
+      "lineBreakingPasses": 87,
+      "chancesCreated": 44,
+      "bigChancesCreated": 9,
+      "crossesAccurate": 22,
+      "crossAccuracyPct": 14.50,
+      "dribblesCompleted": 66,
+      "dribbleSuccessPct": 40.50,
+      "duelsWon": 171,
+      "duelWinPct": 39.80,
+      "aerialsWon": 6,
+      "aerialWinPct": 21.40,
+      "touches": 1447,
+      "touchesBox": 189,
+      "dispossessed": 64,
+      "foulsSuffered": 47,
+      "defensiveContributions": 83,
+      "tackles": 52,
+      "interceptions": 17,
+      "blockedShots": 1,
+      "foulsCommitted": 39,
+      "recoveries": 127,
+      "recoveriesFinalThird": 35,
+      "dribbledPast": 39,
+      "clearances": 13,
+      "yellowCards": 10,
+      "redCards": 0,
+      "datafut": {
+        "minutes": 1586,
+        "dribblesCompleted": 47,
+        "dribbleSuccessPct": 35.7,
+        "assists": 5,
+        "ranks": {
+          "progressiveCarriesP90": 6,
+          "carriesFinalThirdP90": 10,
+          "carriesBoxP90": 2,
+          "dribblesAttemptedP90": 2,
+          "dribblesCompletedP90": 5,
+          "shotsP90": 4,
+          "chancesCreated": 45
+        },
+        "carryMap": {
+          "superiorPct": 58.8,
+          "centralPct": 16.3,
+          "inferiorPct": 25.0,
+          "finalThirdPct": 61.9,
+          "points": 160
+        }
+      }
+    }
+  },
+  "metrics": [
+    {
+      "id": "xa_p90",
+      "label": "xA por 90",
+      "category": "creation",
+      "unit": "per90",
+      "mosquera": 0.28,
+      "gomez": 0.24,
+      "direction": "higher",
+      "source": "FotMob",
+      "note": "Totais: 4.94 x 6.86"
+    },
+    {
+      "id": "chances_created_p90",
+      "label": "Chances criadas por 90",
+      "category": "creation",
+      "unit": "per90",
+      "mosquera": 2.50,
+      "gomez": 1.53,
+      "direction": "higher",
+      "source": "FotMob",
+      "note": "Totais iguais: 44 x 44; DataFut ranqueia 11º x 45º"
+    },
+    {
+      "id": "big_chances_created_p90",
+      "label": "Grandes chances criadas por 90",
+      "category": "creation",
+      "unit": "per90",
+      "mosquera": 0.45,
+      "gomez": 0.31,
+      "direction": "higher",
+      "source": "FotMob",
+      "note": "Totais: 8 x 9"
+    },
+    {
+      "id": "line_breaking_passes_p90",
+      "label": "Passes que quebram linhas por 90",
+      "category": "creation",
+      "unit": "per90",
+      "mosquera": 3.63,
+      "gomez": 3.02,
+      "direction": "higher",
+      "source": "FotMob",
+      "note": "Totais: 64 x 87"
+    },
+    {
+      "id": "goals_p90",
+      "label": "Gols por 90",
+      "category": "finishing",
+      "unit": "per90",
+      "mosquera": 0.11,
+      "gomez": 0.17,
+      "direction": "higher",
+      "source": "FotMob",
+      "note": "Totais: 2 x 5"
+    },
+    {
+      "id": "xg_p90",
+      "label": "xG por 90",
+      "category": "finishing",
+      "unit": "per90",
+      "mosquera": 0.22,
+      "gomez": 0.20,
+      "direction": "higher",
+      "source": "FotMob",
+      "note": "Totais: 3.80 x 5.74; npxG igual ao xG para ambos"
+    },
+    {
+      "id": "xgot_p90",
+      "label": "xGOT por 90",
+      "category": "finishing",
+      "unit": "per90",
+      "mosquera": 0.22,
+      "gomez": 0.25,
+      "direction": "higher",
+      "source": "FotMob",
+      "note": "Totais: 3.85 x 7.30"
+    },
+    {
+      "id": "shots_p90",
+      "label": "Finalizações por 90",
+      "category": "finishing",
+      "unit": "per90",
+      "mosquera": 2.67,
+      "gomez": 3.40,
+      "direction": "higher",
+      "source": "FotMob",
+      "note": "Totais: 47 x 98; DataFut ranqueia 26º x 4º"
+    },
+    {
+      "id": "on_target_pct",
+      "label": "Acerto no alvo (%)",
+      "category": "finishing",
+      "unit": "pct",
+      "mosquera": 31.91,
+      "gomez": 29.59,
+      "direction": "higher",
+      "source": "FotMob",
+      "note": "15/47 x 29/98; DataFut indica <32% para ambos"
+    },
+    {
+      "id": "dribbles_completed_p90",
+      "label": "Dribles certos por 90",
+      "category": "conduction",
+      "unit": "per90",
+      "mosquera": 5.39,
+      "gomez": 2.29,
+      "direction": "higher",
+      "source": "FotMob",
+      "note": "Totais FotMob 95 x 66; DataFut registra 82 x 47 (divergência de fonte)"
+    },
+    {
+      "id": "dribble_success_pct",
+      "label": "Acerto no drible (%)",
+      "category": "conduction",
+      "unit": "pct",
+      "mosquera": 66.40,
+      "gomez": 40.50,
+      "direction": "higher",
+      "source": "FotMob",
+      "note": "DataFut registra 59.5% x 35.7% (divergência de fonte)"
+    },
+    {
+      "id": "progressive_carries_rank",
+      "label": "Rank de conduções progressivas por 90 (menor melhor)",
+      "category": "conduction",
+      "unit": "rank",
+      "mosquera": 2,
+      "gomez": 6,
+      "direction": "lower",
+      "source": "DataFut / WhoScored-Opta",
+      "note": "Ranking entre jogadores da base analisada; 2º x 6º"
+    },
+    {
+      "id": "goal_contrib_p90",
+      "label": "Gols + assistências por 90",
+      "category": "decisiveness",
+      "unit": "per90",
+      "mosquera": 0.40,
+      "gomez": 0.31,
+      "direction": "higher",
+      "source": "FotMob",
+      "note": "7 x 9 participações diretas em 1586 x 2593 minutos"
+    },
+    {
+      "id": "xg_xa_p90",
+      "label": "xG + xA por 90 (envolvimento ofensivo)",
+      "category": "decisiveness",
+      "unit": "per90",
+      "mosquera": 0.50,
+      "gomez": 0.44,
+      "direction": "higher",
+      "source": "FotMob",
+      "note": "Totais: 8.74 x 12.60"
+    },
+    {
+      "id": "touches_box_p90",
+      "label": "Toques na área adversária por 90",
+      "category": "decisiveness",
+      "unit": "per90",
+      "mosquera": 4.71,
+      "gomez": 6.56,
+      "direction": "higher",
+      "source": "FotMob",
+      "note": "Totais: 83 x 189"
+    },
+    {
+      "id": "recoveries_p90",
+      "label": "Recuperações por 90",
+      "category": "defense",
+      "unit": "per90",
+      "mosquera": 5.28,
+      "gomez": 4.41,
+      "direction": "higher",
+      "source": "FotMob",
+      "note": "Totais: 93 x 127"
+    },
+    {
+      "id": "recoveries_final_third_p90",
+      "label": "Recuperações no terço final por 90",
+      "category": "defense",
+      "unit": "per90",
+      "mosquera": 0.91,
+      "gomez": 1.21,
+      "direction": "higher",
+      "source": "FotMob",
+      "note": "Totais: 16 x 35"
+    },
+    {
+      "id": "duels_won_pct",
+      "label": "Duelos vencidos (%)",
+      "category": "defense",
+      "unit": "pct",
+      "mosquera": 53.10,
+      "gomez": 39.80,
+      "direction": "higher",
+      "source": "FotMob",
+      "note": "136 x 171 duelos vencidos (53.1% x 39.8%)"
+    },
+    {
+      "id": "yellow_cards_p90",
+      "label": "Amarelos por 90",
+      "category": "discipline",
+      "unit": "per90",
+      "mosquera": 0.28,
+      "gomez": 0.35,
+      "direction": "lower",
+      "source": "FotMob",
+      "note": "Totais: 5 x 10; ambos com 0 vermelhos"
+    },
+    {
+      "id": "fouls_committed_p90",
+      "label": "Faltas cometidas por 90",
+      "category": "discipline",
+      "unit": "per90",
+      "mosquera": 1.42,
+      "gomez": 1.35,
+      "direction": "lower",
+      "source": "FotMob",
+      "note": "Totais: 25 x 39"
+    }
+  ],
+  "categories": [
+    {
+      "id": "creation",
+      "label": "Criação",
+      "defaultWeight": 0.25,
+      "metrics": [
+        "xa_p90",
+        "chances_created_p90",
+        "big_chances_created_p90",
+        "line_breaking_passes_p90"
+      ]
+    },
+    {
+      "id": "finishing",
+      "label": "Finalização",
+      "defaultWeight": 0.25,
+      "metrics": [
+        "goals_p90",
+        "xg_p90",
+        "xgot_p90",
+        "shots_p90",
+        "on_target_pct"
+      ]
+    },
+    {
+      "id": "conduction",
+      "label": "Condução e Drible",
+      "defaultWeight": 0.20,
+      "metrics": [
+        "dribbles_completed_p90",
+        "dribble_success_pct",
+        "progressive_carries_rank"
+      ]
+    },
+    {
+      "id": "decisiveness",
+      "label": "Decisividade e Envolvimento",
+      "defaultWeight": 0.15,
+      "metrics": [
+        "goal_contrib_p90",
+        "xg_xa_p90",
+        "touches_box_p90"
+      ]
+    },
+    {
+      "id": "defense",
+      "label": "Defesa e Recuperação",
+      "defaultWeight": 0.10,
+      "metrics": [
+        "recoveries_p90",
+        "recoveries_final_third_p90",
+        "duels_won_pct"
+      ]
+    },
+    {
+      "id": "discipline",
+      "label": "Disciplina",
+      "defaultWeight": 0.05,
+      "metrics": [
+        "yellow_cards_p90",
+        "fouls_committed_p90"
+      ]
+    }
+  ],
+  "defaultWeights": {
+    "creation": 0.25,
+    "finishing": 0.25,
+    "conduction": 0.20,
+    "decisiveness": 0.15,
+    "defense": 0.10,
+    "discipline": 0.05
+  },
+  "categoryScoresDefault": {
+    "creation": {
+      "mosquera": 57.42,
+      "gomez": 42.58
+    },
+    "finishing": {
+      "mosquera": 46.87,
+      "gomez": 53.13
+    },
+    "conduction": {
+      "mosquera": 69.10,
+      "gomez": 30.90
+    },
+    "decisiveness": {
+      "mosquera": 50.44,
+      "gomez": 49.56
+    },
+    "defense": {
+      "mosquera": 51.52,
+      "gomez": 48.48
+    },
+    "discipline": {
+      "mosquera": 52.15,
+      "gomez": 47.85
+    }
+  },
+  "sensitivityScenarios": [
+    {
+      "id": "balanced",
+      "label": "Equilibrado (padrão)",
+      "weights": {
+        "creation": 0.25,
+        "finishing": 0.25,
+        "conduction": 0.20,
+        "decisiveness": 0.15,
+        "defense": 0.10,
+        "discipline": 0.05
+      },
+      "result": {
+        "mosquera": 55.22,
+        "gomez": 44.78,
+        "winner": "mosquera",
+        "margin": 10.44
+      }
+    },
+    {
+      "id": "creator",
+      "label": "Criador / Condução",
+      "weights": {
+        "creation": 0.35,
+        "finishing": 0.15,
+        "conduction": 0.30,
+        "decisiveness": 0.10,
+        "defense": 0.05,
+        "discipline": 0.05
+      },
+      "result": {
+        "mosquera": 58.08,
+        "gomez": 41.92,
+        "winner": "mosquera",
+        "margin": 16.17
+      }
+    },
+    {
+      "id": "finisher",
+      "label": "Finalizador (peso alto em finalização)",
+      "weights": {
+        "creation": 0.05,
+        "finishing": 0.60,
+        "conduction": 0.05,
+        "decisiveness": 0.20,
+        "defense": 0.05,
+        "discipline": 0.05
+      },
+      "result": {
+        "mosquera": 49.72,
+        "gomez": 50.28,
+        "winner": "gomez",
+        "margin": -0.56
+      }
+    },
+    {
+      "id": "defensive",
+      "label": "Defensivo / Pressing",
+      "weights": {
+        "creation": 0.15,
+        "finishing": 0.10,
+        "conduction": 0.15,
+        "decisiveness": 0.10,
+        "defense": 0.40,
+        "discipline": 0.10
+      },
+      "result": {
+        "mosquera": 54.53,
+        "gomez": 45.47,
+        "winner": "mosquera",
+        "margin": 9.07
+      }
+    },
+    {
+      "id": "no_defense",
+      "label": "Equilibrado sem defesa",
+      "weights": {
+        "creation": 0.28,
+        "finishing": 0.28,
+        "conduction": 0.22,
+        "decisiveness": 0.17,
+        "defense": 0.00,
+        "discipline": 0.05
+      },
+      "result": {
+        "mosquera": 55.58,
+        "gomez": 44.42,
+        "winner": "mosquera",
+        "margin": 11.17
+      }
+    }
+  ],
+  "sourceNotes": [
+    "Base principal: FotMob, Brasileirão Série A 2026. Minutos considerados para per90: Mosquera 1586, Gómez 2593.",
+    "DataFut / @DataFutebol via WhoScored-Opta (16/12/2026): rankings entre jogadores da base analisada (menor posição = melhor). Conduções progressivas p90: 2º x 6º; conduções ao terço final p90: 3º x 10º; conduções à área p90: 1º x 2º; dribles tentados p90: 1º x 2º; dribles certos p90: 1º x 5º; finalizações p90: 26º x 4º; chances criadas: 11º x 45º.",
+    "Divergência de minutos: DataFut registra 1595 para Mosquera e 1586 para Gómez; FotMob registra 1586 para Mosquera e 2593 para Gómez. Este índice usa os minutos do FotMob (1586 x 2593).",
+    "Divergência de dribles certos: DataFut 82 x 47 (59.5% x 35.7%) contra FotMob 95 x 66 (66.4% x 40.5%). O índice usa os valores do FotMob e mantém a divergência explícita.",
+    "Divergência de assistências: DataFut 5 x 5 contra FotMob 5 x 4. O índice usa os valores do FotMob.",
+    "Mapa de dribles DataFut (coordenadas aproximadas por visão computacional; 138 pontos de Mosquera e 160 de Gómez): Mosquera 80.4% pelo corredor superior, 6.5% central, 13.0% inferior, 63.8% no terço final; Gómez 58.8% superior, 16.3% central, 25.0% inferior, 61.9% no terço final.",
+    "Acerto no alvo: FotMob indica 31.9% (15/47) e 29.6% (29/98); DataFut aponta <32% para ambos.",
+    "Nota média FotMob praticamente empatada: 7.13 x 7.12."
+  ]
+}

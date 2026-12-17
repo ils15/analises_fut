@@ -736,12 +736,20 @@
   <header class="site-header">
     <div class="wrap site-header__inner">
       <a class="brand" href="index.html" aria-label="Análises Brasileirão 2026 — página inicial">
-        <span class="brand__mark" aria-hidden="true">⚽</span>
+        <span class="brand__mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M12 7.2l4.3 3.1-1.6 5H9.3l-1.6-5L12 7.2z"></path>
+            <path d="M12 3.2v4M4.4 9.7l3.3.6M19.6 9.7l-3.3.6M6.9 18.1l2.4-2.8M17.1 18.1l-2.4-2.8M12 20.8v-5.5"></path>
+          </svg>
+        </span>
         <span class="brand__text"><strong>Análises</strong><small>Brasileirão 2026</small></span>
       </a>
       <nav class="main-nav" aria-label="Navegação principal">
         <a href="index.html" class="nav-pill">Visão geral</a>
         <a href="mapas.html" class="nav-pill" aria-current="page">Mapas &amp; densidade</a>
+        <a href="comparacao.html" class="nav-pill">Comparação</a>
+        <a href="indice.html" class="nav-pill">Índice</a>
       </nav>
     </div>
   </header>
@@ -767,10 +775,10 @@
       calculada em JS a partir de pontos extraídos do <strong>mapa original DataFut</strong> (coordenadas aproximadas).
     </p>
     <div class="hero-tags">
-      <span class="pill">🔥 Heatmap KDE em Canvas</span>
-      <span class="pill">🔵 Drible certo · 🌹 errado</span>
-      <span class="pill">🧭 Abas por assunto</span>
-      <span class="pill">📊 DataFut + FotMob</span>
+      <span class="pill">Heatmap KDE em Canvas</span>
+      <span class="pill">Drible certo · errado</span>
+      <span class="pill">Abas por assunto</span>
+      <span class="pill">DataFut + FotMob</span>
     </div>
   </div>
 </header>
@@ -985,16 +993,16 @@
             </tr>
           </thead>
           <tbody>
-            <tr><td class="metric">Conduções progressivas p/90</td><td class="num"><b>2°</b></td><td class="num"><b>6°</b></td><td><span class="badge badge--mosquera">✓ Vantagem: Mosquera</span></td></tr>
-            <tr><td class="metric">Conduções ao terço final p/90</td><td class="num"><b>3°</b></td><td class="num"><b>10°</b></td><td><span class="badge badge--mosquera">✓ Vantagem: Mosquera</span></td></tr>
-            <tr><td class="metric">Conduções à área p/90</td><td class="num"><b>1°</b></td><td class="num"><b>2°</b></td><td><span class="badge badge--mosquera">✓ Vantagem: Mosquera</span></td></tr>
-            <tr><td class="metric">Dribles tentados p/90</td><td class="num"><b>1°</b></td><td class="num"><b>2°</b></td><td><span class="badge badge--mosquera">✓ Vantagem: Mosquera</span></td></tr>
-            <tr><td class="metric">Dribles certos p/90</td><td class="num"><b>1°</b></td><td class="num"><b>5°</b></td><td><span class="badge badge--mosquera">✓ Vantagem: Mosquera</span></td></tr>
-            <tr><td class="metric">Taxa de acerto no drible</td><td class="num"><b>59,5%</b></td><td class="num"><b>35,7%</b></td><td><span class="badge badge--mosquera">✓ Vantagem: Mosquera</span></td></tr>
-            <tr><td class="metric">Dribles certos (total)</td><td class="num"><b>82</b></td><td class="num"><b>47</b></td><td><span class="badge badge--mosquera">✓ Vantagem: Mosquera</span></td></tr>
-            <tr><td class="metric">Finalizações p/90</td><td class="num"><b>26°</b></td><td class="num"><b>4°</b></td><td><span class="badge badge--gomez">✓ Vantagem: Gómez</span></td></tr>
-            <tr><td class="metric">Chances criadas</td><td class="num"><b>11°</b></td><td class="num"><b>45°</b></td><td><span class="badge badge--mosquera">✓ Vantagem: Mosquera</span></td></tr>
-            <tr><td class="metric">Gols</td><td class="num"><b>2</b></td><td class="num"><b>5</b></td><td><span class="badge badge--gomez">✓ Vantagem: Gómez</span></td></tr>
+            <tr><td class="metric">Conduções progressivas p/90</td><td class="num"><b>2°</b></td><td class="num"><b>6°</b></td><td><span class="badge badge--mosquera">Vantagem: Mosquera</span></td></tr>
+            <tr><td class="metric">Conduções ao terço final p/90</td><td class="num"><b>3°</b></td><td class="num"><b>10°</b></td><td><span class="badge badge--mosquera">Vantagem: Mosquera</span></td></tr>
+            <tr><td class="metric">Conduções à área p/90</td><td class="num"><b>1°</b></td><td class="num"><b>2°</b></td><td><span class="badge badge--mosquera">Vantagem: Mosquera</span></td></tr>
+            <tr><td class="metric">Dribles tentados p/90</td><td class="num"><b>1°</b></td><td class="num"><b>2°</b></td><td><span class="badge badge--mosquera">Vantagem: Mosquera</span></td></tr>
+            <tr><td class="metric">Dribles certos p/90</td><td class="num"><b>1°</b></td><td class="num"><b>5°</b></td><td><span class="badge badge--mosquera">Vantagem: Mosquera</span></td></tr>
+            <tr><td class="metric">Taxa de acerto no drible</td><td class="num"><b>59,5%</b></td><td class="num"><b>35,7%</b></td><td><span class="badge badge--mosquera">Vantagem: Mosquera</span></td></tr>
+            <tr><td class="metric">Dribles certos (total)</td><td class="num"><b>82</b></td><td class="num"><b>47</b></td><td><span class="badge badge--mosquera">Vantagem: Mosquera</span></td></tr>
+            <tr><td class="metric">Finalizações p/90</td><td class="num"><b>26°</b></td><td class="num"><b>4°</b></td><td><span class="badge badge--gomez">Vantagem: Gómez</span></td></tr>
+            <tr><td class="metric">Chances criadas</td><td class="num"><b>11°</b></td><td class="num"><b>45°</b></td><td><span class="badge badge--mosquera">Vantagem: Mosquera</span></td></tr>
+            <tr><td class="metric">Gols</td><td class="num"><b>2</b></td><td class="num"><b>5</b></td><td><span class="badge badge--gomez">Vantagem: Gómez</span></td></tr>
             <tr><td class="metric">Assistências</td><td class="num"><b>5</b></td><td class="num"><b>5</b></td><td><span class="badge badge--tie">Empate técnico</span></td></tr>
             <tr><td class="metric">Minutos em campo <small>contexto, não vitória</small></td><td class="num"><b>1.595</b></td><td class="num"><b>2.593</b></td><td><span class="badge badge--context">Contexto · sem vencedor</span></td></tr>
           </tbody>
@@ -1071,36 +1079,36 @@
             <tr><td class="metric">Nota média</td><td class="num"><b>7,13</b></td><td class="num"><b>7,12</b></td><td><span class="badge badge--tie">Empate técnico</span></td></tr>
 
             <tr class="group-row"><th colspan="4">Ataque e finalização</th></tr>
-            <tr><td class="metric">Gols</td><td class="num"><b>2</b></td><td class="num"><b>5</b></td><td><span class="badge badge--gomez">✓ Vantagem: Gómez</span></td></tr>
-            <tr><td class="metric">xG (gols esperados)</td><td class="num"><b>3,80</b></td><td class="num"><b>5,74</b></td><td><span class="badge badge--gomez">✓ Vantagem: Gómez</span></td></tr>
-            <tr><td class="metric">xGOT (no alvo esperado)</td><td class="num"><b>3,85</b></td><td class="num"><b>7,30</b></td><td><span class="badge badge--gomez">✓ Vantagem: Gómez</span></td></tr>
-            <tr><td class="metric">Finalizações</td><td class="num"><b>47</b></td><td class="num"><b>98</b></td><td><span class="badge badge--gomez">✓ Vantagem: Gómez</span></td></tr>
-            <tr><td class="metric">Finalizações no alvo <small>volume × precisão</small></td><td class="num"><b>15</b><small>31,9% no alvo</small></td><td class="num"><b>29</b><small>29,6% no alvo</small></td><td><span class="badge badge--gomez">✓ Gómez em volume</span></td></tr>
-            <tr><td class="metric">Assistências</td><td class="num"><b>5</b></td><td class="num"><b>4</b></td><td><span class="badge badge--mosquera">✓ Vantagem: Mosquera</span></td></tr>
-            <tr><td class="metric">xA (assistências esperadas)</td><td class="num"><b>4,94</b></td><td class="num"><b>6,86</b></td><td><span class="badge badge--gomez">✓ Vantagem: Gómez</span></td></tr>
+            <tr><td class="metric">Gols</td><td class="num"><b>2</b></td><td class="num"><b>5</b></td><td><span class="badge badge--gomez">Vantagem: Gómez</span></td></tr>
+            <tr><td class="metric">xG (gols esperados)</td><td class="num"><b>3,80</b></td><td class="num"><b>5,74</b></td><td><span class="badge badge--gomez">Vantagem: Gómez</span></td></tr>
+            <tr><td class="metric">xGOT (no alvo esperado)</td><td class="num"><b>3,85</b></td><td class="num"><b>7,30</b></td><td><span class="badge badge--gomez">Vantagem: Gómez</span></td></tr>
+            <tr><td class="metric">Finalizações</td><td class="num"><b>47</b></td><td class="num"><b>98</b></td><td><span class="badge badge--gomez">Vantagem: Gómez</span></td></tr>
+            <tr><td class="metric">Finalizações no alvo <small>volume × precisão</small></td><td class="num"><b>15</b><small>31,9% no alvo</small></td><td class="num"><b>29</b><small>29,6% no alvo</small></td><td><span class="badge badge--gomez">Gómez em volume</span></td></tr>
+            <tr><td class="metric">Assistências</td><td class="num"><b>5</b></td><td class="num"><b>4</b></td><td><span class="badge badge--mosquera">Vantagem: Mosquera</span></td></tr>
+            <tr><td class="metric">xA (assistências esperadas)</td><td class="num"><b>4,94</b></td><td class="num"><b>6,86</b></td><td><span class="badge badge--gomez">Vantagem: Gómez</span></td></tr>
             <tr><td class="metric">Chances criadas</td><td class="num"><b>44</b></td><td class="num"><b>44</b></td><td><span class="badge badge--tie">Empate técnico</span></td></tr>
-            <tr><td class="metric">Grandes chances criadas</td><td class="num"><b>8</b></td><td class="num"><b>9</b></td><td><span class="badge badge--gomez">✓ Vantagem: Gómez</span></td></tr>
-            <tr><td class="metric">Cruzamentos certos <small>volume × precisão</small></td><td class="num"><b>16</b><small>30,8% de acerto</small></td><td class="num"><b>22</b><small>14,5% de acerto</small></td><td><span class="badge badge--mosquera">✓ Mosquera em eficiência</span></td></tr>
+            <tr><td class="metric">Grandes chances criadas</td><td class="num"><b>8</b></td><td class="num"><b>9</b></td><td><span class="badge badge--gomez">Vantagem: Gómez</span></td></tr>
+            <tr><td class="metric">Cruzamentos certos <small>volume × precisão</small></td><td class="num"><b>16</b><small>30,8% de acerto</small></td><td class="num"><b>22</b><small>14,5% de acerto</small></td><td><span class="badge badge--mosquera">Mosquera em eficiência</span></td></tr>
 
             <tr class="group-row"><th colspan="4">Posse, drible e duelos</th></tr>
-            <tr><td class="metric">Passes certos</td><td class="num"><b>347</b><small>82,6% de precisão</small></td><td class="num"><b>452</b><small>76,1% de precisão</small></td><td><span class="badge badge--gomez">✓ Gómez em volume</span></td></tr>
-            <tr><td class="metric">Passes que quebram linhas</td><td class="num"><b>64</b></td><td class="num"><b>87</b></td><td><span class="badge badge--gomez">✓ Vantagem: Gómez</span></td></tr>
-            <tr><td class="metric">Dribles certos</td><td class="num"><b>95</b><small>66,4% de acerto</small></td><td class="num"><b>66</b><small>40,5% de acerto</small></td><td><span class="badge badge--mosquera">✓ Vantagem: Mosquera</span></td></tr>
-            <tr><td class="metric">Duelos vencidos</td><td class="num"><b>136</b><small>53,1% de acerto</small></td><td class="num"><b>171</b><small>39,8% de acerto</small></td><td><span class="badge badge--mosquera">✓ Mosquera em eficiência</span></td></tr>
-            <tr><td class="metric">Duelos aéreos vencidos</td><td class="num"><b>7</b><small>70,0%</small></td><td class="num"><b>6</b><small>21,4%</small></td><td><span class="badge badge--mosquera">✓ Vantagem: Mosquera</span></td></tr>
-            <tr><td class="metric">Toques no total</td><td class="num"><b>870</b></td><td class="num"><b>1.447</b></td><td><span class="badge badge--gomez">✓ Vantagem: Gómez</span></td></tr>
-            <tr><td class="metric">Toques na área adversária</td><td class="num"><b>83</b></td><td class="num"><b>189</b></td><td><span class="badge badge--gomez">✓ Vantagem: Gómez</span></td></tr>
-            <tr><td class="metric">Perdidos por posse (dispossessed)</td><td class="num"><b>39</b></td><td class="num"><b>64</b></td><td><span class="badge badge--mosquera">✓ Vantagem: Mosquera</span></td></tr>
-            <tr><td class="metric">Faltas sofridas</td><td class="num"><b>18</b></td><td class="num"><b>47</b></td><td><span class="badge badge--gomez">✓ Vantagem: Gómez</span></td></tr>
+            <tr><td class="metric">Passes certos</td><td class="num"><b>347</b><small>82,6% de precisão</small></td><td class="num"><b>452</b><small>76,1% de precisão</small></td><td><span class="badge badge--gomez">Gómez em volume</span></td></tr>
+            <tr><td class="metric">Passes que quebram linhas</td><td class="num"><b>64</b></td><td class="num"><b>87</b></td><td><span class="badge badge--gomez">Vantagem: Gómez</span></td></tr>
+            <tr><td class="metric">Dribles certos</td><td class="num"><b>95</b><small>66,4% de acerto</small></td><td class="num"><b>66</b><small>40,5% de acerto</small></td><td><span class="badge badge--mosquera">Vantagem: Mosquera</span></td></tr>
+            <tr><td class="metric">Duelos vencidos</td><td class="num"><b>136</b><small>53,1% de acerto</small></td><td class="num"><b>171</b><small>39,8% de acerto</small></td><td><span class="badge badge--mosquera">Mosquera em eficiência</span></td></tr>
+            <tr><td class="metric">Duelos aéreos vencidos</td><td class="num"><b>7</b><small>70,0%</small></td><td class="num"><b>6</b><small>21,4%</small></td><td><span class="badge badge--mosquera">Vantagem: Mosquera</span></td></tr>
+            <tr><td class="metric">Toques no total</td><td class="num"><b>870</b></td><td class="num"><b>1.447</b></td><td><span class="badge badge--gomez">Vantagem: Gómez</span></td></tr>
+            <tr><td class="metric">Toques na área adversária</td><td class="num"><b>83</b></td><td class="num"><b>189</b></td><td><span class="badge badge--gomez">Vantagem: Gómez</span></td></tr>
+            <tr><td class="metric">Perdidos por posse (dispossessed)</td><td class="num"><b>39</b></td><td class="num"><b>64</b></td><td><span class="badge badge--mosquera">Vantagem: Mosquera</span></td></tr>
+            <tr><td class="metric">Faltas sofridas</td><td class="num"><b>18</b></td><td class="num"><b>47</b></td><td><span class="badge badge--gomez">Vantagem: Gómez</span></td></tr>
 
             <tr class="group-row"><th colspan="4">Sem bola, defesa e disciplina</th></tr>
-            <tr><td class="metric">Participações defensivas</td><td class="num"><b>22</b></td><td class="num"><b>83</b></td><td><span class="badge badge--gomez">✓ Vantagem: Gómez</span></td></tr>
-            <tr><td class="metric">Desarmes</td><td class="num"><b>16</b></td><td class="num"><b>52</b></td><td><span class="badge badge--gomez">✓ Vantagem: Gómez</span></td></tr>
-            <tr><td class="metric">Interceptações</td><td class="num"><b>3</b></td><td class="num"><b>17</b></td><td><span class="badge badge--gomez">✓ Vantagem: Gómez</span></td></tr>
-            <tr><td class="metric">Recuperações</td><td class="num"><b>93</b></td><td class="num"><b>127</b></td><td><span class="badge badge--gomez">✓ Vantagem: Gómez</span></td></tr>
-            <tr><td class="metric">Recuperações no terço final</td><td class="num"><b>16</b></td><td class="num"><b>35</b></td><td><span class="badge badge--gomez">✓ Vantagem: Gómez</span></td></tr>
-            <tr><td class="metric">Driblado <small>menor é melhor</small></td><td class="num"><b>8</b></td><td class="num"><b>39</b></td><td><span class="badge badge--mosquera">✓ Vantagem: Mosquera</span></td></tr>
-            <tr><td class="metric">Cartões amarelos <small>menor é melhor</small></td><td class="num"><b>5</b></td><td class="num"><b>10</b></td><td><span class="badge badge--mosquera">✓ Vantagem: Mosquera</span></td></tr>
+            <tr><td class="metric">Participações defensivas</td><td class="num"><b>22</b></td><td class="num"><b>83</b></td><td><span class="badge badge--gomez">Vantagem: Gómez</span></td></tr>
+            <tr><td class="metric">Desarmes</td><td class="num"><b>16</b></td><td class="num"><b>52</b></td><td><span class="badge badge--gomez">Vantagem: Gómez</span></td></tr>
+            <tr><td class="metric">Interceptações</td><td class="num"><b>3</b></td><td class="num"><b>17</b></td><td><span class="badge badge--gomez">Vantagem: Gómez</span></td></tr>
+            <tr><td class="metric">Recuperações</td><td class="num"><b>93</b></td><td class="num"><b>127</b></td><td><span class="badge badge--gomez">Vantagem: Gómez</span></td></tr>
+            <tr><td class="metric">Recuperações no terço final</td><td class="num"><b>16</b></td><td class="num"><b>35</b></td><td><span class="badge badge--gomez">Vantagem: Gómez</span></td></tr>
+            <tr><td class="metric">Driblado <small>menor é melhor</small></td><td class="num"><b>8</b></td><td class="num"><b>39</b></td><td><span class="badge badge--mosquera">Vantagem: Mosquera</span></td></tr>
+            <tr><td class="metric">Cartões amarelos <small>menor é melhor</small></td><td class="num"><b>5</b></td><td class="num"><b>10</b></td><td><span class="badge badge--mosquera">Vantagem: Mosquera</span></td></tr>
             <tr><td class="metric">Cartões vermelhos</td><td class="num"><b>0</b></td><td class="num"><b>0</b></td><td><span class="badge badge--tie">Empate técnico</span></td></tr>
           </tbody>
         </table>
@@ -1124,15 +1132,15 @@
             </tr>
           </thead>
           <tbody>
-            <tr><td class="metric">Gols p/90</td><td class="num"><b>0,11</b></td><td class="num"><b>0,17</b></td><td><span class="badge badge--gomez">✓ Vantagem: Gómez</span></td></tr>
-            <tr><td class="metric">xG p/90</td><td class="num"><b>0,22</b></td><td class="num"><b>0,20</b></td><td><span class="badge badge--mosquera">✓ Vantagem: Mosquera</span></td></tr>
-            <tr><td class="metric">Finalizações p/90</td><td class="num"><b>2,67</b></td><td class="num"><b>3,40</b></td><td><span class="badge badge--gomez">✓ Vantagem: Gómez</span></td></tr>
-            <tr><td class="metric">Assistências p/90</td><td class="num"><b>0,28</b></td><td class="num"><b>0,14</b></td><td><span class="badge badge--mosquera">✓ Vantagem: Mosquera</span></td></tr>
-            <tr><td class="metric">xA p/90</td><td class="num"><b>0,28</b></td><td class="num"><b>0,24</b></td><td><span class="badge badge--mosquera">✓ Vantagem: Mosquera</span></td></tr>
-            <tr><td class="metric">Chances criadas p/90</td><td class="num"><b>2,50</b></td><td class="num"><b>1,53</b></td><td><span class="badge badge--mosquera">✓ Vantagem: Mosquera</span></td></tr>
-            <tr><td class="metric">Dribles certos p/90</td><td class="num"><b>5,39</b></td><td class="num"><b>2,29</b></td><td><span class="badge badge--mosquera">✓ Vantagem: Mosquera</span></td></tr>
-            <tr><td class="metric">Toques p/90</td><td class="num"><b>49,37</b></td><td class="num"><b>50,22</b></td><td><span class="badge badge--gomez">✓ Vantagem: Gómez</span></td></tr>
-            <tr><td class="metric">Toques na área adversária p/90</td><td class="num"><b>4,71</b></td><td class="num"><b>6,56</b></td><td><span class="badge badge--gomez">✓ Vantagem: Gómez</span></td></tr>
+            <tr><td class="metric">Gols p/90</td><td class="num"><b>0,11</b></td><td class="num"><b>0,17</b></td><td><span class="badge badge--gomez">Vantagem: Gómez</span></td></tr>
+            <tr><td class="metric">xG p/90</td><td class="num"><b>0,22</b></td><td class="num"><b>0,20</b></td><td><span class="badge badge--mosquera">Vantagem: Mosquera</span></td></tr>
+            <tr><td class="metric">Finalizações p/90</td><td class="num"><b>2,67</b></td><td class="num"><b>3,40</b></td><td><span class="badge badge--gomez">Vantagem: Gómez</span></td></tr>
+            <tr><td class="metric">Assistências p/90</td><td class="num"><b>0,28</b></td><td class="num"><b>0,14</b></td><td><span class="badge badge--mosquera">Vantagem: Mosquera</span></td></tr>
+            <tr><td class="metric">xA p/90</td><td class="num"><b>0,28</b></td><td class="num"><b>0,24</b></td><td><span class="badge badge--mosquera">Vantagem: Mosquera</span></td></tr>
+            <tr><td class="metric">Chances criadas p/90</td><td class="num"><b>2,50</b></td><td class="num"><b>1,53</b></td><td><span class="badge badge--mosquera">Vantagem: Mosquera</span></td></tr>
+            <tr><td class="metric">Dribles certos p/90</td><td class="num"><b>5,39</b></td><td class="num"><b>2,29</b></td><td><span class="badge badge--mosquera">Vantagem: Mosquera</span></td></tr>
+            <tr><td class="metric">Toques p/90</td><td class="num"><b>49,37</b></td><td class="num"><b>50,22</b></td><td><span class="badge badge--gomez">Vantagem: Gómez</span></td></tr>
+            <tr><td class="metric">Toques na área adversária p/90</td><td class="num"><b>4,71</b></td><td class="num"><b>6,56</b></td><td><span class="badge badge--gomez">Vantagem: Gómez</span></td></tr>
           </tbody>
         </table>
       </div>
@@ -1327,6 +1335,8 @@
     <div class="footer-links">
       <a href="index.html">← Visão geral da análise</a>
       <a href="mapas.html#densidade">↑ Voltar ao mapa de densidade</a>
+      <a href="comparacao.html">Comparação per90</a>
+      <a href="indice.html">Índice de decisividade</a>
       <a href="mapas.html#fotmob">FotMob</a>
     </div>
   </div>

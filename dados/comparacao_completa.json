@@ -1,0 +1,1455 @@
+{
+  "meta": {
+    "titulo": "Henry Mosquera x Andrés Gómez — base unificada FotMob",
+    "data": "2026-12-17",
+    "fontes": {
+      "fotmob": {
+        "descricao": "FotMob (Opta) — #__NEXT_DATA__ extraído em navegador real",
+        "mosquera": "https://www.fotmob.com/en-GB/players/1407217/henry-mosquera",
+        "gomez": "https://www.fotmob.com/en-GB/players/1353421/andres-gomez"
+      },
+      "datafut": {
+        "descricao": "DataFut / @DataFutebol via WhoScored-Opta, publicado pelo SuperVasco",
+        "artigo_16_12_2026": "https://www.supervasco.com/noticias/comparacao-entre-henry-mosquera-e-andres-gomez-461946.html",
+        "artigo_30_09_2026": "https://www.supervasco.com/noticias/andres-gomez-e-o-4o-em-dribles-certos-no-brasileiro-2026-456810.html"
+      }
+    },
+    "competicao": {
+      "leagueId": 268,
+      "leagueName": "Série A",
+      "season": "2026"
+    },
+    "minutos": {
+      "mosquera": 1586,
+      "gomez": 2593
+    },
+    "observacoes": [
+      "Os totais e per90 vêm do FotMob; o índice existente no projeto usa essa mesma base.",
+      "O per90 de rating é repetido como a própria nota (nota média por partida, não por 90 min).",
+      "Métricas marcadas como derivadas são cálculos realizados sobre os totais do FotMob.",
+      "DataFut/WhoScored-Opta diverge do FotMob em dribles, assistências e minutos de Mosquera; ver fontes/README.md."
+    ]
+  },
+  "players": {
+    "mosquera": {
+      "id": 1407217,
+      "nome": "Henry Mosquera",
+      "clube": "RB Bragantino",
+      "nacionalidade": "Colombia",
+      "idade": 25,
+      "nascimento": "2001-11-15",
+      "alturaCm": 175,
+      "pePreferido": "right",
+      "posicaoPrincipal": "Left Winger",
+      "posicoes": [
+        {
+          "label": "Left Midfielder",
+          "key": "leftmidfielder",
+          "shortLabel": "LM",
+          "occurrences": 3,
+          "positionId": "78",
+          "isMainPosition": false,
+          "pitchPositionData": {
+            "right": 0.17,
+            "top": 0.42,
+            "ratio": 0.3153846153846154
+          }
+        },
+        {
+          "label": "Left Winger",
+          "key": "leftwinger",
+          "shortLabel": "LW",
+          "occurrences": 23,
+          "positionId": "87",
+          "isMainPosition": true,
+          "pitchPositionData": {
+            "right": 0.17,
+            "top": 0.26
+          }
+        }
+      ],
+      "contratoAte": "2027-12-31",
+      "valorMercadoAtual": 2982818,
+      "valorMercadoFormatado": "€3m",
+      "valorMercadoData": "2026-12-01",
+      "minutos": 1586,
+      "partidas": 28,
+      "titular": 16,
+      "nota": 7.13,
+      "totais": {
+        "ShotsOnTarget": 15,
+        "aerials_won": 7,
+        "aerials_won_percent": 70.0,
+        "assists": 5,
+        "big_chance_created_team_title": 8,
+        "blocked_shots": 2,
+        "chances_created": 44,
+        "clean_sheet_team_title": 1,
+        "clearances": 1,
+        "crosses_succeeeded": 16,
+        "crosses_succeeeded_accuracy": 30.8,
+        "defensive_actions": 22,
+        "dispossessed": 39,
+        "dribbled_past": 8,
+        "dribbles_succeeded": 95,
+        "duel_won": 136,
+        "duel_won_percent": 53.1,
+        "expected_assists": 4.94,
+        "expected_goals": 3.8,
+        "expected_goals_against_while_on_pitch": 18.47,
+        "expected_goals_on_target": 3.85,
+        "fouls": 25,
+        "fouls_won": 18,
+        "goals": 2,
+        "goals_conceded_while_on_pitch": 13,
+        "headed_shots": 2,
+        "interceptions": 3,
+        "line_breaking_passes": 64,
+        "long_ball_succeeeded_accuracy": 60.9,
+        "long_balls_accurate": 14,
+        "matches_uppercase": 28,
+        "matchstats.headers.tackles": 16,
+        "minutes_played": 1586,
+        "non_penalty_xg": 3.8,
+        "player_started_matches": 16,
+        "poss_won_att_3rd_team_title": 16,
+        "rating": 7.13,
+        "recoveries": 93,
+        "red_cards": 0,
+        "shots": 47,
+        "successful_passes": 347,
+        "successful_passes_accuracy": 82.6,
+        "touches": 870,
+        "touches_opp_box": 83,
+        "won_contest_subtitle": 66.4,
+        "yellow_cards": 5
+      },
+      "por90": {
+        "ShotsOnTarget": 0.851198,
+        "aerials_won": 0.397226,
+        "aerials_won_percent": 70.0,
+        "assists": 0.283733,
+        "big_chance_created_team_title": 0.453972,
+        "blocked_shots": 0.113493,
+        "chances_created": 2.496847,
+        "clean_sheet_team_title": 0.056747,
+        "clearances": 0.056747,
+        "crosses_succeeeded": 0.907945,
+        "crosses_succeeeded_accuracy": 30.769231,
+        "defensive_actions": 1.248424,
+        "dispossessed": 2.213115,
+        "dribbled_past": 0.453972,
+        "dribbles_succeeded": 5.390921,
+        "duel_won": 7.717528,
+        "duel_won_percent": 53.125,
+        "expected_assists": 0.280318,
+        "expected_goals": 0.215807,
+        "expected_goals_against_while_on_pitch": 1.04808,
+        "expected_goals_on_target": 0.218565,
+        "fouls": 1.418663,
+        "fouls_won": 1.021438,
+        "goals": 0.113493,
+        "goals_conceded_while_on_pitch": 0.737705,
+        "headed_shots": 0.113493,
+        "interceptions": 0.17024,
+        "line_breaking_passes": 3.631778,
+        "long_ball_succeeeded_accuracy": 60.869565,
+        "long_balls_accurate": 0.794451,
+        "matches_uppercase": 1.588903,
+        "matchstats.headers.tackles": 0.907945,
+        "minutes_played": 90.0,
+        "non_penalty_xg": 0.215807,
+        "player_started_matches": 0.907945,
+        "poss_won_att_3rd_team_title": 0.907945,
+        "rating": 7.13,
+        "recoveries": 5.277427,
+        "red_cards": 0.0,
+        "shots": 2.667087,
+        "successful_passes": 19.691047,
+        "successful_passes_accuracy": 82.619048,
+        "touches": 49.369483,
+        "touches_opp_box": 4.709962,
+        "won_contest_subtitle": 66.433566,
+        "yellow_cards": 0.283733
+      },
+      "percentis": {
+        "goals": 47.6821,
+        "expected_goals": 76.1589,
+        "expected_goals_on_target": 71.5232,
+        "non_penalty_xg": 77.4834,
+        "shots": 80.7947,
+        "ShotsOnTarget": 71.5232,
+        "headed_shots": 54.3046,
+        "assists": 90.7285,
+        "expected_assists": 92.053,
+        "successful_passes": 53.6424,
+        "successful_passes_accuracy": 44.3709,
+        "long_balls_accurate": 58.2781,
+        "long_ball_succeeeded_accuracy": 58.9404,
+        "line_breaking_passes": 56.9536,
+        "chances_created": 88.7417,
+        "big_chance_created_team_title": 87.4172,
+        "crosses_succeeeded": 80.7947,
+        "crosses_succeeeded_accuracy": 78.1457,
+        "dribbles_succeeded": 100.0,
+        "won_contest_subtitle": 92.7152,
+        "duel_won": 90.7285,
+        "duel_won_percent": 87.4172,
+        "aerials_won": 56.9536,
+        "aerials_won_percent": 98.6755,
+        "touches": 67.5497,
+        "touches_opp_box": 85.4305,
+        "dispossessed": 4.6358,
+        "fouls_won": 49.6689,
+        "defensive_actions": 37.7483,
+        "matchstats.headers.tackles": 55.6291,
+        "interceptions": 24.5033,
+        "blocked_shots": 65.5629,
+        "fouls": 19.2053,
+        "recoveries": 86.0927,
+        "poss_won_att_3rd_team_title": 90.7285,
+        "dribbled_past": 49.6689,
+        "clearances": 5.9603,
+        "clean_sheet_team_title": 65.5629,
+        "goals_conceded_while_on_pitch": 48.3444,
+        "expected_goals_against_while_on_pitch": 33.7748,
+        "yellow_cards": 9.2715,
+        "red_cards": 100.0
+      },
+      "percentisPor90": {
+        "goals": 37.0861,
+        "expected_goals": 60.9272,
+        "expected_goals_on_target": 59.6026,
+        "non_penalty_xg": 64.2384,
+        "shots": 69.5364,
+        "ShotsOnTarget": 61.5894,
+        "headed_shots": 49.6689,
+        "assists": 84.106,
+        "expected_assists": 94.702,
+        "successful_passes": 20.5298,
+        "successful_passes_accuracy": 44.3709,
+        "long_balls_accurate": 35.7616,
+        "long_ball_succeeeded_accuracy": 58.9404,
+        "line_breaking_passes": 29.8013,
+        "chances_created": 84.7682,
+        "big_chance_created_team_title": 83.4437,
+        "crosses_succeeeded": 69.5364,
+        "crosses_succeeeded_accuracy": 78.1457,
+        "dribbles_succeeded": 100.0,
+        "won_contest_subtitle": 92.7152,
+        "duel_won": 92.053,
+        "duel_won_percent": 87.4172,
+        "aerials_won": 39.0728,
+        "aerials_won_percent": 98.6755,
+        "touches": 31.7881,
+        "touches_opp_box": 80.7947,
+        "dispossessed": 7.947,
+        "fouls_won": 19.2053,
+        "defensive_actions": 4.6358,
+        "matchstats.headers.tackles": 24.5033,
+        "interceptions": 11.9205,
+        "blocked_shots": 63.5762,
+        "fouls": 41.7219,
+        "recoveries": 88.0795,
+        "poss_won_att_3rd_team_title": 86.0927,
+        "dribbled_past": 82.1192,
+        "clearances": 5.9603,
+        "clean_sheet_team_title": 72.8477,
+        "goals_conceded_while_on_pitch": 94.0397,
+        "expected_goals_against_while_on_pitch": 82.7815,
+        "yellow_cards": 27.1523,
+        "red_cards": 100.0
+      },
+      "derivados": {
+        "g+a_total": {
+          "value": 7,
+          "unidade": "total"
+        },
+        "g+a_per90": {
+          "value": 0.397226,
+          "unidade": "por 90 min"
+        },
+        "xg+xa_total": {
+          "value": 8.74,
+          "unidade": "xG+xA"
+        },
+        "xg+xa_per90": {
+          "value": 0.495965,
+          "unidade": "xG+xA por 90 min"
+        },
+        "xg_minus_goals": {
+          "value": 1.8,
+          "unidade": "xG - gols"
+        },
+        "xa_minus_assists": {
+          "value": -0.06,
+          "unidade": "xA - assistências"
+        },
+        "xgot_minus_xg": {
+          "value": 0.05,
+          "unidade": "xGOT - xG"
+        },
+        "conversion_pct": {
+          "value": 4.255319,
+          "unidade": "% (gols / finalizações)"
+        },
+        "xg_per_shot": {
+          "value": 0.080851,
+          "unidade": "xG por finalização"
+        },
+        "xgot_per_shot": {
+          "value": 0.081915,
+          "unidade": "xGOT por finalização"
+        },
+        "on_target_pct": {
+          "value": 31.914894,
+          "unidade": "% (finalizações no alvo / finalizações)"
+        },
+        "goals_per_shot_on_target": {
+          "value": 0.133333,
+          "unidade": "gols por finalização no alvo"
+        },
+        "non_penalty_xg_minus_goals": {
+          "value": 1.8,
+          "unidade": "xG excl. pênalti - gols"
+        },
+        "minutes_per_goal_involvement": {
+          "value": 226.5714,
+          "unidade": "minutos por participação em gol"
+        }
+      },
+      "contagens": {
+        "shots": 47,
+        "heatmapPoints": 1035,
+        "recentMatches": 45,
+        "initialMatchesPage": 20,
+        "statSeasons": 5,
+        "statsGroups": 5,
+        "statsItems": 42,
+        "careerSeniorSeasons": 6,
+        "careerSeniorTeams": 2,
+        "marketValuePoints": 49,
+        "transfers": 1
+      },
+      "resumoShotmap": {
+        "totalShots": 47,
+        "goals": 2,
+        "uniqueMatches": 22,
+        "xGSum": 3.792001,
+        "xGOTSum": 3.832494,
+        "xGPerShot": 0.080681,
+        "xGOTPerShot": 0.081542,
+        "conversionPct": 4.2553,
+        "onTargetByXGOT": 15,
+        "onTargetPctByXGOT": 31.9149,
+        "onTargetFlagCount": 33,
+        "blockedFlagCount": 18,
+        "eventType": {
+          "Miss": 14,
+          "AttemptSaved": 31,
+          "Goal": 2
+        },
+        "situation": {
+          "FastBreak": 7,
+          "RegularPlay": 35,
+          "FromCorner": 3,
+          "SetPiece": 1,
+          "ThrowInSetPiece": 1
+        },
+        "shotType": {
+          "RightFoot": 36,
+          "LeftFoot": 8,
+          "Header": 2,
+          "OtherBodyParts": 1
+        },
+        "box": {
+          "OutsideBox": 21,
+          "InsideBox": 26
+        },
+        "period": {
+          "FirstHalf": 22,
+          "SecondHalf": 25
+        },
+        "dateMin": "2026-01-28T22:00:00Z",
+        "dateMax": "2026-11-22T22:30:00Z",
+        "xRange": [
+          72.349,
+          101.5862
+        ],
+        "yRange": [
+          18.3941,
+          51.8479
+        ]
+      },
+      "resumoHeatmap": {
+        "points": 1035,
+        "xRange": [
+          1.52,
+          104.43
+        ],
+        "yRange": [
+          0,
+          68
+        ],
+        "xMean": 67.7269,
+        "yMean": 19.3272
+      }
+    },
+    "gomez": {
+      "id": 1353421,
+      "nome": "Andrés Gómez",
+      "clube": "Vasco da Gama",
+      "nacionalidade": "Colombia",
+      "idade": 24,
+      "nascimento": "2002-09-12",
+      "alturaCm": 171,
+      "pePreferido": "right",
+      "posicaoPrincipal": "Left Winger",
+      "posicoes": [
+        {
+          "label": "Right Winger",
+          "key": "rightwinger",
+          "shortLabel": "RW",
+          "occurrences": 15,
+          "positionId": "82",
+          "isMainPosition": false,
+          "pitchPositionData": {
+            "right": 0.83,
+            "top": 0.26,
+            "ratio": 0.4777777777777778
+          }
+        },
+        {
+          "label": "Attacking Midfielder",
+          "key": "centerattackingmidfielder",
+          "shortLabel": "AM",
+          "occurrences": 1,
+          "positionId": "84",
+          "isMainPosition": false,
+          "pitchPositionData": null
+        },
+        {
+          "label": "Left Winger",
+          "key": "leftwinger",
+          "shortLabel": "LW",
+          "occurrences": 37,
+          "positionId": "87",
+          "isMainPosition": true,
+          "pitchPositionData": {
+            "right": 0.17,
+            "top": 0.26
+          }
+        },
+        {
+          "label": "Striker",
+          "key": "striker",
+          "shortLabel": "ST",
+          "occurrences": 1,
+          "positionId": "104",
+          "isMainPosition": false,
+          "pitchPositionData": null
+        }
+      ],
+      "contratoAte": "2031-01-31",
+      "valorMercadoAtual": 18137559,
+      "valorMercadoFormatado": "€18.1m",
+      "valorMercadoData": "2026-12-01",
+      "minutos": 2593,
+      "partidas": 32,
+      "titular": 30,
+      "nota": 7.13,
+      "totais": {
+        "ShotsOnTarget": 29,
+        "aerials_won": 6,
+        "aerials_won_percent": 21.4,
+        "assists": 4,
+        "big_chance_created_team_title": 9,
+        "blocked_shots": 1,
+        "chances_created": 44,
+        "clean_sheet_team_title": 3,
+        "clearances": 13,
+        "crosses_succeeeded": 22,
+        "crosses_succeeeded_accuracy": 14.5,
+        "defensive_actions": 83,
+        "dispossessed": 64,
+        "dribbled_past": 39,
+        "dribbles_succeeded": 66,
+        "duel_won": 171,
+        "duel_won_percent": 39.8,
+        "expected_assists": 6.86,
+        "expected_goals": 5.74,
+        "expected_goals_against_while_on_pitch": 31.25,
+        "expected_goals_on_target": 7.3,
+        "fouls": 39,
+        "fouls_won": 47,
+        "goals": 5,
+        "goals_conceded_while_on_pitch": 37,
+        "headed_shots": 1,
+        "interceptions": 17,
+        "line_breaking_passes": 87,
+        "long_ball_succeeeded_accuracy": 31.8,
+        "long_balls_accurate": 7,
+        "matches_uppercase": 32,
+        "matchstats.headers.tackles": 52,
+        "minutes_played": 2593,
+        "non_penalty_xg": 5.74,
+        "player_started_matches": 30,
+        "poss_won_att_3rd_team_title": 35,
+        "rating": 7.13,
+        "recoveries": 127,
+        "red_cards": 0,
+        "shots": 98,
+        "successful_passes": 452,
+        "successful_passes_accuracy": 76.1,
+        "touches": 1447,
+        "touches_opp_box": 189,
+        "won_contest_subtitle": 40.5,
+        "yellow_cards": 10
+      },
+      "por90": {
+        "ShotsOnTarget": 1.006556,
+        "aerials_won": 0.208253,
+        "aerials_won_percent": 21.428571,
+        "assists": 0.138835,
+        "big_chance_created_team_title": 0.312379,
+        "blocked_shots": 0.034709,
+        "chances_created": 1.527189,
+        "clean_sheet_team_title": 0.104126,
+        "clearances": 0.451215,
+        "crosses_succeeeded": 0.763594,
+        "crosses_succeeeded_accuracy": 14.473684,
+        "defensive_actions": 2.880833,
+        "dispossessed": 2.221365,
+        "dribbled_past": 1.353644,
+        "dribbles_succeeded": 2.290783,
+        "duel_won": 5.93521,
+        "duel_won_percent": 39.767442,
+        "expected_assists": 0.238183,
+        "expected_goals": 0.199069,
+        "expected_goals_against_while_on_pitch": 1.084654,
+        "expected_goals_on_target": 0.253253,
+        "fouls": 1.353644,
+        "fouls_won": 1.631315,
+        "goals": 0.173544,
+        "goals_conceded_while_on_pitch": 1.284227,
+        "headed_shots": 0.034709,
+        "interceptions": 0.59005,
+        "line_breaking_passes": 3.019668,
+        "long_ball_succeeeded_accuracy": 31.818182,
+        "long_balls_accurate": 0.242962,
+        "matches_uppercase": 1.110683,
+        "matchstats.headers.tackles": 1.804859,
+        "minutes_played": 90.0,
+        "non_penalty_xg": 0.199069,
+        "player_started_matches": 1.041265,
+        "poss_won_att_3rd_team_title": 1.214809,
+        "rating": 7.13,
+        "recoveries": 4.408022,
+        "red_cards": 0.0,
+        "shots": 3.401465,
+        "successful_passes": 15.688392,
+        "successful_passes_accuracy": 76.094276,
+        "touches": 50.223679,
+        "touches_opp_box": 6.559969,
+        "won_contest_subtitle": 40.490798,
+        "yellow_cards": 0.347088
+      },
+      "percentis": {
+        "goals": 79.4702,
+        "expected_goals": 88.7417,
+        "expected_goals_on_target": 93.3775,
+        "non_penalty_xg": 89.404,
+        "shots": 100.0,
+        "ShotsOnTarget": 96.6887,
+        "headed_shots": 35.0993,
+        "assists": 82.7815,
+        "expected_assists": 97.351,
+        "successful_passes": 66.2252,
+        "successful_passes_accuracy": 14.5695,
+        "long_balls_accurate": 37.0861,
+        "long_ball_succeeeded_accuracy": 7.2848,
+        "line_breaking_passes": 69.5364,
+        "chances_created": 88.7417,
+        "big_chance_created_team_title": 90.7285,
+        "crosses_succeeeded": 90.7285,
+        "crosses_succeeeded_accuracy": 17.2185,
+        "dribbles_succeeded": 98.6755,
+        "won_contest_subtitle": 31.1258,
+        "duel_won": 98.0132,
+        "duel_won_percent": 22.5166,
+        "aerials_won": 48.3444,
+        "aerials_won_percent": 25.8278,
+        "touches": 92.053,
+        "touches_opp_box": 100.0,
+        "dispossessed": 0.0,
+        "fouls_won": 84.106,
+        "defensive_actions": 93.3775,
+        "matchstats.headers.tackles": 98.0132,
+        "interceptions": 92.053,
+        "blocked_shots": 40.3974,
+        "fouls": 3.9735,
+        "recoveries": 97.351,
+        "poss_won_att_3rd_team_title": 100.0,
+        "dribbled_past": 0.6623,
+        "clearances": 80.7947,
+        "clean_sheet_team_title": 90.0662,
+        "goals_conceded_while_on_pitch": 5.9603,
+        "expected_goals_against_while_on_pitch": 13.9073,
+        "yellow_cards": 1.3245,
+        "red_cards": 100.0
+      },
+      "percentisPor90": {
+        "goals": 47.6821,
+        "expected_goals": 54.3046,
+        "expected_goals_on_target": 66.8874,
+        "non_penalty_xg": 56.9536,
+        "shots": 88.7417,
+        "ShotsOnTarget": 76.1589,
+        "headed_shots": 35.7616,
+        "assists": 62.9139,
+        "expected_assists": 84.7682,
+        "successful_passes": 6.6225,
+        "successful_passes_accuracy": 14.5695,
+        "long_balls_accurate": 4.6358,
+        "long_ball_succeeeded_accuracy": 7.2848,
+        "line_breaking_passes": 19.2053,
+        "chances_created": 52.3179,
+        "big_chance_created_team_title": 68.2119,
+        "crosses_succeeeded": 62.9139,
+        "crosses_succeeeded_accuracy": 17.2185,
+        "dribbles_succeeded": 88.0795,
+        "won_contest_subtitle": 31.1258,
+        "duel_won": 71.5232,
+        "duel_won_percent": 22.5166,
+        "aerials_won": 17.8808,
+        "aerials_won_percent": 25.8278,
+        "touches": 37.0861,
+        "touches_opp_box": 96.0265,
+        "dispossessed": 7.2848,
+        "fouls_won": 49.6689,
+        "defensive_actions": 59.6026,
+        "matchstats.headers.tackles": 77.4834,
+        "interceptions": 61.5894,
+        "blocked_shots": 41.0596,
+        "fouls": 47.0199,
+        "recoveries": 69.5364,
+        "poss_won_att_3rd_team_title": 96.6887,
+        "dribbled_past": 14.5695,
+        "clearances": 29.8013,
+        "clean_sheet_team_title": 81.457,
+        "goals_conceded_while_on_pitch": 55.6291,
+        "expected_goals_against_while_on_pitch": 79.4702,
+        "yellow_cards": 21.8543,
+        "red_cards": 100.0
+      },
+      "derivados": {
+        "g+a_total": {
+          "value": 9,
+          "unidade": "total"
+        },
+        "g+a_per90": {
+          "value": 0.312379,
+          "unidade": "por 90 min"
+        },
+        "xg+xa_total": {
+          "value": 12.6,
+          "unidade": "xG+xA"
+        },
+        "xg+xa_per90": {
+          "value": 0.437331,
+          "unidade": "xG+xA por 90 min"
+        },
+        "xg_minus_goals": {
+          "value": 0.74,
+          "unidade": "xG - gols"
+        },
+        "xa_minus_assists": {
+          "value": 2.86,
+          "unidade": "xA - assistências"
+        },
+        "xgot_minus_xg": {
+          "value": 1.56,
+          "unidade": "xGOT - xG"
+        },
+        "conversion_pct": {
+          "value": 5.102041,
+          "unidade": "% (gols / finalizações)"
+        },
+        "xg_per_shot": {
+          "value": 0.058571,
+          "unidade": "xG por finalização"
+        },
+        "xgot_per_shot": {
+          "value": 0.07449,
+          "unidade": "xGOT por finalização"
+        },
+        "on_target_pct": {
+          "value": 29.591837,
+          "unidade": "% (finalizações no alvo / finalizações)"
+        },
+        "goals_per_shot_on_target": {
+          "value": 0.172414,
+          "unidade": "gols por finalização no alvo"
+        },
+        "non_penalty_xg_minus_goals": {
+          "value": 0.74,
+          "unidade": "xG excl. pênalti - gols"
+        },
+        "minutes_per_goal_involvement": {
+          "value": 288.1111,
+          "unidade": "minutos por participação em gol"
+        }
+      },
+      "contagens": {
+        "shots": 98,
+        "heatmapPoints": 1714,
+        "recentMatches": 69,
+        "initialMatchesPage": 20,
+        "statSeasons": 7,
+        "statsGroups": 5,
+        "statsItems": 42,
+        "careerSeniorSeasons": 9,
+        "careerSeniorTeams": 6,
+        "marketValuePoints": 49,
+        "transfers": 4
+      },
+      "resumoShotmap": {
+        "totalShots": 98,
+        "goals": 5,
+        "uniqueMatches": 31,
+        "xGSum": 5.832278,
+        "xGOTSum": 7.006069,
+        "xGPerShot": 0.059513,
+        "xGOTPerShot": 0.07149,
+        "conversionPct": 5.102,
+        "onTargetByXGOT": 29,
+        "onTargetPctByXGOT": 29.5918,
+        "onTargetFlagCount": 57,
+        "blockedFlagCount": 28,
+        "eventType": {
+          "AttemptSaved": 52,
+          "Miss": 38,
+          "Post": 3,
+          "Goal": 5
+        },
+        "situation": {
+          "RegularPlay": 71,
+          "FastBreak": 11,
+          "FromCorner": 11,
+          "IndividualPlay": 2,
+          "SetPiece": 3
+        },
+        "shotType": {
+          "LeftFoot": 35,
+          "RightFoot": 61,
+          "OtherBodyParts": 1,
+          "Header": 1
+        },
+        "box": {
+          "InsideBox": 56,
+          "OutsideBox": 42
+        },
+        "period": {
+          "FirstHalf": 51,
+          "SecondHalf": 47
+        },
+        "dateMin": "2026-01-29T23:00:00Z",
+        "dateMax": "2026-11-29T22:30:00Z",
+        "xRange": [
+          67.8442,
+          103.8621
+        ],
+        "yRange": [
+          16.1521,
+          54.9471
+        ]
+      },
+      "resumoHeatmap": {
+        "points": 1714,
+        "xRange": [
+          2.75,
+          105
+        ],
+        "yRange": [
+          0,
+          68
+        ],
+        "xMean": 71.0905,
+        "yMean": 26.7444
+      }
+    }
+  },
+  "metricas": {
+    "goals": {
+      "titulo": "Goals",
+      "grupo": "Shooting",
+      "chave": "goals",
+      "fonte": "FotMob (Opta) — firstSeasonStats.statsSection",
+      "unidade": "contagem",
+      "temPer90": true,
+      "temPercentil": true
+    },
+    "expected_goals": {
+      "titulo": "xG",
+      "grupo": "Shooting",
+      "chave": "expected_goals",
+      "fonte": "FotMob (Opta) — firstSeasonStats.statsSection",
+      "unidade": "xG/xA (decimal)",
+      "temPer90": true,
+      "temPercentil": true
+    },
+    "expected_goals_on_target": {
+      "titulo": "xGOT",
+      "grupo": "Shooting",
+      "chave": "expected_goals_on_target",
+      "fonte": "FotMob (Opta) — firstSeasonStats.statsSection",
+      "unidade": "xG/xA (decimal)",
+      "temPer90": true,
+      "temPercentil": true
+    },
+    "non_penalty_xg": {
+      "titulo": "xG excl. penalty",
+      "grupo": "Shooting",
+      "chave": "non_penalty_xg",
+      "fonte": "FotMob (Opta) — firstSeasonStats.statsSection",
+      "unidade": "xG/xA (decimal)",
+      "temPer90": true,
+      "temPercentil": true
+    },
+    "shots": {
+      "titulo": "Shots",
+      "grupo": "Shooting",
+      "chave": "shots",
+      "fonte": "FotMob (Opta) — firstSeasonStats.statsSection",
+      "unidade": "contagem",
+      "temPer90": true,
+      "temPercentil": true
+    },
+    "ShotsOnTarget": {
+      "titulo": "Shots on target",
+      "grupo": "Shooting",
+      "chave": "ShotsOnTarget",
+      "fonte": "FotMob (Opta) — firstSeasonStats.statsSection",
+      "unidade": "contagem",
+      "temPer90": true,
+      "temPercentil": true
+    },
+    "headed_shots": {
+      "titulo": "Headed shots",
+      "grupo": "Shooting",
+      "chave": "headed_shots",
+      "fonte": "FotMob (Opta) — firstSeasonStats.statsSection",
+      "unidade": "contagem",
+      "temPer90": true,
+      "temPercentil": true
+    },
+    "assists": {
+      "titulo": "Assists",
+      "grupo": "Passing",
+      "chave": "assists",
+      "fonte": "FotMob (Opta) — firstSeasonStats.statsSection",
+      "unidade": "contagem",
+      "temPer90": true,
+      "temPercentil": true
+    },
+    "expected_assists": {
+      "titulo": "xA",
+      "grupo": "Passing",
+      "chave": "expected_assists",
+      "fonte": "FotMob (Opta) — firstSeasonStats.statsSection",
+      "unidade": "xG/xA (decimal)",
+      "temPer90": true,
+      "temPercentil": true
+    },
+    "successful_passes": {
+      "titulo": "Accurate passes",
+      "grupo": "Passing",
+      "chave": "successful_passes",
+      "fonte": "FotMob (Opta) — firstSeasonStats.statsSection",
+      "unidade": "contagem",
+      "temPer90": true,
+      "temPercentil": true
+    },
+    "successful_passes_accuracy": {
+      "titulo": "Pass accuracy",
+      "grupo": "Passing",
+      "chave": "successful_passes_accuracy",
+      "fonte": "FotMob (Opta) — firstSeasonStats.statsSection",
+      "unidade": "%",
+      "temPer90": true,
+      "temPercentil": true
+    },
+    "long_balls_accurate": {
+      "titulo": "Accurate long balls",
+      "grupo": "Passing",
+      "chave": "long_balls_accurate",
+      "fonte": "FotMob (Opta) — firstSeasonStats.statsSection",
+      "unidade": "contagem",
+      "temPer90": true,
+      "temPercentil": true
+    },
+    "long_ball_succeeeded_accuracy": {
+      "titulo": "Long ball accuracy",
+      "grupo": "Passing",
+      "chave": "long_ball_succeeeded_accuracy",
+      "fonte": "FotMob (Opta) — firstSeasonStats.statsSection",
+      "unidade": "%",
+      "temPer90": true,
+      "temPercentil": true
+    },
+    "line_breaking_passes": {
+      "titulo": "Line-breaking passes",
+      "grupo": "Passing",
+      "chave": "line_breaking_passes",
+      "fonte": "FotMob (Opta) — firstSeasonStats.statsSection",
+      "unidade": "contagem",
+      "temPer90": true,
+      "temPercentil": true
+    },
+    "chances_created": {
+      "titulo": "Chances created",
+      "grupo": "Passing",
+      "chave": "chances_created",
+      "fonte": "FotMob (Opta) — firstSeasonStats.statsSection",
+      "unidade": "contagem",
+      "temPer90": true,
+      "temPercentil": true
+    },
+    "big_chance_created_team_title": {
+      "titulo": "Big chances created",
+      "grupo": "Passing",
+      "chave": "big_chance_created_team_title",
+      "fonte": "FotMob (Opta) — firstSeasonStats.statsSection",
+      "unidade": "contagem",
+      "temPer90": true,
+      "temPercentil": true
+    },
+    "crosses_succeeeded": {
+      "titulo": "Successful crosses",
+      "grupo": "Passing",
+      "chave": "crosses_succeeeded",
+      "fonte": "FotMob (Opta) — firstSeasonStats.statsSection",
+      "unidade": "contagem",
+      "temPer90": true,
+      "temPercentil": true
+    },
+    "crosses_succeeeded_accuracy": {
+      "titulo": "Cross accuracy",
+      "grupo": "Passing",
+      "chave": "crosses_succeeeded_accuracy",
+      "fonte": "FotMob (Opta) — firstSeasonStats.statsSection",
+      "unidade": "%",
+      "temPer90": true,
+      "temPercentil": true
+    },
+    "dribbles_succeeded": {
+      "titulo": "Dribbles",
+      "grupo": "Possession",
+      "chave": "dribbles_succeeded",
+      "fonte": "FotMob (Opta) — firstSeasonStats.statsSection",
+      "unidade": "contagem",
+      "temPer90": true,
+      "temPercentil": true
+    },
+    "won_contest_subtitle": {
+      "titulo": "Dribbles success rate",
+      "grupo": "Possession",
+      "chave": "won_contest_subtitle",
+      "fonte": "FotMob (Opta) — firstSeasonStats.statsSection",
+      "unidade": "%",
+      "temPer90": true,
+      "temPercentil": true
+    },
+    "duel_won": {
+      "titulo": "Duels won",
+      "grupo": "Possession",
+      "chave": "duel_won",
+      "fonte": "FotMob (Opta) — firstSeasonStats.statsSection",
+      "unidade": "contagem",
+      "temPer90": true,
+      "temPercentil": true
+    },
+    "duel_won_percent": {
+      "titulo": "Duels won %",
+      "grupo": "Possession",
+      "chave": "duel_won_percent",
+      "fonte": "FotMob (Opta) — firstSeasonStats.statsSection",
+      "unidade": "%",
+      "temPer90": true,
+      "temPercentil": true
+    },
+    "aerials_won": {
+      "titulo": "Aerials won",
+      "grupo": "Possession",
+      "chave": "aerials_won",
+      "fonte": "FotMob (Opta) — firstSeasonStats.statsSection",
+      "unidade": "contagem",
+      "temPer90": true,
+      "temPercentil": true
+    },
+    "aerials_won_percent": {
+      "titulo": "Aerials won %",
+      "grupo": "Possession",
+      "chave": "aerials_won_percent",
+      "fonte": "FotMob (Opta) — firstSeasonStats.statsSection",
+      "unidade": "%",
+      "temPer90": true,
+      "temPercentil": true
+    },
+    "touches": {
+      "titulo": "Touches",
+      "grupo": "Possession",
+      "chave": "touches",
+      "fonte": "FotMob (Opta) — firstSeasonStats.statsSection",
+      "unidade": "contagem",
+      "temPer90": true,
+      "temPercentil": true
+    },
+    "touches_opp_box": {
+      "titulo": "Touches in opposition box",
+      "grupo": "Possession",
+      "chave": "touches_opp_box",
+      "fonte": "FotMob (Opta) — firstSeasonStats.statsSection",
+      "unidade": "contagem",
+      "temPer90": true,
+      "temPercentil": true
+    },
+    "dispossessed": {
+      "titulo": "Dispossessed",
+      "grupo": "Possession",
+      "chave": "dispossessed",
+      "fonte": "FotMob (Opta) — firstSeasonStats.statsSection",
+      "unidade": "contagem",
+      "temPer90": true,
+      "temPercentil": true
+    },
+    "fouls_won": {
+      "titulo": "Fouls won",
+      "grupo": "Possession",
+      "chave": "fouls_won",
+      "fonte": "FotMob (Opta) — firstSeasonStats.statsSection",
+      "unidade": "contagem",
+      "temPer90": true,
+      "temPercentil": true
+    },
+    "defensive_actions": {
+      "titulo": "Defensive actions",
+      "grupo": "Defending",
+      "chave": "defensive_actions",
+      "fonte": "FotMob (Opta) — firstSeasonStats.statsSection",
+      "unidade": "contagem",
+      "temPer90": true,
+      "temPercentil": true
+    },
+    "matchstats.headers.tackles": {
+      "titulo": "Tackles",
+      "grupo": "Defending",
+      "chave": "matchstats.headers.tackles",
+      "fonte": "FotMob (Opta) — firstSeasonStats.statsSection",
+      "unidade": "contagem",
+      "temPer90": true,
+      "temPercentil": true
+    },
+    "interceptions": {
+      "titulo": "Interceptions",
+      "grupo": "Defending",
+      "chave": "interceptions",
+      "fonte": "FotMob (Opta) — firstSeasonStats.statsSection",
+      "unidade": "contagem",
+      "temPer90": true,
+      "temPercentil": true
+    },
+    "blocked_shots": {
+      "titulo": "Blocked scoring attempt",
+      "grupo": "Defending",
+      "chave": "blocked_shots",
+      "fonte": "FotMob (Opta) — firstSeasonStats.statsSection",
+      "unidade": "contagem",
+      "temPer90": true,
+      "temPercentil": true
+    },
+    "fouls": {
+      "titulo": "Fouls committed",
+      "grupo": "Defending",
+      "chave": "fouls",
+      "fonte": "FotMob (Opta) — firstSeasonStats.statsSection",
+      "unidade": "contagem",
+      "temPer90": true,
+      "temPercentil": true
+    },
+    "recoveries": {
+      "titulo": "Recoveries",
+      "grupo": "Defending",
+      "chave": "recoveries",
+      "fonte": "FotMob (Opta) — firstSeasonStats.statsSection",
+      "unidade": "contagem",
+      "temPer90": true,
+      "temPercentil": true
+    },
+    "poss_won_att_3rd_team_title": {
+      "titulo": "Possession won final 3rd",
+      "grupo": "Defending",
+      "chave": "poss_won_att_3rd_team_title",
+      "fonte": "FotMob (Opta) — firstSeasonStats.statsSection",
+      "unidade": "contagem",
+      "temPer90": true,
+      "temPercentil": true
+    },
+    "dribbled_past": {
+      "titulo": "Dribbled past",
+      "grupo": "Defending",
+      "chave": "dribbled_past",
+      "fonte": "FotMob (Opta) — firstSeasonStats.statsSection",
+      "unidade": "contagem",
+      "temPer90": true,
+      "temPercentil": true
+    },
+    "clearances": {
+      "titulo": "Clearances",
+      "grupo": "Defending",
+      "chave": "clearances",
+      "fonte": "FotMob (Opta) — firstSeasonStats.statsSection",
+      "unidade": "contagem",
+      "temPer90": true,
+      "temPercentil": true
+    },
+    "clean_sheet_team_title": {
+      "titulo": "Clean sheets",
+      "grupo": "Defending",
+      "chave": "clean_sheet_team_title",
+      "fonte": "FotMob (Opta) — firstSeasonStats.statsSection",
+      "unidade": "contagem",
+      "temPer90": true,
+      "temPercentil": true
+    },
+    "goals_conceded_while_on_pitch": {
+      "titulo": "Goals conceded while on pitch",
+      "grupo": "Defending",
+      "chave": "goals_conceded_while_on_pitch",
+      "fonte": "FotMob (Opta) — firstSeasonStats.statsSection",
+      "unidade": "contagem",
+      "temPer90": true,
+      "temPercentil": true
+    },
+    "expected_goals_against_while_on_pitch": {
+      "titulo": "xG against while on pitch",
+      "grupo": "Defending",
+      "chave": "expected_goals_against_while_on_pitch",
+      "fonte": "FotMob (Opta) — firstSeasonStats.statsSection",
+      "unidade": "xG/xA (decimal)",
+      "temPer90": true,
+      "temPercentil": true
+    },
+    "yellow_cards": {
+      "titulo": "Yellow cards",
+      "grupo": "Discipline",
+      "chave": "yellow_cards",
+      "fonte": "FotMob (Opta) — firstSeasonStats.statsSection",
+      "unidade": "contagem",
+      "temPer90": true,
+      "temPercentil": true
+    },
+    "red_cards": {
+      "titulo": "Red cards",
+      "grupo": "Discipline",
+      "chave": "red_cards",
+      "fonte": "FotMob (Opta) — firstSeasonStats.statsSection",
+      "unidade": "contagem",
+      "temPer90": true,
+      "temPercentil": true
+    },
+    "matches_uppercase": {
+      "titulo": "Partidas",
+      "grupo": "Básico",
+      "chave": "matches_uppercase",
+      "fonte": "FotMob — mainLeague.stats/topStatCard",
+      "unidade": "contagem",
+      "temPer90": true,
+      "temPercentil": false
+    },
+    "player_started_matches": {
+      "titulo": "Titular",
+      "grupo": "Básico",
+      "chave": "player_started_matches",
+      "fonte": "FotMob — mainLeague.stats/topStatCard",
+      "unidade": "contagem",
+      "temPer90": true,
+      "temPercentil": false
+    },
+    "minutes_played": {
+      "titulo": "Minutos jogados",
+      "grupo": "Básico",
+      "chave": "minutes_played",
+      "fonte": "FotMob — mainLeague.stats/topStatCard",
+      "unidade": "minutos",
+      "temPer90": true,
+      "temPercentil": false
+    },
+    "rating": {
+      "titulo": "Nota média",
+      "grupo": "Básico",
+      "chave": "rating",
+      "fonte": "FotMob — mainLeague.stats/topStatCard",
+      "unidade": "nota média por partida",
+      "temPer90": true,
+      "temPercentil": false
+    },
+    "g+a_total": {
+      "titulo": "Gols + assistências (total)",
+      "grupo": "Derivados",
+      "chave": "g+a_total",
+      "fonte": "Derivado — cálculo sobre FotMob (Opta)",
+      "formula": "goals + assists",
+      "unidade": "total"
+    },
+    "g+a_per90": {
+      "titulo": "Gols + assistências por 90",
+      "grupo": "Derivados",
+      "chave": "g+a_per90",
+      "fonte": "Derivado — cálculo sobre FotMob (Opta)",
+      "formula": "(goals + assists) * 90 / minutes",
+      "unidade": "por 90 min"
+    },
+    "xg+xa_total": {
+      "titulo": "xG + xA (total)",
+      "grupo": "Derivados",
+      "chave": "xg+xa_total",
+      "fonte": "Derivado — cálculo sobre FotMob (Opta)",
+      "formula": "expected_goals + expected_assists",
+      "unidade": "xG+xA"
+    },
+    "xg+xa_per90": {
+      "titulo": "xG + xA por 90",
+      "grupo": "Derivados",
+      "chave": "xg+xa_per90",
+      "fonte": "Derivado — cálculo sobre FotMob (Opta)",
+      "formula": "(expected_goals + expected_assists) * 90 / minutes",
+      "unidade": "xG+xA por 90 min"
+    },
+    "xg_minus_goals": {
+      "titulo": "xG − gols",
+      "grupo": "Derivados",
+      "chave": "xg_minus_goals",
+      "fonte": "Derivado — cálculo sobre FotMob (Opta)",
+      "formula": "expected_goals - goals",
+      "unidade": "xG - gols"
+    },
+    "xa_minus_assists": {
+      "titulo": "xA − assistências",
+      "grupo": "Derivados",
+      "chave": "xa_minus_assists",
+      "fonte": "Derivado — cálculo sobre FotMob (Opta)",
+      "formula": "expected_assists - assists",
+      "unidade": "xA - assistências"
+    },
+    "xgot_minus_xg": {
+      "titulo": "xGOT − xG",
+      "grupo": "Derivados",
+      "chave": "xgot_minus_xg",
+      "fonte": "Derivado — cálculo sobre FotMob (Opta)",
+      "formula": "expected_goals_on_target - expected_goals",
+      "unidade": "xGOT - xG"
+    },
+    "conversion_pct": {
+      "titulo": "Conversão de finalizações (%)",
+      "grupo": "Derivados",
+      "chave": "conversion_pct",
+      "fonte": "Derivado — cálculo sobre FotMob (Opta)",
+      "formula": "100 * goals / shots",
+      "unidade": "%"
+    },
+    "xg_per_shot": {
+      "titulo": "xG por finalização",
+      "grupo": "Derivados",
+      "chave": "xg_per_shot",
+      "fonte": "Derivado — cálculo sobre FotMob (Opta)",
+      "formula": "expected_goals / shots",
+      "unidade": "xG por finalização"
+    },
+    "xgot_per_shot": {
+      "titulo": "xGOT por finalização",
+      "grupo": "Derivados",
+      "chave": "xgot_per_shot",
+      "fonte": "Derivado — cálculo sobre FotMob (Opta)",
+      "formula": "expected_goals_on_target / shots",
+      "unidade": "xGOT por finalização"
+    },
+    "on_target_pct": {
+      "titulo": "Acerto no alvo (%)",
+      "grupo": "Derivados",
+      "chave": "on_target_pct",
+      "fonte": "Derivado — cálculo sobre FotMob (Opta)",
+      "formula": "100 * ShotsOnTarget / shots",
+      "unidade": "%"
+    },
+    "goals_per_shot_on_target": {
+      "titulo": "Gols por finalização no alvo",
+      "grupo": "Derivados",
+      "chave": "goals_per_shot_on_target",
+      "fonte": "Derivado — cálculo sobre FotMob (Opta)",
+      "formula": "goals / ShotsOnTarget",
+      "unidade": "gols por finalização no alvo"
+    },
+    "non_penalty_xg_minus_goals": {
+      "titulo": "xG excl. pênalti − gols",
+      "grupo": "Derivados",
+      "chave": "non_penalty_xg_minus_goals",
+      "fonte": "Derivado — cálculo sobre FotMob (Opta)",
+      "formula": "non_penalty_xg - goals",
+      "unidade": "xG excl. pênalti - gols"
+    },
+    "minutes_per_goal_involvement": {
+      "titulo": "Minutos por participação em gol",
+      "grupo": "Derivados",
+      "chave": "minutes_per_goal_involvement",
+      "fonte": "Derivado — cálculo sobre FotMob (Opta)",
+      "formula": "minutes / (goals + assists)",
+      "unidade": "minutos"
+    }
+  },
+  "verificacao": {
+    "numeros_conhecidos": [
+      {
+        "metrica": "gols",
+        "chave": "goals",
+        "mosquera": 2,
+        "gomez": 5,
+        "esperadoMosquera": 2,
+        "esperadoGomez": 5,
+        "ok": true
+      },
+      {
+        "metrica": "assistências",
+        "chave": "assists",
+        "mosquera": 5,
+        "gomez": 4,
+        "esperadoMosquera": 5,
+        "esperadoGomez": 4,
+        "ok": true
+      },
+      {
+        "metrica": "xG",
+        "chave": "expected_goals",
+        "mosquera": 3.8,
+        "gomez": 5.74,
+        "esperadoMosquera": 3.8,
+        "esperadoGomez": 5.74,
+        "ok": true
+      },
+      {
+        "metrica": "xA",
+        "chave": "expected_assists",
+        "mosquera": 4.94,
+        "gomez": 6.86,
+        "esperadoMosquera": 4.94,
+        "esperadoGomez": 6.86,
+        "ok": true
+      },
+      {
+        "metrica": "dribles certos",
+        "chave": "dribbles_succeeded",
+        "mosquera": 95,
+        "gomez": 66,
+        "esperadoMosquera": 95,
+        "esperadoGomez": 66,
+        "ok": true
+      },
+      {
+        "metrica": "minutos",
+        "chave": "minutes_played",
+        "mosquera": 1586,
+        "gomez": 2593,
+        "esperadoMosquera": 1586,
+        "esperadoGomez": 2593,
+        "ok": true
+      },
+      {
+        "metrica": "finalizações",
+        "chave": "shots",
+        "mosquera": 47,
+        "gomez": 98,
+        "esperadoMosquera": 47,
+        "esperadoGomez": 98,
+        "ok": true
+      }
+    ],
+    "divergencias": [],
+    "avisos_fotmob": [
+      {
+        "jogador": "Henry Mosquera",
+        "tipo": "rating_divergencia_interna",
+        "detalhe": "mainLeague.stats=7.13; topStatCard=7.12"
+      },
+      {
+        "jogador": "Henry Mosquera",
+        "tipo": "shotmap_xg_vs_stats",
+        "detalhe": "soma shotmap=3.792001 vs statsSection=3.8"
+      },
+      {
+        "jogador": "Henry Mosquera",
+        "tipo": "shotmap_xgot_vs_stats",
+        "detalhe": "soma shotmap=3.832494 vs statsSection=3.85"
+      },
+      {
+        "jogador": "Henry Mosquera",
+        "tipo": "shotmap_ontarget_flag",
+        "detalhe": "isOnTarget=true: 33; xGOT>0: 15; stat ShotsOnTarget: 15 (isBlocked=true em 18 chutes)"
+      },
+      {
+        "jogador": "Andrés Gómez",
+        "tipo": "rating_divergencia_interna",
+        "detalhe": "mainLeague.stats=7.13; topStatCard=7.12"
+      },
+      {
+        "jogador": "Andrés Gómez",
+        "tipo": "shotmap_xg_vs_stats",
+        "detalhe": "soma shotmap=5.832278 vs statsSection=5.74"
+      },
+      {
+        "jogador": "Andrés Gómez",
+        "tipo": "shotmap_xgot_vs_stats",
+        "detalhe": "soma shotmap=7.006069 vs statsSection=7.3"
+      },
+      {
+        "jogador": "Andrés Gómez",
+        "tipo": "shotmap_ontarget_flag",
+        "detalhe": "isOnTarget=true: 57; xGOT>0: 29; stat ShotsOnTarget: 29 (isBlocked=true em 28 chutes)"
+      }
+    ],
+    "divergencias_fontes": [
+      {
+        "metrica": "Dribles certos",
+        "datafut": {
+          "mosquera": 82,
+          "gomez": 47,
+          "acerto": "59,5% x 35,7%"
+        },
+        "fotmob": {
+          "mosquera": 95,
+          "gomez": 66,
+          "acerto": "66,4% x 40,5%"
+        }
+      },
+      {
+        "metrica": "Assistências",
+        "datafut": {
+          "mosquera": 5,
+          "gomez": 5
+        },
+        "fotmob": {
+          "mosquera": 5,
+          "gomez": 4
+        }
+      },
+      {
+        "metrica": "Minutos (Mosquera)",
+        "datafut": {
+          "mosquera": 1595
+        },
+        "fotmob": {
+          "mosquera": 1586
+        }
+      }
+    ]
+  }
+}
