@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Mapa de densidade de drible interativo, perfis e estatísticas do FotMob para Henry Mosquera e Andrés Gómez — Brasileirão Série A 2026.">
+<meta name="description" content="Painel com mapas de densidade de drible, estatísticas, perfis e fontes para Henry Mosquera e Andrés Gómez — Brasileirão Série A 2026.">
 <meta name="theme-color" content="#070d1c">
 <link rel="icon" href="data:,">
-<title>Mapas &amp; densidade de drible | Mosquera x Gómez</title>
+<title>Mapas &amp; estatísticas | Mosquera x Gómez</title>
 <style>
   /* ============================================================
      Tokens — shared palette with index.html
@@ -366,7 +366,6 @@
     background: var(--m-soft); border: 1px solid rgba(56,189,248,.28); border-left: 3px solid var(--m);
   }
   .notice strong { color: var(--text); }
-  .notice--illustrative { background: var(--g-soft); border-color: rgba(167,139,250,.3); border-left-color: var(--g); }
   .notice--warn { background: rgba(251,191,36,.08); border-color: rgba(251,191,36,.28); border-left-color: var(--amber); }
   .notice--diverge { background: rgba(251,191,36,.07); border-color: rgba(251,191,36,.26); border-left-color: var(--amber); }
   .notice p + p { margin-top: .5rem; }
@@ -426,7 +425,7 @@
   .career strong { color: var(--text); font-weight: 600; }
 
   /* ============================================================
-     Strengths / explain / paths / original map
+     Strengths / explain / original map
      ============================================================ */
   .strengths { display: grid; grid-template-columns: 1fr; gap: 1.1rem; margin-top: 1.8rem; }
   @media (min-width: 768px) { .strengths { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -447,13 +446,6 @@
   .explain h3 { font-size: .93rem; font-weight: 800; color: var(--text); }
   .explain p { margin-top: .45rem; font-size: .88rem; color: var(--text-muted); }
 
-  .path-grid { display: grid; grid-template-columns: 1fr; gap: 1.1rem; margin-top: 1.6rem; }
-  @media (min-width: 820px) { .path-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  .pitch-svg {
-    display: block; width: 100%; height: auto;
-    border-radius: var(--radius-sm); border: 1px solid rgba(148,163,184,.22);
-    background: #07162b;
-  }
 
   .original-details {
     margin-top: 1.6rem; border-radius: var(--radius); border: 1px solid var(--border);
@@ -504,59 +496,312 @@
     html { scroll-behavior: auto; }
     *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
   }
+
+  /* ============================================================
+     Redesign layer — dashboard, tabs, KPIs, data-driven corridors
+     ============================================================ */
+  :root {
+    --bg: #070d1c;
+    --bg-2: #0b1428;
+    --surface: linear-gradient(180deg, rgba(20, 34, 64, .72), rgba(11, 20, 40, .58));
+    --surface-2: rgba(255, 255, 255, .06);
+    --border: rgba(148, 163, 184, .18);
+    --text: #eef3ff;
+    --text-muted: #b6c2d9;
+    --text-dim: #8b99b8;
+    --m: #38bdf8;
+    --m-2: #7dd3fc;
+    --g: #a78bfa;
+    --shadow: 0 22px 55px rgba(0, 0, 0, .38), inset 0 1px 0 rgba(255, 255, 255, .04);
+    --radius: 20px;
+    --radius-sm: 14px;
+  }
+  [hidden] { display: none !important; }
+  html, body { max-width: 100%; }
+  body {
+    background:
+      radial-gradient(1100px 620px at 10% -8%, rgba(56, 189, 248, 0.17), transparent 62%),
+      radial-gradient(950px 580px at 92% 2%, rgba(167, 139, 250, 0.14), transparent 60%),
+      linear-gradient(180deg, var(--bg-2) 0%, var(--bg) 55%);
+  }
+  ::selection { background: rgba(56, 189, 248, .3); }
+
+  /* Shared sticky top bar (header + tabs) */
+  .site-top {
+    position: sticky; top: 0; z-index: 120;
+    background: rgba(7, 13, 28, .86);
+    border-bottom: 1px solid rgba(148, 163, 184, .16);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+  }
+  .site-top .site-header {
+    position: static; background: transparent; border-bottom: 0;
+    backdrop-filter: none; -webkit-backdrop-filter: none;
+  }
+  .site-header__inner {
+    flex-wrap: nowrap; padding-block: .55rem; gap: .5rem .8rem;
+  }
+  .brand__mark {
+    width: 32px; height: 32px; border-radius: 10px; font-size: .95rem;
+    background: linear-gradient(135deg, rgba(56, 189, 248, .24), rgba(167, 139, 250, .24));
+    border: 1px solid rgba(56, 189, 248, .36);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), 0 6px 16px rgba(56, 189, 248, .12);
+  }
+  .brand__text strong { font-size: .92rem; }
+  .brand__text small { font-size: .64rem; color: var(--text-dim); }
+  .main-nav { margin-left: auto; justify-content: flex-end; min-width: 0; }
+  .nav-pill {
+    padding: .38rem .72rem; font-size: .78rem;
+    border-color: rgba(148, 163, 184, .18); background: rgba(255, 255, 255, .04);
+  }
+  .nav-pill[aria-current="page"] { box-shadow: 0 6px 16px rgba(56, 189, 248, .22); }
+
+  .tabbar { border-top: 1px solid rgba(148, 163, 184, .10); }
+  .tabbar__inner {
+    display: flex; align-items: center; gap: .4rem;
+    overflow-x: auto; padding-block: .48rem;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  }
+  .tabbar__inner::-webkit-scrollbar { display: none; }
+  .tab {
+    appearance: none; cursor: pointer; white-space: nowrap;
+    display: inline-flex; align-items: center; gap: .4rem;
+    padding: .46rem .85rem; border-radius: 999px;
+    font-family: inherit; font-size: .79rem; font-weight: 700;
+    color: var(--text-muted); background: rgba(255, 255, 255, .035);
+    border: 1px solid rgba(148, 163, 184, .16);
+    transition: color .2s ease, border-color .2s ease, background .2s ease, box-shadow .2s ease, transform .15s ease;
+  }
+  .tab:hover { color: var(--text); border-color: rgba(56, 189, 248, .45); background: var(--m-soft); }
+  .tab:active { transform: translateY(1px); }
+  .tab[aria-selected="true"] {
+    color: #04101f; border-color: transparent;
+    background: linear-gradient(100deg, var(--m), var(--g));
+    box-shadow: 0 6px 18px rgba(56, 189, 248, .24);
+  }
+  .tab:focus-visible { outline: 3px solid var(--m-2); outline-offset: 2px; }
+
+  /* Panels */
+  .tab-panel[hidden] { display: none; }
+  .tab-panel.is-entering { animation: panelIn .34s cubic-bezier(.22, .9, .32, 1) both; }
+  @keyframes panelIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: none; }
+  }
+  .tab-panel .section { padding-block: clamp(1.4rem, 3vw, 2.1rem); }
+  .tab-panel .section + .section { border-top: 0; }
+  section[id], footer[id] { scroll-margin-top: 130px; }
+
+  /* Hero compact */
+  .hero { padding-block: clamp(1.5rem, 3.4vw, 2.3rem) clamp(1.5rem, 3.4vw, 2.1rem); }
+  .hero h1 { font-size: clamp(1.75rem, 4.8vw, 3rem); margin-top: .55rem; max-width: 25ch; }
+  .hero .subtitle { margin-top: .8rem; max-width: 76ch; font-size: clamp(.9rem, 1.8vw, .98rem); }
+  .hero-tags { margin-top: .95rem; gap: .45rem; }
+  .pill { background: rgba(255, 255, 255, .045); }
+
+  /* KPI strip */
+  .kpi-wrap { padding-top: clamp(1.1rem, 2.6vw, 1.7rem); }
+  .kpi-strip {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem;
+  }
+  @media (max-width: 900px) { .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .kpi-card {
+    position: relative; overflow: hidden; min-width: 0;
+    padding: .82rem .95rem .78rem; border-radius: var(--radius-sm);
+    border: 1px solid rgba(148, 163, 184, .16);
+    background: linear-gradient(180deg, rgba(20, 34, 64, .74), rgba(11, 20, 40, .62));
+    box-shadow: 0 12px 30px rgba(0, 0, 0, .24), inset 0 1px 0 rgba(255, 255, 255, .04);
+  }
+  .kpi-card::before {
+    content: ""; position: absolute; inset: 0 0 auto 0; height: 2px;
+    background: linear-gradient(90deg, var(--m), var(--g));
+  }
+  .kpi-label {
+    font-size: .63rem; font-weight: 800; letter-spacing: .11em; text-transform: uppercase;
+    color: var(--text-dim);
+  }
+  .kpi-values {
+    display: grid; grid-template-columns: 1fr auto 1fr; align-items: baseline;
+    gap: .35rem; margin-top: .55rem;
+  }
+  .kpi-val {
+    font-size: clamp(1.1rem, 2.3vw, 1.45rem); font-weight: 800; line-height: 1;
+    letter-spacing: -.025em; font-variant-numeric: tabular-nums;
+  }
+  .kpi-val--m { color: var(--m-2); }
+  .kpi-val--g { color: #c4b5fd; }
+  .kpi-val:last-child { text-align: right; }
+  .kpi-vs { font-size: .6rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--text-dim); }
+  .kpi-sub { display: block; margin-top: .45rem; font-size: .68rem; color: var(--text-dim); }
+  .kpi-foot { margin-top: .55rem; font-size: .72rem; color: var(--text-dim); }
+
+  /* Refined cards & controls */
+  .card, .pitch-card, .profile-card, .strength-card, .table-wrap, .summary-quote, .original-details, .explain {
+    border-color: rgba(148, 163, 184, .16);
+    box-shadow: var(--shadow);
+  }
+  .pitch-card, .profile-card, .strength-card { transition: border-color .25s ease, transform .25s ease, box-shadow .25s ease; }
+  .profile-card:hover, .strength-card:hover { border-color: rgba(148, 163, 184, .32); transform: translateY(-2px); }
+  .control-panel { padding: 1rem 1.15rem; gap: .85rem; }
+  .control-label { color: var(--text-dim); }
+  .seg-btn { padding: .46rem .88rem; background: rgba(255, 255, 255, .045); }
+  .seg-btn[aria-pressed="true"] { box-shadow: 0 5px 14px rgba(56, 189, 248, .2); }
+  .chip--count {
+    color: #cbd5e1; background: rgba(255, 255, 255, .05);
+    border-color: rgba(148, 163, 184, .24);
+  }
+  .stats-strip { margin-top: 1rem; }
+  .pitch-stage { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .02), inset 0 18px 40px rgba(0, 0, 0, .25); }
+
+  /* Data-driven corridors card */
+  .corridor-card { margin-top: 1.1rem; padding: 1.05rem 1.15rem; }
+  .corridor-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: .5rem .9rem; }
+  .corridor-head h3 { margin: 0; font-size: 1rem; font-weight: 800; letter-spacing: -.01em; }
+  .corridor-sub { margin: .3rem 0 0; font-size: .78rem; color: var(--text-muted); max-width: 70ch; }
+  .derived-tag {
+    flex: none; display: inline-flex; align-items: center; padding: .26rem .62rem;
+    border-radius: 999px; font-size: .66rem; font-weight: 800; letter-spacing: .05em;
+    color: #6ee7b7; background: rgba(52, 211, 153, .1); border: 1px solid rgba(52, 211, 153, .32);
+  }
+  .corridor-grid { display: grid; grid-template-columns: 1fr; gap: .85rem; margin-top: .85rem; }
+  @media (min-width: 760px) { .corridor-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .corridor-player {
+    --pc: var(--m); --pc-2: var(--m-2);
+    min-width: 0; padding: .85rem .9rem; border-radius: var(--radius-sm);
+    border: 1px solid var(--border); border-left: 3px solid var(--pc);
+    background: rgba(255, 255, 255, .03);
+  }
+  .corridor-player--g { --pc: var(--g); --pc-2: #c4b5fd; }
+  .corridor-player-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .2rem .6rem; font-size: .86rem; }
+  .corridor-player-head strong { font-weight: 800; }
+  .corridor-player-head > span { font-size: .7rem; color: var(--text-dim); }
+  .corridor-rows { display: grid; gap: .45rem; margin-top: .65rem; }
+  .corridor-row {
+    display: grid; grid-template-columns: 108px minmax(0, 1fr) 50px; align-items: center; gap: .55rem;
+    font-size: .76rem; color: var(--text-muted);
+  }
+  .corridor-track { height: 8px; border-radius: 999px; background: rgba(255, 255, 255, .07); overflow: hidden; }
+  .corridor-fill {
+    height: 100%; width: 0; border-radius: inherit;
+    background: linear-gradient(90deg, var(--pc), var(--pc-2));
+    transition: width .7s cubic-bezier(.22, .9, .32, 1);
+  }
+  .corridor-pct { text-align: right; font-weight: 800; color: var(--text); font-variant-numeric: tabular-nums; }
+  .corridor-summary { margin: .65rem 0 0; font-size: .76rem; color: var(--text-muted); }
+  .corridor-method { margin: .8rem 0 0; font-size: .74rem; color: var(--text-dim); }
+  .corridor-method strong { color: var(--text-muted); }
+
+  .notice, .map-note, .explain { border-radius: var(--radius-sm); }
+  .table-wrap::-webkit-scrollbar { height: 8px; }
+  .table-wrap::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, .28); border-radius: 999px; }
+  footer { background: rgba(7, 13, 28, .5); }
+
+  .tab-short { display: none; }
+  @media (max-width: 520px) {
+    .site-header__inner { padding-block: .46rem; gap: .4rem .5rem; }
+    .brand__mark { width: 28px; height: 28px; border-radius: 9px; font-size: .82rem; }
+    .brand__text strong { font-size: .84rem; }
+    .brand__text small { display: none; }
+    .nav-pill { padding: .33rem .58rem; font-size: .72rem; }
+    .tab-full { display: none; }
+    .tab-short { display: inline; }
+    .tabbar__inner { gap: .22rem; padding-block: .4rem; }
+    .tab { padding: .42rem .5rem; font-size: .69rem; }
+    .kpi-card { padding: .68rem .74rem .62rem; }
+    .kpi-label { line-height: 1.25; }
+    .kpi-values { margin-top: .42rem; }
+    .kpi-sub { font-size: .63rem; line-height: 1.35; margin-top: .35rem; }
+    .kpi-foot { font-size: .68rem; }
+    .corridor-row { grid-template-columns: 96px minmax(0, 1fr) 46px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .corridor-fill { transition: none; }
+    .tab-panel.is-entering { animation: none; }
+  }
+
+  .tabbar { position: relative; }
+  .tabbar::after {
+    content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: 26px;
+    pointer-events: none; opacity: 0; transition: opacity .2s ease;
+    background: linear-gradient(90deg, transparent, rgba(7, 13, 28, .96));
+  }
+  .tabbar.has-overflow::after { opacity: 1; }
 </style>
 </head>
 <body>
 
 <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
-<header class="site-header">
-  <div class="wrap site-header__inner">
-    <a class="brand" href="index.html" aria-label="Análises Brasileirão 2026 — página inicial">
-      <span class="brand__mark" aria-hidden="true">⚽</span>
-      <span class="brand__text"><strong>Análises</strong><small>Brasileirão 2026</small></span>
-    </a>
-    <nav class="main-nav" aria-label="Navegação principal">
-      <a href="index.html" class="nav-pill">Visão geral</a>
-      <a href="mapas.html" class="nav-pill" aria-current="page">Mapas &amp; densidade</a>
-      <a href="#fontes" class="nav-pill">Fontes</a>
-    </nav>
-  </div>
-</header>
+<div class="site-top">
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <a class="brand" href="index.html" aria-label="Análises Brasileirão 2026 — página inicial">
+        <span class="brand__mark" aria-hidden="true">⚽</span>
+        <span class="brand__text"><strong>Análises</strong><small>Brasileirão 2026</small></span>
+      </a>
+      <nav class="main-nav" aria-label="Navegação principal">
+        <a href="index.html" class="nav-pill">Visão geral</a>
+        <a href="mapas.html" class="nav-pill" aria-current="page">Mapas &amp; densidade</a>
+      </nav>
+    </div>
+  </header>
 
-<nav class="subnav" aria-label="Seções desta página">
-  <div class="wrap subnav__inner">
-    <a href="#densidade">Densidade de drible</a>
-    <a href="#mano-a-mano">Mano a mano</a>
-    <a href="#fotmob">Estatísticas FotMob</a>
-    <a href="#perfis">Perfis</a>
-    <a href="#caminhos">Caminhos</a>
-    <a href="#mapa-original">Mapa original</a>
-    <a href="#fontes">Fontes</a>
+  <div class="tabbar" role="tablist" aria-label="Seções do painel">
+    <div class="wrap tabbar__inner" role="presentation">
+      <button type="button" class="tab" role="tab" id="tab-densidade" aria-label="Densidade de drible" aria-controls="panel-densidade" aria-selected="true" tabindex="0" data-tab="densidade"><span class="tab-full">Densidade de drible</span><span class="tab-short" aria-hidden="true">Densidade</span></button>
+      <button type="button" class="tab" role="tab" id="tab-mano-a-mano" aria-controls="panel-mano-a-mano" aria-selected="false" tabindex="-1" data-tab="mano-a-mano">Mano a mano</button>
+      <button type="button" class="tab" role="tab" id="tab-fotmob" aria-controls="panel-fotmob" aria-selected="false" tabindex="-1" data-tab="fotmob">FotMob</button>
+      <button type="button" class="tab" role="tab" id="tab-perfis" aria-controls="panel-perfis" aria-selected="false" tabindex="-1" data-tab="perfis">Perfis</button>
+      <button type="button" class="tab" role="tab" id="tab-fontes" aria-controls="panel-fontes" aria-selected="false" tabindex="-1" data-tab="fontes">Fontes</button>
+    </div>
   </div>
-</nav>
+</div>
 
 <header class="hero">
   <div class="wrap">
-    <span class="pill pill--data">Visualizações avançadas · Brasileirão Série A 2026</span>
-    <h1>Mapas de densidade <span class="accent">&amp;</span> caminhos de atuação</h1>
+    <span class="pill pill--data">Painel interativo · Brasileirão Série A 2026</span>
+    <h1>Mapas de densidade <span class="accent">&amp;</span> estatísticas</h1>
     <p class="subtitle">
-      Dois campos interativos com o calor dos dribles de <strong>Henry Mosquera</strong> e
-      <strong>Andrés Gómez</strong>: densidade calculada em JavaScript a partir de pontos extraídos por
-      visão computacional do <strong>mapa original DataFut</strong> (coordenadas aproximadas), com
-      comparativo mano a mano e a nova camada de <strong>estatísticas do FotMob</strong>.
+      O calor dos dribles de <strong>Henry Mosquera</strong> e <strong>Andrés Gómez</strong> em campos
+      interativos, comparativo mano a mano e números do <strong>FotMob</strong> — em abas. Densidade KDE
+      calculada em JS a partir de pontos extraídos do <strong>mapa original DataFut</strong> (coordenadas aproximadas).
     </p>
     <div class="hero-tags">
-      <span class="pill">🔥 Heatmap KDE em SVG/Canvas</span>
+      <span class="pill">🔥 Heatmap KDE em Canvas</span>
       <span class="pill">🔵 Drible certo · 🌹 errado</span>
-      <span class="pill">📊 Mano a mano + FotMob</span>
+      <span class="pill">🧭 Abas por assunto</span>
+      <span class="pill">📊 DataFut + FotMob</span>
     </div>
   </div>
 </header>
 
 <main id="conteudo">
-
-  <!-- ================= MAPA DE DENSIDADE (PEÇA CENTRAL) ================= -->
+  <div class="wrap kpi-wrap">
+    <div class="kpi-strip" aria-label="Números-chave da comparação">
+      <div class="kpi-card" role="group" aria-label="Acerto no drible: Mosquera 59,5%; Gómez 35,7%">
+        <span class="kpi-label">Acerto no drible</span>
+        <div class="kpi-values"><span class="kpi-val kpi-val--m">59,5%</span><span class="kpi-vs">vs</span><span class="kpi-val kpi-val--g">35,7%</span></div>
+        <span class="kpi-sub">DataFut · taxa de acerto</span>
+      </div>
+      <div class="kpi-card" role="group" aria-label="Dribles certos no total: Mosquera 82; Gómez 47">
+        <span class="kpi-label">Dribles certos (total)</span>
+        <div class="kpi-values"><span class="kpi-val kpi-val--m">82</span><span class="kpi-vs">vs</span><span class="kpi-val kpi-val--g">47</span></div>
+        <span class="kpi-sub">DataFut · temporada</span>
+      </div>
+      <div class="kpi-card" role="group" aria-label="Dribles certos no FotMob: Mosquera 95; Gómez 66">
+        <span class="kpi-label">Dribles certos (FotMob)</span>
+        <div class="kpi-values"><span class="kpi-val kpi-val--m">95</span><span class="kpi-vs">vs</span><span class="kpi-val kpi-val--g">66</span></div>
+        <span class="kpi-sub">FotMob · 66,4% vs 40,5%</span>
+      </div>
+      <div class="kpi-card" role="group" aria-label="Chances criadas: Mosquera 44; Gómez 44 — empate">
+        <span class="kpi-label">Chances criadas</span>
+        <div class="kpi-values"><span class="kpi-val kpi-val--m">44</span><span class="kpi-vs">vs</span><span class="kpi-val kpi-val--g">44</span></div>
+        <span class="kpi-sub">FotMob · empate</span>
+      </div>
+    </div>
+    <p class="kpi-foot">Henry Mosquera (ciano) x Andrés Gómez (violeta) · números oficiais das fontes.</p>
+  </div>
+  <div class="tab-panel" id="panel-densidade" role="tabpanel" aria-labelledby="tab-densidade" tabindex="0">
   <section class="section" id="densidade" aria-labelledby="titulo-densidade">
     <div class="wrap">
       <span class="eyebrow">Peça central</span>
@@ -602,6 +847,7 @@
             <span class="chip chip--ok">82 certos</span>
             <span class="chip chip--err">56 errados</span>
             <span class="chip chip--rate">59,4% acerto</span>
+            <span class="chip chip--count" data-count="mosquera">138 pontos na camada</span>
           </div>
         </div>
         <div class="stat-card stat-card--g">
@@ -610,6 +856,7 @@
             <span class="chip chip--ok">50 certos</span>
             <span class="chip chip--err">110 errados</span>
             <span class="chip chip--rate">31,2% acerto</span>
+            <span class="chip chip--count" data-count="gomez">160 pontos na camada</span>
           </div>
         </div>
       </div>
@@ -674,10 +921,43 @@
         ranking/eficácia do DataFut permanecem os usados nas tabelas. Passe o cursor sobre o campo para
         ver a zona, as coordenadas (x%, y%) e a contagem de pontos próximos.
       </p>
+
+      <div class="card corridor-card" aria-labelledby="titulo-corredores">
+        <div class="corridor-head">
+          <div>
+            <h3 id="titulo-corredores">Leitura dos pontos por corredor</h3>
+            <p class="corridor-sub">Percentuais calculados em JavaScript sobre os pontos extraídos do mapa original (dados brutos de dribbles.json).</p>
+          </div>
+          <span class="derived-tag">Derivado de dribbles.json</span>
+        </div>
+        <div class="corridor-grid">
+          <div class="corridor-player corridor-player--m">
+            <div class="corridor-player-head"><strong>Henry Mosquera</strong><span><span data-corr-total="mosquera">138</span> pontos (certos + errados)</span></div>
+            <div class="corridor-rows">
+              <div class="corridor-row"><span>Corredor superior</span><div class="corridor-track"><div class="corridor-fill" data-corr="mosquera-superior"></div></div><span class="corridor-pct" data-corr-pct="mosquera-superior">–</span></div>
+              <div class="corridor-row"><span>Corredor central</span><div class="corridor-track"><div class="corridor-fill" data-corr="mosquera-central"></div></div><span class="corridor-pct" data-corr-pct="mosquera-central">–</span></div>
+              <div class="corridor-row"><span>Corredor inferior</span><div class="corridor-track"><div class="corridor-fill" data-corr="mosquera-inferior"></div></div><span class="corridor-pct" data-corr-pct="mosquera-inferior">–</span></div>
+              <div class="corridor-row"><span>Terço final</span><div class="corridor-track"><div class="corridor-fill" data-corr="mosquera-final"></div></div><span class="corridor-pct" data-corr-pct="mosquera-final">–</span></div>
+            </div>
+            <p class="corridor-summary" data-corr-summary="mosquera"></p>
+          </div>
+          <div class="corridor-player corridor-player--g">
+            <div class="corridor-player-head"><strong>Andrés Gómez</strong><span><span data-corr-total="gomez">160</span> pontos (certos + errados)</span></div>
+            <div class="corridor-rows">
+              <div class="corridor-row"><span>Corredor superior</span><div class="corridor-track"><div class="corridor-fill" data-corr="gomez-superior"></div></div><span class="corridor-pct" data-corr-pct="gomez-superior">–</span></div>
+              <div class="corridor-row"><span>Corredor central</span><div class="corridor-track"><div class="corridor-fill" data-corr="gomez-central"></div></div><span class="corridor-pct" data-corr-pct="gomez-central">–</span></div>
+              <div class="corridor-row"><span>Corredor inferior</span><div class="corridor-track"><div class="corridor-fill" data-corr="gomez-inferior"></div></div><span class="corridor-pct" data-corr-pct="gomez-inferior">–</span></div>
+              <div class="corridor-row"><span>Terço final</span><div class="corridor-track"><div class="corridor-fill" data-corr="gomez-final"></div></div><span class="corridor-pct" data-corr-pct="gomez-final">–</span></div>
+            </div>
+            <p class="corridor-summary" data-corr-summary="gomez"></p>
+          </div>
+        </div>
+        <p class="corridor-method"><strong>Critério:</strong> corredor superior y &lt; 33,3; central 33,3–66,7; inferior &gt; 66,7. Terço final: x &gt; 66,7 (ataque para a direita). Inclui dribles certos e errados.</p>
+      </div>
     </div>
   </section>
-
-  <!-- ================= MANO A MANO ================= -->
+  </div>
+  <div class="tab-panel" id="panel-mano-a-mano" role="tabpanel" aria-labelledby="tab-mano-a-mano" tabindex="0" hidden>
   <section class="section" id="mano-a-mano" aria-labelledby="titulo-mano">
     <div class="wrap">
       <span class="eyebrow">Comparativo direto · DataFut</span>
@@ -756,8 +1036,8 @@
       </div>
     </div>
   </section>
-
-  <!-- ================= FOTMOB ================= -->
+  </div>
+  <div class="tab-panel" id="panel-fotmob" role="tabpanel" aria-labelledby="tab-fotmob" tabindex="0" hidden>
   <section class="section" id="fotmob" aria-labelledby="titulo-fotmob">
     <div class="wrap">
       <span class="eyebrow">Outra fonte · Brasileirão Série A 2026</span>
@@ -871,8 +1151,8 @@
       </p>
     </div>
   </section>
-
-  <!-- ================= PERFIS ================= -->
+  </div>
+  <div class="tab-panel" id="panel-perfis" role="tabpanel" aria-labelledby="tab-perfis" tabindex="0" hidden>
   <section class="section" id="perfis" aria-labelledby="titulo-perfis">
     <div class="wrap">
       <span class="eyebrow">Quem são os jogadores</span>
@@ -959,117 +1239,17 @@
       </div>
     </div>
   </section>
-
-  <!-- ================= CAMINHOS DE ATUAÇÃO ================= -->
-  <section class="section" id="caminhos" aria-labelledby="titulo-caminhos">
+  </div>
+  <div class="tab-panel" id="panel-fontes" role="tabpanel" aria-labelledby="tab-fontes" tabindex="0" hidden>
+  <section class="section" id="fontes" aria-labelledby="titulo-fontes">
     <div class="wrap">
-      <span class="eyebrow">Camada ilustrativa</span>
-      <h2 class="section-title" id="titulo-caminhos">Caminhos de atuação</h2>
+      <span class="eyebrow">Fontes &amp; método</span>
+      <h2 class="section-title" id="titulo-fontes">Fontes, método e mapa original</h2>
       <p class="section-lead">
-        Setas sobre os campos sugerindo os corredores de drible em direção ao gol, derivados das zonas
-        quentes. <strong>Mosquera:</strong> um corredor pela direita convergindo para a área.
-        <strong>Gómez:</strong> dois corredores, direita e esquerda, mais dispersos.
-      </p>
-
-      <div class="notice notice--illustrative" role="note">
-        <strong>Camada ilustrativa derivada das zonas do mapa original (não são coordenadas brutas publicadas).</strong>
-        As curvas abaixo são uma interpretação visual da distribuição dos pontos — o mapa DataFut contém
-        apenas marcadores, sem trajetórias. Não devem ser lidas como dados primários de posição.
-      </div>
-
-      <div class="path-grid">
-        <article class="pitch-card pitch-card--mosquera" aria-labelledby="caminho-mosquera">
-          <div class="pitch-head">
-            <div class="pitch-name" id="caminho-mosquera">Henry Mosquera<small>Corredor único · flanco direito</small></div>
-            <span class="pitch-mins">ilustrativo</span>
-          </div>
-          <svg class="pitch-svg" viewBox="0 0 600 376" role="img" aria-labelledby="svg-cam-mosquera-t svg-cam-mosquera-d">
-            <title id="svg-cam-mosquera-t">Corredor ilustrativo de Henry Mosquera</title>
-            <desc id="svg-cam-mosquera-d">Uma seta azul subindo pelo flanco direito e convergindo para a área adversária.</desc>
-            <rect x="12" y="12" width="576" height="352" rx="4" fill="#07162b"/>
-            <g fill="none" stroke="rgba(226,232,240,.28)" stroke-width="1.6">
-              <rect x="12" y="12" width="576" height="352" rx="4"/>
-              <line x1="300" y1="12" x2="300" y2="364"/>
-              <circle cx="300" cy="188" r="52"/>
-              <rect x="12" y="88" width="96" height="200"/>
-              <rect x="12" y="132" width="48" height="112"/>
-              <rect x="492" y="88" width="96" height="200"/>
-              <rect x="540" y="132" width="48" height="112"/>
-            </g>
-            <g fill="rgba(226,232,240,.45)" stroke="none">
-              <circle cx="76" cy="188" r="2.4"/><circle cx="524" cy="188" r="2.4"/><circle cx="300" cy="188" r="2.4"/>
-            </g>
-            <defs>
-              <marker id="arrow-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-                <path d="M 0 0 L 10 5 L 0 10 z" fill="#7dd3fc"/>
-              </marker>
-            </defs>
-            <g fill="none" stroke="#38bdf8" stroke-linecap="round">
-              <path d="M 232 296 C 330 300, 410 272, 556 188" stroke-width="26" opacity=".14"/>
-              <path d="M 232 296 C 330 300, 410 272, 556 188" stroke-width="3.6" opacity=".95" marker-end="url(#arrow-m)"/>
-              <path d="M 300 236 C 380 232, 470 214, 548 188" stroke-width="16" opacity=".09"/>
-              <path d="M 300 236 C 380 232, 470 214, 548 188" stroke-width="2.4" opacity=".6" marker-end="url(#arrow-m)"/>
-            </g>
-            <g fill="#7dd3fc" font-family="sans-serif" font-size="12" font-weight="700" opacity=".9">
-              <text x="250" y="322">corredor direito → área</text>
-            </g>
-          </svg>
-          <p class="credit" style="margin-top:.8rem">Convergência para a área — coerente com o calor concentrado no terço final direito.</p>
-        </article>
-
-        <article class="pitch-card pitch-card--gomez" aria-labelledby="caminho-gomez">
-          <div class="pitch-head">
-            <div class="pitch-name" id="caminho-gomez">Andrés Gómez<small>Dois corredores · ambos os flancos</small></div>
-            <span class="pitch-mins">ilustrativo</span>
-          </div>
-          <svg class="pitch-svg" viewBox="0 0 600 376" role="img" aria-labelledby="svg-cam-gomez-t svg-cam-gomez-d">
-            <title id="svg-cam-gomez-t">Corredores ilustrativos de Andrés Gómez</title>
-            <desc id="svg-cam-gomez-d">Duas setas violetas, uma pelo flanco alto e outra pelo flanco baixo, chegando à área de forma dispersa.</desc>
-            <rect x="12" y="12" width="576" height="352" rx="4" fill="#07162b"/>
-            <g fill="none" stroke="rgba(226,232,240,.28)" stroke-width="1.6">
-              <rect x="12" y="12" width="576" height="352" rx="4"/>
-              <line x1="300" y1="12" x2="300" y2="364"/>
-              <circle cx="300" cy="188" r="52"/>
-              <rect x="12" y="88" width="96" height="200"/>
-              <rect x="12" y="132" width="48" height="112"/>
-              <rect x="492" y="88" width="96" height="200"/>
-              <rect x="540" y="132" width="48" height="112"/>
-            </g>
-            <g fill="rgba(226,232,240,.45)" stroke="none">
-              <circle cx="76" cy="188" r="2.4"/><circle cx="524" cy="188" r="2.4"/><circle cx="300" cy="188" r="2.4"/>
-            </g>
-            <defs>
-              <marker id="arrow-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-                <path d="M 0 0 L 10 5 L 0 10 z" fill="#c4b5fd"/>
-              </marker>
-            </defs>
-            <g fill="none" stroke="#a78bfa" stroke-linecap="round">
-              <path d="M 220 104 C 330 86, 440 118, 556 176" stroke-width="20" opacity=".12"/>
-              <path d="M 220 104 C 330 86, 440 118, 556 176" stroke-width="3.2" opacity=".9" stroke-dasharray="11 7" marker-end="url(#arrow-g)"/>
-              <path d="M 220 302 C 330 326, 440 292, 556 204" stroke-width="20" opacity=".12"/>
-              <path d="M 220 302 C 330 326, 440 292, 556 204" stroke-width="3.2" opacity=".9" stroke-dasharray="11 7" marker-end="url(#arrow-g)"/>
-            </g>
-            <g fill="#c4b5fd" font-family="sans-serif" font-size="12" font-weight="700" opacity=".9">
-              <text x="248" y="80">flanco alto</text>
-              <text x="248" y="348">flanco baixo</text>
-            </g>
-          </svg>
-          <p class="credit" style="margin-top:.8rem">Dois flancos, maior dispersão — coerente com o calor espalhado e os focos nos lados.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= MAPA ORIGINAL (SECUNDÁRIO) ================= -->
-  <section class="section" id="mapa-original" aria-labelledby="titulo-original">
-    <div class="wrap">
-      <span class="eyebrow">Fonte primária · referência</span>
-      <h2 class="section-title" id="titulo-original">Mapa original DataFut</h2>
-      <p class="section-lead">
-        A imagem de onde os pontos foram extraídos, guardada como referência secundária: <strong>Mosquera à
-        esquerda</strong> (RB Bragantino, 1.586 min) e <strong>Gómez à direita</strong> (Vasco, 2.593 min).
-        Triângulos azuis preenchidos marcam dribles bem-sucedidos; triângulos vermelhos vazados, dribles
-        perdidos.
+        Referências e notas de transparência por trás dos números. A imagem original do DataFut fica
+        guardada abaixo como referência secundária: <strong>Mosquera à esquerda</strong> (RB Bragantino,
+        1.586 min) e <strong>Gómez à direita</strong> (Vasco, 2.593 min). Triângulos azuis preenchidos
+        marcam dribles bem-sucedidos; triângulos vermelhos vazados, dribles perdidos.
       </p>
 
       <details class="original-details">
@@ -1093,12 +1273,43 @@
           </figure>
         </div>
       </details>
+
+      <div class="notice notice--diverge" role="note">
+        <p><strong>Nota de divergência entre fontes (transparência):</strong> DataFut/WhoScored-Opta soma
+        <strong>82 dribles certos (59,5%)</strong> para Mosquera e <strong>47 (35,7%)</strong> para Gómez;
+        o FotMob registra <strong>95 (66,4%)</strong> e <strong>66 (40,5%)</strong>. Os provedores usam
+        definições diferentes (como a contagem de tentativas e o critério do que é um drible concluído),
+        por isso os totais não são idênticos. O ponto importante é que a direção é a mesma: Mosquera tem
+        eficiência bem superior no drible. Da mesma forma, assistências aparecem como 5 × 4 no FotMob e
+        5 × 5 no DataFut/SuperVasco.</p>
+      </div>
+
+      <div class="explain">
+        <h3>Método da densidade e da leitura por corredor</h3>
+        <p>
+          Os pontos foram extraídos por visão computacional do mapa original DataFut, com coordenadas
+          aproximadas de 0 a 100 em cada eixo (x: próprio gol → gol adversário; y: topo → base). O KDE
+          usa kernel gaussiano calculado no navegador. A leitura por corredor é calculada em JavaScript
+          sobre esses mesmos pontos (<code>dribbles.json</code>): superior y &lt; 33,3; central entre
+          33,3 e 66,7; inferior &gt; 66,7; terço final x &gt; 66,7 — derivado apenas da distribuição dos pontos.
+        </p>
+        <p>
+          Observação de acesso: <strong>FBref</strong> ficou bloqueado por desafio Cloudflare e
+          <strong>Sofascore</strong> por captcha durante a coleta; por isso a comparação usa DataFut e FotMob.
+        </p>
+        <p>
+          Fontes: <strong>DataFut / @DataFutebol</strong> via <strong>WhoScored-Opta</strong> —
+          “BRASILEIRÃO EM DADOS · Temporada inteira” (SuperVasco, 16/12/2026) e artigo de 30/09/2026;
+          <strong>FotMob</strong> — Brasileirão Série A 2026 (acesso em 17/12/2026).
+        </p>
+      </div>
     </div>
   </section>
 
+  </div>
 </main>
 
-<footer id="fontes">
+<footer id="fontes-footer">
   <div class="wrap">
     <p>
       <strong>Fontes:</strong> <strong>DataFut / @DataFutebol</strong> via <strong>WhoScored-Opta</strong> —
@@ -1110,11 +1321,13 @@
       <strong>Sofascore</strong> por captcha durante a coleta; por isso a comparação usa DataFut e FotMob.
     </p>
     <p>
-      Mapas e corredores: leitura visual do mapa original + extração aproximada por visão computacional.
+      Mapas: densidade KDE calculada no navegador e leitura por corredor derivada dos pontos extraídos
+      por visão computacional do mapa original (coordenadas aproximadas 0–100).
     </p>
     <div class="footer-links">
       <a href="index.html">← Visão geral da análise</a>
-      <a href="#densidade">↑ Voltar ao mapa de densidade</a>
+      <a href="mapas.html#densidade">↑ Voltar ao mapa de densidade</a>
+      <a href="mapas.html#fotmob">FotMob</a>
     </div>
   </div>
 </footer>
@@ -1125,8 +1338,7 @@
 
   /* Pontos extraídos por visão computacional do mapa original (aproximados).
      Formato: [x, y] em 0–100; x: 0 = próprio gol, 100 = gol adversário; y: 0 = topo, 100 = base. */
-  var DRIBBLES = {"mosquera":{"success":[[74.6,4.1],[82.2,5.8],[67.4,5.9],[20.6,6.1],[73.9,6.1],[40.9,6.5],[76.1,6.8],[37.9,8.1],[44.6,8.3],[50.7,8.3],[48.2,8.5],[85.4,8.7],[78.1,9.0],[79.0,9.0],[75.3,9.2],[57.1,9.4],[81.9,9.7],[78.5,10.1],[45.9,11.0],[56.6,11.6],[75.6,11.6],[89.9,11.7],[36.2,12.1],[68.9,12.1],[65.6,12.5],[84.4,12.5],[34.4,12.6],[66.5,12.8],[88.3,13.0],[66.4,13.7],[85.6,13.9],[93.0,13.9],[64.9,14.1],[69.9,14.1],[71.4,14.3],[59.3,15.0],[46.8,15.2],[73.0,16.1],[70.1,17.0],[63.7,17.2],[81.5,17.4],[85.6,17.5],[90.7,18.3],[90.7,19.7],[91.2,19.7],[90.0,20.1],[81.9,23.2],[69.9,23.3],[75.8,23.7],[89.7,24.1],[30.3,24.6],[91.4,25.1],[85.8,25.9],[54.0,26.1],[91.0,26.4],[86.7,26.6],[74.9,27.3],[78.1,29.0],[92.4,29.5],[83.8,29.7],[69.1,30.0],[25.9,33.3],[38.4,33.5],[87.1,35.8],[31.5,36.6],[65.7,38.0],[65.1,39.5],[56.0,42.2],[74.9,42.2],[73.1,43.5],[70.9,71.7],[61.5,77.9],[80.5,78.1],[93.1,86.6],[82.2,87.9],[46.9,89.7],[79.7,89.7],[59.3,91.8],[52.0,92.9],[46.9,93.1],[81.2,93.1],[12.0,94.6]],"fail":[[69.4,2.7],[73.7,2.7],[67.4,2.9],[94.4,3.6],[37.3,3.8],[81.7,4.2],[76.3,4.3],[83.6,4.3],[92.8,4.5],[20.8,4.7],[59.3,5.8],[60.0,5.8],[85.4,6.7],[94.5,6.7],[56.3,6.9],[72.3,6.9],[79.1,7.0],[70.2,7.2],[53.3,7.4],[64.3,7.6],[67.7,7.6],[68.8,7.8],[77.7,7.8],[73.4,8.0],[93.0,8.0],[63.4,8.7],[83.4,9.4],[61.9,9.6],[76.8,9.8],[11.7,9.9],[65.5,10.9],[72.3,10.9],[79.4,11.2],[91.7,11.6],[16.9,12.7],[86.8,12.7],[27.1,13.0],[74.7,14.5],[78.7,14.7],[80.2,16.3],[83.2,19.6],[76.9,20.6],[77.8,20.6],[84.8,21.4],[43.8,22.6],[66.2,23.5],[71.7,23.7],[88.2,26.1],[76.9,28.6],[31.6,41.1],[74.1,69.9],[71.7,78.5],[28.0,78.6],[83.2,91.9],[64.1,93.5],[69.0,97.1]]},"gomez":{"success":[[53.6,4.3],[41.3,7.7],[38.1,7.9],[44.0,8.7],[9.3,8.8],[74.9,11.7],[76.9,13.7],[81.6,14.1],[78.6,14.8],[49.7,18.4],[87.0,21.2],[58.8,22.4],[62.0,22.6],[92.8,23.0],[77.6,23.5],[89.8,24.1],[23.7,24.2],[87.3,24.6],[84.2,25.0],[91.3,25.0],[63.5,25.3],[29.1,26.6],[77.1,27.0],[88.5,28.6],[93.1,28.6],[83.8,28.8],[91.3,30.8],[95.5,32.6],[70.8,34.0],[90.1,37.1],[71.0,41.3],[59.7,41.5],[64.0,42.7],[77.0,46.7],[66.0,50.2],[39.5,57.8],[75.7,59.2],[68.9,63.6],[83.7,65.6],[68.2,66.7],[59.3,73.4],[70.2,78.4],[22.5,80.2],[65.4,82.2],[33.5,84.6],[64.9,86.2],[39.2,89.7],[58.1,92.2],[88.9,92.8],[85.7,93.7]],"fail":[[40.6,3.6],[41.1,3.6],[69.5,4.0],[48.4,4.2],[81.5,4.2],[71.1,4.3],[92.8,4.5],[83.6,4.7],[31.2,4.9],[62.3,5.6],[45.9,5.8],[69.5,5.8],[34.4,6.0],[75.4,6.1],[43.3,6.3],[57.2,6.5],[78.3,6.5],[66.1,7.6],[93.8,7.6],[73.5,7.8],[95.8,7.8],[69.0,8.0],[82.4,8.0],[83.7,8.0],[36.7,8.7],[86.2,9.0],[13.5,9.4],[64.2,9.4],[87.7,9.4],[71.6,9.8],[91.0,9.8],[66.9,9.9],[56.5,10.1],[74.9,10.3],[89.1,10.7],[91.5,11.2],[92.2,11.2],[37.6,11.4],[95.1,11.6],[44.5,11.8],[57.5,11.8],[82.9,12.8],[96.5,13.0],[16.8,13.4],[87.8,13.4],[89.8,13.4],[90.8,16.3],[69.4,16.5],[10.5,17.2],[61.8,17.7],[70.6,18.1],[72.3,18.3],[78.3,18.6],[74.7,20.1],[89.4,21.9],[73.6,22.1],[85.6,23.0],[67.9,24.6],[35.8,26.1],[90.6,28.8],[71.3,29.0],[95.1,29.7],[61.9,30.1],[34.2,31.3],[89.6,31.5],[67.0,32.8],[73.4,35.0],[85.9,35.0],[72.1,36.6],[91.3,38.2],[73.0,46.0],[56.9,48.7],[69.7,50.0],[28.3,53.3],[75.1,54.7],[66.0,62.1],[62.1,63.6],[35.8,63.8],[62.1,65.6],[33.2,66.0],[88.5,66.1],[73.6,66.7],[76.2,68.3],[21.9,69.6],[86.8,69.9],[87.7,72.7],[87.1,74.3],[69.4,75.6],[61.2,76.3],[79.6,76.6],[70.1,77.4],[72.0,81.4],[41.1,81.7],[73.3,83.2],[70.8,83.5],[61.6,84.4],[93.1,84.6],[88.4,85.3],[83.2,86.1],[24.1,86.4],[18.8,86.8],[78.8,87.3],[93.0,87.7],[58.3,88.4],[89.1,89.0],[66.3,89.5],[92.8,90.8],[83.9,91.0],[49.7,95.7],[88.1,96.6]]}};
-
+var DRIBBLES = {"mosquera":{"success":[[74.6,4.1],[82.2,5.8],[67.4,5.9],[20.6,6.1],[73.9,6.1],[40.9,6.5],[76.1,6.8],[37.9,8.1],[44.6,8.3],[50.7,8.3],[48.2,8.5],[85.4,8.7],[78.1,9.0],[79.0,9.0],[75.3,9.2],[57.1,9.4],[81.9,9.7],[78.5,10.1],[45.9,11.0],[56.6,11.6],[75.6,11.6],[89.9,11.7],[36.2,12.1],[68.9,12.1],[65.6,12.5],[84.4,12.5],[34.4,12.6],[66.5,12.8],[88.3,13.0],[66.4,13.7],[85.6,13.9],[93.0,13.9],[64.9,14.1],[69.9,14.1],[71.4,14.3],[59.3,15.0],[46.8,15.2],[73.0,16.1],[70.1,17.0],[63.7,17.2],[81.5,17.4],[85.6,17.5],[90.7,18.3],[90.7,19.7],[91.2,19.7],[90.0,20.1],[81.9,23.2],[69.9,23.3],[75.8,23.7],[89.7,24.1],[30.3,24.6],[91.4,25.1],[85.8,25.9],[54.0,26.1],[91.0,26.4],[86.7,26.6],[74.9,27.3],[78.1,29.0],[92.4,29.5],[83.8,29.7],[69.1,30.0],[25.9,33.3],[38.4,33.5],[87.1,35.8],[31.5,36.6],[65.7,38.0],[65.1,39.5],[56.0,42.2],[74.9,42.2],[73.1,43.5],[70.9,71.7],[61.5,77.9],[80.5,78.1],[93.1,86.6],[82.2,87.9],[46.9,89.7],[79.7,89.7],[59.3,91.8],[52.0,92.9],[46.9,93.1],[81.2,93.1],[12.0,94.6]],"fail":[[69.4,2.7],[73.7,2.7],[67.4,2.9],[94.4,3.6],[37.3,3.8],[81.7,4.2],[76.3,4.3],[83.6,4.3],[92.8,4.5],[20.8,4.7],[59.3,5.8],[60.0,5.8],[85.4,6.7],[94.5,6.7],[56.3,6.9],[72.3,6.9],[79.1,7.0],[70.2,7.2],[53.3,7.4],[64.3,7.6],[67.7,7.6],[68.8,7.8],[77.7,7.8],[73.4,8.0],[93.0,8.0],[63.4,8.7],[83.4,9.4],[61.9,9.6],[76.8,9.8],[11.7,9.9],[65.5,10.9],[72.3,10.9],[79.4,11.2],[91.7,11.6],[16.9,12.7],[86.8,12.7],[27.1,13.0],[74.7,14.5],[78.7,14.7],[80.2,16.3],[83.2,19.6],[76.9,20.6],[77.8,20.6],[84.8,21.4],[43.8,22.6],[66.2,23.5],[71.7,23.7],[88.2,26.1],[76.9,28.6],[31.6,41.1],[74.1,69.9],[71.7,78.5],[28.0,78.6],[83.2,91.9],[64.1,93.5],[69.0,97.1]]},"gomez":{"success":[[53.6,4.3],[41.3,7.7],[38.1,7.9],[44.0,8.7],[9.3,8.8],[74.9,11.7],[76.9,13.7],[81.6,14.1],[78.6,14.8],[49.7,18.4],[87.0,21.2],[58.8,22.4],[62.0,22.6],[92.8,23.0],[77.6,23.5],[89.8,24.1],[23.7,24.2],[87.3,24.6],[84.2,25.0],[91.3,25.0],[63.5,25.3],[29.1,26.6],[77.1,27.0],[88.5,28.6],[93.1,28.6],[83.8,28.8],[91.3,30.8],[95.5,32.6],[70.8,34.0],[90.1,37.1],[71.0,41.3],[59.7,41.5],[64.0,42.7],[77.0,46.7],[66.0,50.2],[39.5,57.8],[75.7,59.2],[68.9,63.6],[83.7,65.6],[68.2,66.7],[59.3,73.4],[70.2,78.4],[22.5,80.2],[65.4,82.2],[33.5,84.6],[64.9,86.2],[39.2,89.7],[58.1,92.2],[88.9,92.8],[85.7,93.7]],"fail":[[40.6,3.6],[41.1,3.6],[69.5,4.0],[48.4,4.2],[81.5,4.2],[71.1,4.3],[92.8,4.5],[83.6,4.7],[31.2,4.9],[62.3,5.6],[45.9,5.8],[69.5,5.8],[34.4,6.0],[75.4,6.1],[43.3,6.3],[57.2,6.5],[78.3,6.5],[66.1,7.6],[93.8,7.6],[73.5,7.8],[95.8,7.8],[69.0,8.0],[82.4,8.0],[83.7,8.0],[36.7,8.7],[86.2,9.0],[13.5,9.4],[64.2,9.4],[87.7,9.4],[71.6,9.8],[91.0,9.8],[66.9,9.9],[56.5,10.1],[74.9,10.3],[89.1,10.7],[91.5,11.2],[92.2,11.2],[37.6,11.4],[95.1,11.6],[44.5,11.8],[57.5,11.8],[82.9,12.8],[96.5,13.0],[16.8,13.4],[87.8,13.4],[89.8,13.4],[90.8,16.3],[69.4,16.5],[10.5,17.2],[61.8,17.7],[70.6,18.1],[72.3,18.3],[78.3,18.6],[74.7,20.1],[89.4,21.9],[73.6,22.1],[85.6,23.0],[67.9,24.6],[35.8,26.1],[90.6,28.8],[71.3,29.0],[95.1,29.7],[61.9,30.1],[34.2,31.3],[89.6,31.5],[67.0,32.8],[73.4,35.0],[85.9,35.0],[72.1,36.6],[91.3,38.2],[73.0,46.0],[56.9,48.7],[69.7,50.0],[28.3,53.3],[75.1,54.7],[66.0,62.1],[62.1,63.6],[35.8,63.8],[62.1,65.6],[33.2,66.0],[88.5,66.1],[73.6,66.7],[76.2,68.3],[21.9,69.6],[86.8,69.9],[87.7,72.7],[87.1,74.3],[69.4,75.6],[61.2,76.3],[79.6,76.6],[70.1,77.4],[72.0,81.4],[41.1,81.7],[73.3,83.2],[70.8,83.5],[61.6,84.4],[93.1,84.6],[88.4,85.3],[83.2,86.1],[24.1,86.4],[18.8,86.8],[78.8,87.3],[93.0,87.7],[58.3,88.4],[89.1,89.0],[66.3,89.5],[92.8,90.8],[83.9,91.0],[49.7,95.7],[88.1,96.6]]}};
   var META = {
     mosquera: { name: "Henry Mosquera", short: "Mosquera", ok: 82, fail: 56, rate: "59,4%", accent: "#38bdf8" },
     gomez:    { name: "Andrés Gómez",   short: "Gómez",    ok: 50, fail: 110, rate: "31,2%", accent: "#a78bfa" }
@@ -1196,29 +1408,24 @@
     g.appendChild(el("rect", { x: 0, y: 24.84, width: 5.5, height: 18.32 }));
     g.appendChild(el("rect", { x: 88.5, y: 13.84, width: 16.5, height: 40.32 }));
     g.appendChild(el("rect", { x: 99.5, y: 24.84, width: 5.5, height: 18.32 }));
-    /* penalty arcs (approximate, drawn as arcs centered on spots) */
     g.appendChild(el("path", { d: "M 16.5 26.2 A 9.15 9.15 0 0 1 16.5 41.8" }));
     g.appendChild(el("path", { d: "M 88.5 26.2 A 9.15 9.15 0 0 0 88.5 41.8" }));
-    /* goals */
     g.appendChild(el("rect", { x: -1.6, y: 30.34, width: 1.6, height: 7.32, stroke: "rgba(226,232,240,0.55)" }));
     g.appendChild(el("rect", { x: 105, y: 30.34, width: 1.6, height: 7.32, stroke: "rgba(226,232,240,0.55)" }));
     svg.appendChild(g);
 
-    /* zone guides */
     var guides = el("g", { stroke: soft, "stroke-width": "0.22", "stroke-dasharray": "0.8 0.8" });
     [35, 70, 88.5].forEach(function (x) {
       guides.appendChild(el("line", { x1: x, y1: 0, x2: x, y2: 68 }));
     });
     svg.appendChild(guides);
 
-    /* spots */
     var spots = el("g", { fill: "rgba(226,232,240,0.5)" });
     [[11, 34], [94, 34], [52.5, 34]].forEach(function (p) {
       spots.appendChild(el("circle", { cx: p[0], cy: p[1], r: "0.45" }));
     });
     svg.appendChild(spots);
 
-    /* zone labels */
     var labels = el("g", { "text-anchor": "middle" });
     labels.appendChild(el("text", { x: 17.5, y: 66.6, class: "zone-label" }, "Terço defensivo"));
     labels.appendChild(el("text", { x: 52.5, y: 66.6, class: "zone-label" }, "Meio-campo"));
@@ -1234,7 +1441,7 @@
     var ctx = canvas.getContext("2d");
     var GW = 88, GH = 57;
     var points = getPoints(player, state.layer);
-    var sigma = state.sigma; // in % units of pitch coordinates
+    var sigma = state.sigma;
     var sx = sigma, sy = sigma;
 
     var off = document.createElement("canvas");
@@ -1287,14 +1494,11 @@
   }
 
   function computeNormMax() {
-    /* One shared scale across both players for the active layer/sigma,
-       so color intensity is comparable. */
     var sigma = state.sigma;
     var maxVal = 0;
     ["mosquera", "gomez"].forEach(function (player) {
       var points = getPoints(player, state.layer);
       var inv = 1 / (2 * sigma * sigma);
-      /* sample on a coarse grid (step 2.5%) */
       for (var py = 1.25; py < 100; py += 2.5) {
         for (var px = 1.25; px < 100; px += 2.5) {
           var v = 0;
@@ -1343,7 +1547,13 @@
     svg.appendChild(g);
   }
 
-  /* ---------- Render all active cards ---------- */
+  function updateCounters() {
+    ["mosquera", "gomez"].forEach(function (player) {
+      var el = document.querySelector('[data-count="' + player + '"]');
+      if (el) el.textContent = getPoints(player, state.layer).length + " pontos na camada";
+    });
+  }
+
   function renderAll() {
     var normMax = computeNormMax();
     ["mosquera", "gomez"].forEach(function (player) {
@@ -1354,6 +1564,7 @@
     });
     var labels = { 4: "Baixa", 6: "Suave", 8: "Média", 10: "Alta", 12: "Muito alta", 14: "Intensa" };
     smoothOut.textContent = labels[state.sigma] || "Média";
+    updateCounters();
   }
 
   function applyMode() {
@@ -1361,6 +1572,42 @@
     grid.classList.toggle("is-single", single);
     cards.mosquera.hidden = !(state.mode === "mosquera" || state.mode === "compare");
     cards.gomez.hidden = !(state.mode === "gomez" || state.mode === "compare");
+  }
+
+  /* ---------- Data-driven corridor summary ---------- */
+  function fmtPct(n) { return n.toFixed(1).replace(".", ",") + "%"; }
+  function renderCorridors() {
+    ["mosquera", "gomez"].forEach(function (player) {
+      var pts = getPoints(player, "all");
+      var total = pts.length;
+      var counts = { superior: 0, central: 0, inferior: 0, final: 0 };
+      pts.forEach(function (p) {
+        if (p[1] < 33.33) counts.superior++;
+        else if (p[1] <= 66.67) counts.central++;
+        else counts.inferior++;
+        if (p[0] > 66.67) counts.final++;
+      });
+      var data = {
+        superior: counts.superior / total * 100,
+        central: counts.central / total * 100,
+        inferior: counts.inferior / total * 100,
+        final: counts.final / total * 100
+      };
+      ["superior", "central", "inferior", "final"].forEach(function (key) {
+        var fill = document.querySelector('[data-corr="' + player + '-' + key + '"]');
+        var pct = document.querySelector('[data-corr-pct="' + player + '-' + key + '"]');
+        if (fill) fill.style.width = data[key].toFixed(1) + "%";
+        if (pct) pct.textContent = fmtPct(data[key]);
+      });
+      var totalEl = document.querySelector('[data-corr-total="' + player + '"]');
+      if (totalEl) totalEl.textContent = String(total);
+      var summary = document.querySelector('[data-corr-summary="' + player + '"]');
+      if (summary) {
+        summary.textContent = fmtPct(data.superior) + " dos pontos no corredor superior e " +
+          fmtPct(data.final) + " no terço final (" + total + " pontos: " +
+          DRIBBLES[player].success.length + " certos + " + DRIBBLES[player].fail.length + " errados).";
+      }
+    });
   }
 
   /* ---------- Controls ---------- */
@@ -1443,6 +1690,102 @@
     });
   }
 
+  /* ---------- Tabs (ARIA tablist, keyboard, deep-link hash) ---------- */
+  var TABS = ["densidade", "mano-a-mano", "fotmob", "perfis", "fontes"];
+  var TAB_ALIASES = { "mapa-original": "fontes", "fotmob-por90": "fotmob", "fontes-footer": "fontes" };
+  var tabButtons = Array.prototype.slice.call(document.querySelectorAll('.tab[role="tab"]'));
+  var tabPanels = {};
+  TABS.forEach(function (name) { tabPanels[name] = document.getElementById("panel-" + name); });
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function tabFromHash() {
+    var raw = (window.location.hash || "").replace(/^#/, "");
+    if (!raw) return "densidade";
+    if (TABS.indexOf(raw) !== -1) return raw;
+    if (TAB_ALIASES[raw]) return TAB_ALIASES[raw];
+    return "densidade";
+  }
+  function positionBelowSticky(panel) {
+    var topBar = document.querySelector(".site-top");
+    var offset = (topBar ? topBar.getBoundingClientRect().height : 0) + 12;
+    var y = panel.getBoundingClientRect().top + window.pageYOffset - offset;
+    window.scrollTo(0, Math.max(0, y));
+  }
+  function revealTab(btn) {
+    var bar = btn.closest(".tabbar__inner");
+    if (!bar) return;
+    var b = btn.getBoundingClientRect(), r = bar.getBoundingClientRect();
+    if (b.left < r.left) bar.scrollLeft -= (r.left - b.left) + 8;
+    else if (b.right > r.right) bar.scrollLeft += (b.right - r.right) + 8;
+  }
+  function syncTabOverflow() {
+    var bar = document.querySelector(".tabbar__inner");
+    var wrapEl = document.querySelector(".tabbar");
+    if (!bar || !wrapEl) return;
+    wrapEl.classList.toggle("has-overflow", bar.scrollWidth - bar.scrollLeft - bar.clientWidth > 2);
+  }
+  function activateTab(name, opts) {
+    opts = opts || {};
+    if (TABS.indexOf(name) === -1) name = "densidade";
+    tabButtons.forEach(function (btn) {
+      var on = btn.getAttribute("data-tab") === name;
+      btn.setAttribute("aria-selected", on ? "true" : "false");
+      btn.setAttribute("tabindex", on ? "0" : "-1");
+      if (opts.focus && on) btn.focus();
+      if (on && opts.reveal) revealTab(btn);
+    });
+    TABS.forEach(function (key) {
+      var panel = tabPanels[key];
+      if (!panel) return;
+      var on = key === name;
+      if (on) {
+        panel.hidden = false;
+        panel.classList.remove("is-entering");
+        void panel.offsetWidth;
+        panel.classList.add("is-entering");
+      } else {
+        panel.hidden = true;
+        panel.classList.remove("is-entering");
+      }
+    });
+    if (opts.updateHash) {
+      var newHash = "#" + name;
+      if (window.location.hash !== newHash) {
+        if (window.history && window.history.pushState) {
+          window.history.pushState(null, "", newHash);
+        } else {
+          window.location.hash = newHash;
+        }
+      }
+    }
+    if (opts.scroll) {
+      var activePanel = tabPanels[name];
+      if (activePanel) positionBelowSticky(activePanel);
+    }
+    if (name === "densidade" && typeof renderAll === "function") renderAll();
+  }
+  tabButtons.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      activateTab(btn.getAttribute("data-tab"), { updateHash: true, scroll: true, reveal: true });
+    });
+    btn.addEventListener("keydown", function (ev) {
+      var i = tabButtons.indexOf(btn);
+      var next = -1;
+      if (ev.key === "ArrowRight") next = (i + 1) % tabButtons.length;
+      else if (ev.key === "ArrowLeft") next = (i - 1 + tabButtons.length) % tabButtons.length;
+      else if (ev.key === "Home") next = 0;
+      else if (ev.key === "End") next = tabButtons.length - 1;
+      if (next !== -1) {
+        ev.preventDefault();
+        var target = tabButtons[next];
+        activateTab(target.getAttribute("data-tab"), { focus: true, updateHash: true, scroll: true, reveal: true });
+      }
+    });
+  });
+  window.addEventListener("hashchange", function () {
+    activateTab(tabFromHash(), { scroll: true });
+  });
+
   /* ---------- Init ---------- */
   stages.forEach(function (stage) {
     var svg = stage.querySelector("svg");
@@ -1450,8 +1793,17 @@
   });
   applyMode();
   renderAll();
+  renderCorridors();
   hydrateAllTooltips();
+
+  var tabBarInner = document.querySelector(".tabbar__inner");
+  if (tabBarInner) tabBarInner.addEventListener("scroll", syncTabOverflow, { passive: true });
+  window.addEventListener("resize", function () { syncTabOverflow(); });
+  var initialTab = tabFromHash();
+  activateTab(initialTab, { scroll: initialTab !== "densidade" || !!window.location.hash, reveal: true });
+  syncTabOverflow();
 })();
 </script>
+
 </body>
 </html>

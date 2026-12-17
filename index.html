@@ -554,25 +554,143 @@
   .pc-career li::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--pc); margin-top: .4rem; }
   .pc-career strong { color: var(--text); font-weight: 600; }
   .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem .9rem; margin-top: .6rem; }
+
+  /* ============================================================
+     Redesign layer — shared top bar, refined hierarchy, shortcuts
+     ============================================================ */
+  :root {
+    --bg: #070d1c;
+    --bg-2: #0b1428;
+    --surface: linear-gradient(180deg, rgba(20, 34, 64, .72), rgba(11, 20, 40, .58));
+    --surface-2: rgba(255, 255, 255, .06);
+    --border: rgba(148, 163, 184, .18);
+    --text: #eef3ff;
+    --text-muted: #b6c2d9;
+    --text-dim: #8b99b8;
+    --blue: #38bdf8;
+    --blue-bright: #7dd3fc;
+    --blue-soft: rgba(56, 189, 248, .14);
+    --violet: #a78bfa;
+    --violet-soft: rgba(167, 139, 250, .14);
+    --red: #fb7185;
+    --red-soft: rgba(251, 113, 133, .14);
+    --shadow: 0 22px 55px rgba(0, 0, 0, .38), inset 0 1px 0 rgba(255, 255, 255, .04);
+    --radius: 20px;
+    --radius-sm: 14px;
+  }
+  html { max-width: 100%; }
+  body {
+    overflow-x: clip;
+    background:
+      radial-gradient(1100px 620px at 10% -8%, rgba(56, 189, 248, 0.17), transparent 62%),
+      radial-gradient(950px 580px at 92% 2%, rgba(167, 139, 250, 0.14), transparent 60%),
+      linear-gradient(180deg, var(--bg-2) 0%, var(--bg) 55%);
+  }
+  ::selection { background: rgba(56, 189, 248, .3); }
+
+  .site-top {
+    position: sticky; top: 0; z-index: 120;
+    background: rgba(7, 13, 28, .86);
+    border-bottom: 1px solid rgba(148, 163, 184, .16);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+  }
+  .site-top .site-header {
+    position: static; background: transparent; border-bottom: 0;
+    backdrop-filter: none; -webkit-backdrop-filter: none;
+  }
+  .site-header__inner { flex-wrap: nowrap; padding-block: .55rem; gap: .5rem .8rem; }
+  .brand__mark {
+    width: 32px; height: 32px; border-radius: 10px; font-size: .95rem;
+    background: linear-gradient(135deg, rgba(56, 189, 248, .24), rgba(167, 139, 250, .24));
+    border: 1px solid rgba(56, 189, 248, .36);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), 0 6px 16px rgba(56, 189, 248, .12);
+  }
+  .brand__text strong { font-size: .92rem; }
+  .brand__text small { font-size: .64rem; color: var(--text-dim); }
+  .main-nav { margin-left: auto; justify-content: flex-end; min-width: 0; }
+  .nav-pill {
+    padding: .38rem .72rem; font-size: .78rem;
+    border-color: rgba(148, 163, 184, .18); background: rgba(255, 255, 255, .04);
+  }
+  .nav-pill[aria-current="page"] { box-shadow: 0 6px 16px rgba(56, 189, 248, .22); }
+
+  .hero { padding-block: clamp(2.1rem, 5.5vw, 4rem) clamp(1.9rem, 5vw, 3rem); }
+  .hero h1 { font-size: clamp(2rem, 5.8vw, 3.7rem); margin-top: .8rem; max-width: 22ch; }
+  .hero .subtitle { margin-top: 1.05rem; max-width: 70ch; font-size: clamp(.96rem, 2.2vw, 1.08rem); }
+  .hero-tags { margin-top: 1.25rem; gap: .5rem; }
+  .pill { background: rgba(255, 255, 255, .045); }
+
+  .quick-links { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.1rem; }
+  .quick-link {
+    display: inline-flex; align-items: center; gap: .4rem; text-decoration: none;
+    padding: .42rem .82rem; border-radius: 999px; font-size: .8rem; font-weight: 700;
+    color: var(--text); border: 1px solid rgba(56, 189, 248, .3);
+    background: linear-gradient(120deg, rgba(56, 189, 248, .12), rgba(167, 139, 250, .09));
+    transition: transform .2s ease, border-color .2s ease, background .2s ease;
+  }
+  .quick-link:hover, .quick-link:focus-visible {
+    transform: translateY(-2px); border-color: rgba(56, 189, 248, .62);
+    background: linear-gradient(120deg, rgba(56, 189, 248, .22), rgba(167, 139, 250, .15));
+  }
+
+  .section { padding-block: clamp(2.4rem, 5.5vw, 4rem); }
+  .section + .section {
+    border-top: 0;
+    background: linear-gradient(90deg, transparent, rgba(56, 189, 248, .35), rgba(167, 139, 250, .3), transparent) top / 100% 1px no-repeat;
+  }
+  section[id], footer[id] { scroll-margin-top: 85px; }
+  .section-title { letter-spacing: -.03em; }
+  .section-lead { color: var(--text-muted); }
+
+  .player-card, .highlight, .rank-row, .table-wrap, .verdict, .cta-map {
+    border-color: rgba(148, 163, 184, .16);
+    box-shadow: var(--shadow);
+  }
+  .player-card:hover, .rank-row:hover { border-color: rgba(148, 163, 184, .32); }
+  .player-card { border-radius: var(--radius); }
+  .highlight { border-radius: var(--radius); border-color: rgba(56, 189, 248, .26); }
+  .rank-row { border-radius: var(--radius-sm); transition: border-color .25s ease, transform .25s ease; }
+  .rank-row:hover { transform: translateX(2px); }
+  .cta-map { border-radius: var(--radius); }
+  .cta-map:hover { transform: translateY(-3px); border-color: rgba(56, 189, 248, .6); }
+  .pill--link { display: inline-flex; }
+  footer { background: rgba(7, 13, 28, .5); }
+
+  @media (max-width: 520px) {
+    .site-header__inner { padding-block: .46rem; gap: .4rem .5rem; }
+    .brand__mark { width: 28px; height: 28px; border-radius: 9px; font-size: .82rem; }
+    .brand__text strong { font-size: .84rem; }
+    .brand__text small { display: none; }
+    .nav-pill { padding: .33rem .58rem; font-size: .72rem; }
+    .quick-link { font-size: .75rem; padding: .38rem .68rem; }
+  }
+
+  .quick-links { align-items: center; }
+  .quick-links__label {
+    font-size: .68rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--text-dim); margin-right: .1rem;
+  }
 </style>
 </head>
 <body>
 
 <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
-<header class="site-header">
-  <div class="wrap site-header__inner">
-    <a class="brand" href="index.html" aria-label="Análises Brasileirão 2026 — página inicial">
-      <span class="brand__mark" aria-hidden="true">⚽</span>
-      <span class="brand__text"><strong>Análises</strong><small>Brasileirão 2026</small></span>
-    </a>
-    <nav class="main-nav" aria-label="Navegação principal">
-      <a href="index.html" class="nav-pill" aria-current="page">Visão geral</a>
-      <a href="mapas.html" class="nav-pill">Mapas &amp; densidade</a>
-      <a href="#fontes" class="nav-pill">Fontes</a>
-    </nav>
-  </div>
-</header>
+<div class="site-top">
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <a class="brand" href="index.html" aria-label="Análises Brasileirão 2026 — página inicial">
+        <span class="brand__mark" aria-hidden="true">⚽</span>
+        <span class="brand__text"><strong>Análises</strong><small>Brasileirão 2026</small></span>
+      </a>
+      <nav class="main-nav" aria-label="Navegação principal">
+        <a href="index.html" class="nav-pill" aria-current="page">Visão geral</a>
+        <a href="mapas.html" class="nav-pill">Mapas &amp; densidade</a>
+      </nav>
+    </div>
+  </header>
+</div>
 
 <header class="hero">
   <div class="wrap">
@@ -589,6 +707,12 @@
       <span class="pill">🔵 Dribles certos · 🌹 errados</span>
       <span class="pill">📊 FotMob + DataFut</span>
     </div>
+    <nav class="quick-links" aria-label="Atalhos para as abas do painel de mapas">
+      <span class="quick-links__label">Ir direto ao painel:</span>
+      <a class="quick-link" href="mapas.html#densidade"><span aria-hidden="true">🔥</span> Densidade de drible</a>
+      <a class="quick-link" href="mapas.html#mano-a-mano"><span aria-hidden="true">📊</span> Mano a mano</a>
+      <a class="quick-link" href="mapas.html#fotmob"><span aria-hidden="true">⚽</span> FotMob</a>
+    </nav>
   </div>
 </header>
 
@@ -676,11 +800,11 @@
         </article>
       </div>
 
-      <a class="cta-map" href="mapas.html" aria-label="Abrir página de mapas de densidade de drible">
+      <a class="cta-map" href="mapas.html#densidade" aria-label="Abrir a aba de densidade de drible no painel de mapas">
         <div>
           <span class="eyebrow">Explore visualmente</span>
           <strong>Mapas &amp; densidade de drible</strong>
-          <span class="cta-sub">Campos interativos com heatmap, filtros por certo/errado, comparativo lado a lado, mano a mano e estatísticas completas do FotMob.</span>
+          <span class="cta-sub">Abra direto na densidade de drible: heatmap interativo, filtros por certo/errado, comparativo lado a lado, mano a mano e estatísticas completas do FotMob em abas.</span>
         </div>
         <span class="cta-map__arrow" aria-hidden="true">→</span>
       </a>
@@ -908,7 +1032,9 @@
       (acesso em 17/12/2026).
     </p>
     <div class="footer-links">
-      <a href="mapas.html">Mapas &amp; densidade de drible →</a>
+      <a href="mapas.html#densidade">Mapas &amp; densidade de drible →</a>
+      <a href="mapas.html#mano-a-mano">Mano a mano</a>
+      <a href="mapas.html#fotmob">FotMob</a>
       <a href="mapas.html#perfis">Perfis completos</a>
       <a href="mapas.html#fontes">Fontes detalhadas</a>
     </div>
