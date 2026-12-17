@@ -113,6 +113,8 @@
     color: var(--text-muted);
   }
   .pill--data { color: var(--blue-bright); border-color: rgba(59, 130, 246, .35); background: var(--blue-soft); }
+  .pill--link { color: var(--text-muted); text-decoration: none; transition: color .2s ease, border-color .2s ease, background .2s ease; }
+  .pill--link:hover, .pill--link:focus-visible { color: var(--text); border-color: rgba(59, 130, 246, .45); background: var(--blue-soft); }
 
   /* ============================================================
      Hero
@@ -488,6 +490,7 @@
       <span class="pill">📊 Análise per 90 min</span>
       <span class="pill">⚽ Brasileirão 2026</span>
       <span class="pill">🔵 Dribles certos · 🔴 errados</span>
+      <a class="pill pill--link" href="mapas.html" aria-label="Ver mapas de calor e caminhos de atuação">🗺️ Mapas &amp; caminhos →</a>
     </div>
   </div>
 </header>
