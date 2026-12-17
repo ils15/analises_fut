@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Comparação per90 entre Henry Mosquera e Andrés Gómez — Brasileirão Série A 2026.">
-<meta name="theme-color" content="#070d1c">
+<meta name="theme-color" content="#101112">
 <link rel="icon" href="data:,">
 <title>Comparação per90 | Mosquera x Gómez</title>
 <style>
@@ -179,7 +179,7 @@
     letter-spacing: .03em; border: 1px solid var(--border); color: var(--text-muted); background: rgba(255,255,255,.04);
   }
   .winner-badge--m { color: var(--blue-bright); border-color: rgba(56, 189, 248, .4); background: var(--blue-soft); }
-  .winner-badge--g { color: #c4b5fd; border-color: rgba(167, 139, 250, .42); background: var(--violet-soft); }
+  .winner-badge--g { color: var(--violet); border-color: rgba(167, 139, 250, .42); background: var(--violet-soft); }
   .winner-badge--tie { color: var(--amber); border-color: rgba(251, 191, 36, .4); background: rgba(251, 191, 36, .1); }
 
   /* Controls */
@@ -226,11 +226,11 @@
   .metric-note { display: block; color: var(--text-dim); font-size: .72rem; font-weight: 500; margin-top: .12rem; max-width: 38ch; }
   .cell-val { display: block; font-size: .95rem; }
   .cell-val--m { color: var(--blue-bright); }
-  .cell-val--g { color: #c4b5fd; }
+  .cell-val--g { color: var(--violet); }
   .cell-bar { display: block; height: 5px; border-radius: 999px; background: rgba(255,255,255,.07); overflow: hidden; margin-top: .3rem; }
   .cell-bar > i { display: block; height: 100%; border-radius: 999px; }
   .cell-bar--m > i { background: linear-gradient(90deg, var(--blue), var(--blue-bright)); }
-  .cell-bar--g > i { background: linear-gradient(90deg, var(--violet), #c4b5fd); }
+  .cell-bar--g > i { background: var(--violet); }
   .table-note { margin-top: .7rem; color: var(--text-dim); font-size: .8rem; }
 
   /* Category diverging chart */
@@ -255,7 +255,7 @@
   .cat-top strong { font-weight: 700; }
   .cat-top .cat-vals { font-variant-numeric: tabular-nums; font-weight: 800; font-size: .82rem; white-space: nowrap; }
   .cat-vals .m { color: var(--blue-bright); }
-  .cat-vals .g { color: #c4b5fd; }
+  .cat-vals .g { color: var(--violet); }
   .cat-track {
     position: relative; height: 18px; border-radius: 999px; overflow: hidden;
     background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.06);
@@ -266,7 +266,7 @@
   }
   .cat-fill { position: absolute; top: 0; bottom: 0; display: block; }
   .cat-fill--m { left: 0; background: linear-gradient(90deg, var(--blue), var(--blue-bright)); border-radius: 999px 0 0 999px; }
-  .cat-fill--g { right: 0; background: linear-gradient(90deg, #c4b5fd, var(--violet)); border-radius: 0 999px 999px 0; }
+  .cat-fill--g { right: 0; background: var(--violet); border-radius: 0 999px 999px 0; }
 
   /* Info cards */
   .cards-2 { display: grid; grid-template-columns: 1fr; gap: 1.1rem; margin-top: 1.8rem; }
@@ -325,6 +325,7 @@
     *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
   }
 </style>
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
 
@@ -334,18 +335,12 @@
   <header class="site-header">
     <div class="wrap site-header__inner">
       <a class="brand" href="index.html" aria-label="Análises Brasileirão 2026 — página inicial">
-        <span class="brand__mark" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="9"></circle>
-            <path d="M12 7.2l4.3 3.1-1.6 5H9.3l-1.6-5L12 7.2z"></path>
-            <path d="M12 3.2v4M4.4 9.7l3.3.6M19.6 9.7l-3.3.6M6.9 18.1l2.4-2.8M17.1 18.1l-2.4-2.8M12 20.8v-5.5"></path>
-          </svg>
-        </span>
+        <svg class="league-mark" aria-hidden="true" viewBox="0 0 36 36" fill="currentColor"><path d="M1 31 8 14h7L8 31zm10 0L21 6h7L18 31zm10 0 7-17h7l-7 17z"/></svg>
         <span class="brand__text"><strong>Análises</strong><small>Brasileirão 2026</small></span>
       </a>
       <nav class="main-nav" aria-label="Navegação principal">
         <a href="index.html" class="nav-pill">Visão geral</a>
-        <a href="mapas.html" class="nav-pill">Mapas &amp; densidade</a>
+        <a href="mapas.html" class="nav-pill">Mapas</a>
         <a href="comparacao.html" class="nav-pill" aria-current="page">Comparação</a>
         <a href="indice.html" class="nav-pill">Índice</a>
       </nav>
@@ -355,33 +350,73 @@
 
 <header class="hero">
   <div class="wrap">
-    <span class="pill pill--data">Comparação normalizada por 90 minutos · Brasileirão Série A 2026</span>
-    <h1>Comparação <span class="accent">per90</span>: Mosquera <span class="vs">x</span> Gómez</h1>
-    <p class="subtitle">
-      Por 90 minutos, quem produz mais? <strong>Henry Mosquera</strong> (RB Bragantino) e
-      <strong>Andrés Gómez</strong> (Vasco) comparados em 20 métricas de criação, finalização,
-      condução, decisividade, defesa e disciplina — com totais e per90.
-    </p>
-    <div class="hero-tags">
-      <span class="pill">20 métricas</span>
-      <span class="pill">FotMob + DataFut</span>
-      <span class="pill">Base: 1.586 x 2.593 minutos</span>
-    </div>
-    <nav class="quick-links" aria-label="Atalhos para as páginas da análise">
-      <span class="quick-links__label">Ir para:</span>
-      <a class="quick-link" href="indice.html">Índice parametrizável</a>
-      <a class="quick-link" href="mapas.html#densidade">Mapas &amp; densidade</a>
-      <a class="quick-link" href="analise/relatorio.md" target="_blank" rel="noopener">Relatório completo</a>
-    </nav>
+    <p class="kicker">Brasileirão Série A &nbsp; / &nbsp; 2026</p>
+    <h1>Comparação por jogador</h1>
+    <p class="subtitle">Compare 20 métricas de Mosquera e Gómez por 90 minutos ou pelos totais da temporada. Mosquera jogou 1.586 minutos e Gómez, 2.593.</p>
   </div>
 </header>
 
 <main id="conteudo">
+  <div class="wrap">
+    <nav class="jumps" aria-label="Comparações"><a href="#evolucao">Evolução</a><a href="#tabela">Tabela</a><a href="#perfil">Categorias</a></nav>
+    <section class="analysis-block" id="evolucao" aria-labelledby="trend-title">
+      <div>
+        <h2 class="section-title" id="trend-title">Evolução na temporada</h2>
+        <div class="switch" role="group" aria-label="Métrica acumulada">
+          <button value="shots" aria-pressed="true">Chutes</button>
+          <button value="goals" aria-pressed="false">Gols</button>
+          <button value="xg" aria-pressed="false">xG</button>
+        </div>
+        <p class="credit">FotMob · Toque no gráfico para ver o acumulado até cada mês. O xG soma os gols esperados de cada chute e pode diferir do total publicado.</p>
+      </div>
+      <div>
+        <div class="key" id="running-totals" aria-live="polite"><span></span><span></span></div>
+        <svg id="trend" role="img" viewBox="0 0 360 164"></svg>
+        <div class="timeline">
+          <button id="play">Reproduzir</button>
+          <input type="range" min="1" max="11" value="11" id="month" aria-label="Mês da temporada">
+          <output for="month" id="month-name"></output>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="section" id="tabela" aria-labelledby="titulo-tabela">
+    <div class="wrap">
+      <span class="eyebrow">Tabela comparativa</span>
+      <h2 class="section-title" id="titulo-tabela">Estatísticas da temporada</h2>
+      <p class="section-lead">Nos rankings e nas métricas de disciplina, o menor valor indica vantagem.</p>
+
+      <div class="controls">
+        <div class="chips" role="group" aria-label="Filtrar métricas por categoria" id="category-filters"></div>
+        <div class="segmented" role="group" aria-label="Modo de exibição dos valores">
+          <button type="button" class="seg-btn" data-mode="per90" aria-pressed="true">Por 90 min</button>
+          <button type="button" class="seg-btn" data-mode="totals" aria-pressed="false">Totais</button>
+        </div>
+      </div>
+
+      <div class="table-wrap" role="region" aria-labelledby="titulo-tabela" tabindex="0">
+        <table>
+          <caption id="table-caption">Métricas por 90 minutos — FotMob/DataFut · ordenadas por categoria</caption>
+          <thead>
+            <tr>
+              <th scope="col">Métrica</th>
+              <th scope="col" class="col-m">Henry Mosquera</th>
+              <th scope="col" class="col-g">Andrés Gómez</th>
+              <th scope="col">Vantagem</th>
+            </tr>
+          </thead>
+          <tbody id="metrics-body"></tbody>
+        </table>
+      </div>
+      <p class="table-note" id="table-note">Passe o cursor ou foque cada métrica para ver a fonte e a nota. Valores em pt-BR (vírgula decimal).</p>
+    </div>
+  </section>
 
   <section class="section" id="kpis" aria-labelledby="titulo-kpis">
     <div class="wrap">
       <span class="eyebrow">Painel rápido</span>
-      <h2 class="section-title" id="titulo-kpis">Seis números para abrir a conversa</h2>
+      <h2 class="section-title" id="titulo-kpis">Destaques por 90 minutos</h2>
       <p class="section-lead">Valores por 90 minutos, exceto os minutos totais (contexto). Cada card aponta quem leva a métrica.</p>
 
       <div class="kpi-grid" aria-label="Indicadores-chave por 90 minutos">
@@ -422,38 +457,6 @@
           <span class="kpi-sub">28 x 32 jogos · 16 x 30 titular</span>
         </article>
       </div>
-    </div>
-  </section>
-
-  <section class="section" id="tabela" aria-labelledby="titulo-tabela">
-    <div class="wrap">
-      <span class="eyebrow">Tabela comparativa</span>
-      <h2 class="section-title" id="titulo-tabela">Per90 e totais, métrica por métrica</h2>
-      <p class="section-lead">Filtre por categoria e alterne entre per90 e totais. A direção de cada métrica é respeitada (em rank e disciplina, menor é melhor).</p>
-
-      <div class="controls">
-        <div class="chips" role="group" aria-label="Filtrar métricas por categoria" id="category-filters"></div>
-        <div class="segmented" role="group" aria-label="Modo de exibição dos valores">
-          <button type="button" class="seg-btn" data-mode="per90" aria-pressed="true">Per90</button>
-          <button type="button" class="seg-btn" data-mode="totals" aria-pressed="false">Totais</button>
-        </div>
-      </div>
-
-      <div class="table-wrap" role="region" aria-labelledby="titulo-tabela" tabindex="0">
-        <table>
-          <caption id="table-caption">Métricas por 90 minutos — FotMob/DataFut · ordenadas por categoria</caption>
-          <thead>
-            <tr>
-              <th scope="col">Métrica</th>
-              <th scope="col" class="col-m">Henry Mosquera</th>
-              <th scope="col" class="col-g">Andrés Gómez</th>
-              <th scope="col">Vantagem</th>
-            </tr>
-          </thead>
-          <tbody id="metrics-body"></tbody>
-        </table>
-      </div>
-      <p class="table-note" id="table-note">Passe o cursor ou foque cada métrica para ver a fonte e a nota. Valores em pt-BR (vírgula decimal).</p>
     </div>
   </section>
 
@@ -553,7 +556,7 @@
     </p>
     <div class="footer-links">
       <a href="index.html">Visão geral</a>
-      <a href="mapas.html#densidade">Mapas &amp; densidade</a>
+      <a href="mapas.html#densidade">Mapas</a>
       <a href="indice.html">Índice</a>
       <a href="analise/relatorio.md" target="_blank" rel="noopener">Relatório completo</a>
     </div>
@@ -655,9 +658,9 @@
     metrics.forEach(function (metric) {
       var mVal = state.mode === "totals" ? metric.totalM : metric.mosquera;
       var gVal = state.mode === "totals" ? metric.totalG : metric.gomez;
-      var max = Math.max(Math.abs(mVal), Math.abs(gVal), 1);
-      var mPct = Math.max(4, Math.round((Math.abs(mVal) / max) * 100));
-      var gPct = Math.max(4, Math.round((Math.abs(gVal) / max) * 100));
+      var max = Math.max(Math.abs(mVal), Math.abs(gVal), Number.EPSILON);
+      var mPct = Math.max(0, Math.round((Math.abs(mVal) / max) * 100));
+      var gPct = Math.max(0, Math.round((Math.abs(gVal) / max) * 100));
       var w = winner(metric, state.mode);
 
       var tr = document.createElement("tr");
@@ -667,7 +670,8 @@
       th.title = "Fonte: " + metric.source + " · " + metric.note + (metric.direction === "lower" ? " · menor é melhor" : "");
       var name = document.createElement("span");
       name.className = "metric-name";
-      name.textContent = metric.label;
+      name.textContent = state.mode === "totals" && metric.unit === "per90"
+        ? metric.label.replace(" por 90", "") : metric.label;
       var note = document.createElement("span");
       note.className = "metric-note";
       note.textContent = metric.source + " · " + metric.note;
@@ -718,7 +722,7 @@
       ? "Métricas por 90 minutos — FotMob/DataFut · " + (state.category === "all" ? "todas as categorias" : "categoria filtrada")
       : "Totais da temporada — FotMob · " + (state.category === "all" ? "todas as categorias" : "categoria filtrada") + " (percentuais e ranks não mudam)";
     document.getElementById("table-note").textContent = state.mode === "per90"
-      ? "Passe o cursor ou foque cada métrica para ver a fonte e a nota. Valores por 90 minutos sobre 1.586 x 2.593 minutos (FotMob)."
+      ? "Médias calculadas com 1.586 minutos de Mosquera e 2.593 de Gómez (FotMob)."
       : "Modo totais: valores absolutos da temporada (FotMob). Em métricas percentuais e de rank, o valor exibido permanece o mesmo. Barras indicam magnitude, não vantagem.";
   }
 
@@ -778,5 +782,7 @@
   renderCategories();
 })();
 </script>
+<script src="assets/stats.js"></script>
+<script src="assets/trend.js"></script>
 </body>
 </html>

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Painel com mapas de densidade de drible, estatísticas, perfis e fontes para Henry Mosquera e Andrés Gómez — Brasileirão Série A 2026.">
-<meta name="theme-color" content="#070d1c">
+<meta name="theme-color" content="#101112">
 <link rel="icon" href="data:,">
 <title>Mapas &amp; estatísticas | Mosquera x Gómez</title>
 <style>
@@ -211,7 +211,7 @@
     border-color: transparent;
   }
   .seg-btn[data-player="gomez"][aria-pressed="true"] {
-    background: linear-gradient(100deg, var(--g), #c4b5fd); color: #160b33;
+    background: linear-gradient(100deg, var(--g), var(--violet)); color: #160b33;
   }
   .seg-btn[data-layer="fail"][aria-pressed="true"] {
     background: linear-gradient(100deg, var(--err), #fda4af); color: #2c0710;
@@ -334,7 +334,7 @@
     background: rgba(255,255,255,.025);
   }
   thead th.col-m { color: #7dd3fc; }
-  thead th.col-g { color: #c4b5fd; }
+  thead th.col-g { color: var(--violet); }
   tbody tr:last-child td { border-bottom: 0; }
   tbody tr:hover { background: rgba(255,255,255,.03); }
   tr.group-row th {
@@ -352,7 +352,7 @@
     padding: .26rem .58rem; border-radius: 999px; font-size: .72rem; font-weight: 800;
   }
   .badge--mosquera { color: #7dd3fc; background: var(--m-soft); border: 1px solid rgba(56,189,248,.45); }
-  .badge--gomez { color: #c4b5fd; background: var(--g-soft); border: 1px solid rgba(167,139,250,.45); }
+  .badge--gomez { color: var(--violet); background: var(--g-soft); border: 1px solid rgba(167,139,250,.45); }
   .badge--tie { color: var(--text-muted); background: var(--surface-2); border: 1px solid var(--border); }
   .badge--context { color: #cdd7ea; background: rgba(255,255,255,.05); border: 1px dashed rgba(255,255,255,.22); }
   .badge--warn { color: #fde68a; background: rgba(251,191,36,.1); border: 1px solid rgba(251,191,36,.35); }
@@ -629,7 +629,7 @@
     letter-spacing: -.025em; font-variant-numeric: tabular-nums;
   }
   .kpi-val--m { color: var(--m-2); }
-  .kpi-val--g { color: #c4b5fd; }
+  .kpi-val--g { color: var(--violet); }
   .kpi-val:last-child { text-align: right; }
   .kpi-vs { font-size: .6rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--text-dim); }
   .kpi-sub { display: block; margin-top: .45rem; font-size: .68rem; color: var(--text-dim); }
@@ -671,7 +671,7 @@
     border: 1px solid var(--border); border-left: 3px solid var(--pc);
     background: rgba(255, 255, 255, .03);
   }
-  .corridor-player--g { --pc: var(--g); --pc-2: #c4b5fd; }
+  .corridor-player--g { --pc: var(--g); --pc-2: var(--violet); }
   .corridor-player-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .2rem .6rem; font-size: .86rem; }
   .corridor-player-head strong { font-weight: 800; }
   .corridor-player-head > span { font-size: .7rem; color: var(--text-dim); }
@@ -727,6 +727,7 @@
   }
   .tabbar.has-overflow::after { opacity: 1; }
 </style>
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
 
@@ -736,18 +737,12 @@
   <header class="site-header">
     <div class="wrap site-header__inner">
       <a class="brand" href="index.html" aria-label="Análises Brasileirão 2026 — página inicial">
-        <span class="brand__mark" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="9"></circle>
-            <path d="M12 7.2l4.3 3.1-1.6 5H9.3l-1.6-5L12 7.2z"></path>
-            <path d="M12 3.2v4M4.4 9.7l3.3.6M19.6 9.7l-3.3.6M6.9 18.1l2.4-2.8M17.1 18.1l-2.4-2.8M12 20.8v-5.5"></path>
-          </svg>
-        </span>
+        <svg class="league-mark" aria-hidden="true" viewBox="0 0 36 36" fill="currentColor"><path d="M1 31 8 14h7L8 31zm10 0L21 6h7L18 31zm10 0 7-17h7l-7 17z"/></svg>
         <span class="brand__text"><strong>Análises</strong><small>Brasileirão 2026</small></span>
       </a>
       <nav class="main-nav" aria-label="Navegação principal">
         <a href="index.html" class="nav-pill">Visão geral</a>
-        <a href="mapas.html" class="nav-pill" aria-current="page">Mapas &amp; densidade</a>
+        <a href="mapas.html" class="nav-pill" aria-current="page">Mapas</a>
         <a href="comparacao.html" class="nav-pill">Comparação</a>
         <a href="indice.html" class="nav-pill">Índice</a>
       </nav>
@@ -756,7 +751,7 @@
 
   <div class="tabbar" role="tablist" aria-label="Seções do painel">
     <div class="wrap tabbar__inner" role="presentation">
-      <button type="button" class="tab" role="tab" id="tab-densidade" aria-label="Densidade de drible" aria-controls="panel-densidade" aria-selected="true" tabindex="0" data-tab="densidade"><span class="tab-full">Densidade de drible</span><span class="tab-short" aria-hidden="true">Densidade</span></button>
+      <button type="button" class="tab" role="tab" id="tab-densidade" aria-label="Mapas de atividade e dribles" aria-controls="panel-densidade" aria-selected="true" tabindex="0" data-tab="densidade"><span class="tab-full">Atividade e dribles</span><span class="tab-short" aria-hidden="true">Campo</span></button>
       <button type="button" class="tab" role="tab" id="tab-mano-a-mano" aria-controls="panel-mano-a-mano" aria-selected="false" tabindex="-1" data-tab="mano-a-mano">Mano a mano</button>
       <button type="button" class="tab" role="tab" id="tab-fotmob" aria-controls="panel-fotmob" aria-selected="false" tabindex="-1" data-tab="fotmob">FotMob</button>
       <button type="button" class="tab" role="tab" id="tab-perfis" aria-controls="panel-perfis" aria-selected="false" tabindex="-1" data-tab="perfis">Perfis</button>
@@ -767,61 +762,91 @@
 
 <header class="hero">
   <div class="wrap">
-    <span class="pill pill--data">Painel interativo · Brasileirão Série A 2026</span>
-    <h1>Mapas de densidade <span class="accent">&amp;</span> estatísticas</h1>
-    <p class="subtitle">
-      O calor dos dribles de <strong>Henry Mosquera</strong> e <strong>Andrés Gómez</strong> em campos
-      interativos, comparativo mano a mano e números do <strong>FotMob</strong> — em abas. Densidade KDE
-      calculada em JS a partir de pontos extraídos do <strong>mapa original DataFut</strong> (coordenadas aproximadas).
-    </p>
-    <div class="hero-tags">
-      <span class="pill">Heatmap KDE em Canvas</span>
-      <span class="pill">Drible certo · errado</span>
-      <span class="pill">Abas por assunto</span>
-      <span class="pill">DataFut + FotMob</span>
-    </div>
+    <p class="kicker">Brasileirão Série A &nbsp; / &nbsp; 2026</p>
+    <h1>Atuação em campo</h1>
+    <p class="subtitle">Compare os lances dos dois pontas e explore suas zonas de atividade e de drible.</p>
   </div>
 </header>
 
 <main id="conteudo">
-  <div class="wrap kpi-wrap">
-    <div class="kpi-strip" aria-label="Números-chave da comparação">
-      <div class="kpi-card" role="group" aria-label="Acerto no drible: Mosquera 59,5%; Gómez 35,7%">
-        <span class="kpi-label">Acerto no drible</span>
-        <div class="kpi-values"><span class="kpi-val kpi-val--m">59,5%</span><span class="kpi-vs">vs</span><span class="kpi-val kpi-val--g">35,7%</span></div>
-        <span class="kpi-sub">DataFut · taxa de acerto</span>
-      </div>
-      <div class="kpi-card" role="group" aria-label="Dribles certos no total: Mosquera 82; Gómez 47">
-        <span class="kpi-label">Dribles certos (total)</span>
-        <div class="kpi-values"><span class="kpi-val kpi-val--m">82</span><span class="kpi-vs">vs</span><span class="kpi-val kpi-val--g">47</span></div>
-        <span class="kpi-sub">DataFut · temporada</span>
-      </div>
-      <div class="kpi-card" role="group" aria-label="Dribles certos no FotMob: Mosquera 95; Gómez 66">
-        <span class="kpi-label">Dribles certos (FotMob)</span>
-        <div class="kpi-values"><span class="kpi-val kpi-val--m">95</span><span class="kpi-vs">vs</span><span class="kpi-val kpi-val--g">66</span></div>
-        <span class="kpi-sub">FotMob · 66,4% vs 40,5%</span>
-      </div>
-      <div class="kpi-card" role="group" aria-label="Chances criadas: Mosquera 44; Gómez 44 — empate">
-        <span class="kpi-label">Chances criadas</span>
-        <div class="kpi-values"><span class="kpi-val kpi-val--m">44</span><span class="kpi-vs">vs</span><span class="kpi-val kpi-val--g">44</span></div>
-        <span class="kpi-sub">FotMob · empate</span>
-      </div>
-    </div>
-    <p class="kpi-foot">Henry Mosquera (ciano) x Andrés Gómez (violeta) · números oficiais das fontes.</p>
-  </div>
   <div class="tab-panel" id="panel-densidade" role="tabpanel" aria-labelledby="tab-densidade" tabindex="0">
   <section class="section" id="densidade" aria-labelledby="titulo-densidade">
     <div class="wrap">
-      <span class="eyebrow">Peça central</span>
-      <h2 class="section-title" id="titulo-densidade">Mapa de densidade de drible</h2>
-      <p class="section-lead">
-        Cada campo mostra a distribuição espacial dos dribles na Série A 2026. O ataque vai para a
-        <strong>direita</strong> (gol adversário à direita). O calor é um KDE (estimativa de densidade
-        por kernel gaussiano) calculado no navegador — sem bibliotecas externas — e os triângulos por cima
-        são os pontos individuais: <strong>azul para cima = drible certo</strong>,
-        <strong>rosa para baixo = drible errado</strong>.
-      </p>
-
+      <nav class="jumps" aria-label="Mapas e vídeos"><a href="#tatica">Lances 2D</a><a href="#zonas">Zonas</a><a href="#dribles">Dribles</a><a href="#videos">Vídeos</a></nav>
+      <section id="tatica" aria-labelledby="titulo-tatica">
+        <div class="pair-picker">
+          <label for="play-type">Tipo de lance</label>
+          <select id="play-type">
+            <option value="longe">Finalizações de longe</option>
+            <option value="area">Finalizações na área</option>
+            <option value="dribles">Dribles</option>
+            <option value="passes">Assistências</option>
+            <option value="entradas">Infiltrações</option>
+          </select>
+        </div>
+        <div class="replay-title">
+          <h2 id="titulo-tatica">Chutes de fora da área</h2>
+          <span>Reconstrução 2D · aproximada</span>
+        </div>
+        <div id="duelo">
+          <article>
+            <h3>Henry Mosquera</h3>
+            <p>RB Bragantino</p>
+            <canvas width="960" height="810" role="img" aria-label="Mosquera parte da esquerda, corta para o centro e chuta de fora da área."></canvas>
+            <strong>Corte para dentro</strong>
+            <a class="source-time" target="_blank" rel="noopener"></a>
+          </article>
+          <article>
+            <h3>Andrés Gómez</h3>
+            <p>Vasco da Gama</p>
+            <canvas width="960" height="810" role="img" aria-label="Gómez recebe pelo lado direito, conduz em diagonal e chuta antes da aproximação do defensor."></canvas>
+            <strong>Condução em diagonal</strong>
+            <a class="source-time" target="_blank" rel="noopener"></a>
+          </article>
+          <video id="footage" preload="auto" playsinline muted hidden aria-label="Vídeos sincronizados de Mosquera à esquerda e Gómez à direita"></video>
+          <label class="toggle-footage"><input type="checkbox" id="with-footage"> Mostrar vídeos sincronizados</label>
+          <p id="media-status" role="status" hidden></p>
+        </div>
+        <div class="replay-key"><span>● Bola</span><span>● Marcação</span><span>● Goleiro</span><span id="trail-label">┄ Chute</span></div>
+        <div class="scrub">
+          <input id="frame" aria-label="Quadro dos dois lances" type="range" min="0" max="131" value="0">
+          <output for="frame">0,00 s</output>
+        </div>
+        <div class="replay-tools">
+          <button id="run">Reproduzir</button>
+          <button data-step="-1" aria-label="Quadro anterior">−1</button>
+          <button data-step="1" aria-label="Próximo quadro">+1</button>
+          <select id="rate" aria-label="Velocidade">
+            <option value=".25">0,25×</option><option value=".5" selected>0,5×</option><option value="1">1×</option>
+          </select>
+          <button data-frame="0">Início</button>
+          <button data-frame="35">Duelo</button>
+          <button data-frame="70">Chute</button>
+          <button data-frame="131">Fim</button>
+        </div>
+        <p id="replay-note" aria-live="polite"></p>
+        <details>
+          <summary>Trechos usados e precisão</summary>
+          <p id="source-ranges"></p>
+          <p>Nos dois campos, o ataque segue para cima. O traço colorido acompanha o jogador e o pontilhado acompanha a bola. As posições foram estimadas pelas imagens e interpoladas entre momentos da jogada. O desenho simplifica a marcação e inclui estimativas fora do enquadramento.</p>
+          <p>Os recortes estão sem áudio, a 30 quadros por segundo. Quando um trecho termina antes do outro, seu último quadro fica parado. As compilações incluem outros jogos além da Série A de 2026.</p>
+          <a href="#videos">Ver fontes em Lances em vídeo</a>
+        </details>
+      </section>
+      <div id="zonas" class="analysis-block">
+        <div>
+          <h2 class="section-title">Zonas de atividade</h2>
+          <p>Selecione uma das nove zonas para comparar a distribuição dos registros de cada jogador. Ataque para a direita →</p>
+          <div id="zone-detail" aria-live="polite"></div>
+          <p class="credit">FotMob · Temporada completa. Cada percentual usa o total do jogador. A grade usa o eixo Y de baixo para cima. Os pontos não medem tempo de permanência.</p>
+        </div>
+        <div>
+          <div class="key"><span>Mosquera</span><span>Gómez</span></div>
+          <div id="zone-field" role="group" aria-label="Zonas do campo"></div>
+        </div>
+      </div>
+      <h2 id="titulo-densidade" class="section-title"><span id="dribles">Mapa de dribles</span></h2>
+      <p class="section-lead">Posições aproximadas do mapa DataFut. O azul marca acertos e o rosa, erros. O ataque vai para a direita.</p>
       <div class="card control-panel" role="group" aria-label="Controles do mapa de densidade">
         <div class="control-row">
           <span class="control-label">Jogador</span>
@@ -845,27 +870,6 @@
             <input id="smooth" type="range" min="4" max="14" step="1" value="8">
             <output class="smooth-out" for="smooth" id="smoothOut">Média</output>
           </label>
-        </div>
-      </div>
-
-      <div class="stats-strip" aria-label="Contadores oficiais de dribles">
-        <div class="stat-card stat-card--m">
-          <div class="stat-name">Henry Mosquera<small>RB Bragantino · 1.586 min</small></div>
-          <div class="stat-nums">
-            <span class="chip chip--ok">82 certos</span>
-            <span class="chip chip--err">56 errados</span>
-            <span class="chip chip--rate">59,4% acerto</span>
-            <span class="chip chip--count" data-count="mosquera">138 pontos na camada</span>
-          </div>
-        </div>
-        <div class="stat-card stat-card--g">
-          <div class="stat-name">Andrés Gómez<small>Vasco · 2.593 min</small></div>
-          <div class="stat-nums">
-            <span class="chip chip--ok">50 certos</span>
-            <span class="chip chip--err">110 errados</span>
-            <span class="chip chip--rate">31,2% acerto</span>
-            <span class="chip chip--count" data-count="gomez">160 pontos na camada</span>
-          </div>
         </div>
       </div>
 
@@ -910,7 +914,7 @@
       </div>
 
       <div class="density-legend" aria-label="Legenda do mapa de densidade">
-        <span>Densidade</span><span>baixa</span>
+        <span>Campo</span><span>baixa</span>
         <div class="legend-gradient" aria-hidden="true"></div>
         <span>alta</span>
         <div class="legend-extra">
@@ -930,17 +934,38 @@
         ver a zona, as coordenadas (x%, y%) e a contagem de pontos próximos.
       </p>
 
+      <div class="stats-strip" aria-label="Pontos extraídos do mapa DataFut">
+        <div class="stat-card stat-card--m">
+          <div class="stat-name">Henry Mosquera<small>RB Bragantino · 1.586 min</small></div>
+          <div class="stat-nums">
+            <span class="chip chip--ok">82 certos</span>
+            <span class="chip chip--err">56 errados</span>
+            <span class="chip chip--rate">59,4% acerto</span>
+            <span class="chip chip--count" data-count="mosquera">138 pontos na camada</span>
+          </div>
+        </div>
+        <div class="stat-card stat-card--g">
+          <div class="stat-name">Andrés Gómez<small>Vasco · 2.593 min</small></div>
+          <div class="stat-nums">
+            <span class="chip chip--ok">50 certos</span>
+            <span class="chip chip--err">110 errados</span>
+            <span class="chip chip--rate">31,2% acerto</span>
+            <span class="chip chip--count" data-count="gomez">160 pontos na camada</span>
+          </div>
+        </div>
+      </div>
+
       <div class="card corridor-card" aria-labelledby="titulo-corredores">
         <div class="corridor-head">
           <div>
             <h3 id="titulo-corredores">Leitura dos pontos por corredor</h3>
-            <p class="corridor-sub">Percentuais calculados em JavaScript sobre os pontos extraídos do mapa original (dados brutos de dribbles.json).</p>
+            <p class="corridor-sub">Os percentuais acompanham o filtro de acertos e erros selecionado acima.</p>
           </div>
           <span class="derived-tag">Derivado de dribbles.json</span>
         </div>
         <div class="corridor-grid">
           <div class="corridor-player corridor-player--m">
-            <div class="corridor-player-head"><strong>Henry Mosquera</strong><span><span data-corr-total="mosquera">138</span> pontos (certos + errados)</span></div>
+            <div class="corridor-player-head"><strong>Henry Mosquera</strong><span><span data-corr-total="mosquera">138</span> pontos no filtro</span></div>
             <div class="corridor-rows">
               <div class="corridor-row"><span>Corredor superior</span><div class="corridor-track"><div class="corridor-fill" data-corr="mosquera-superior"></div></div><span class="corridor-pct" data-corr-pct="mosquera-superior">–</span></div>
               <div class="corridor-row"><span>Corredor central</span><div class="corridor-track"><div class="corridor-fill" data-corr="mosquera-central"></div></div><span class="corridor-pct" data-corr-pct="mosquera-central">–</span></div>
@@ -950,7 +975,7 @@
             <p class="corridor-summary" data-corr-summary="mosquera"></p>
           </div>
           <div class="corridor-player corridor-player--g">
-            <div class="corridor-player-head"><strong>Andrés Gómez</strong><span><span data-corr-total="gomez">160</span> pontos (certos + errados)</span></div>
+            <div class="corridor-player-head"><strong>Andrés Gómez</strong><span><span data-corr-total="gomez">160</span> pontos no filtro</span></div>
             <div class="corridor-rows">
               <div class="corridor-row"><span>Corredor superior</span><div class="corridor-track"><div class="corridor-fill" data-corr="gomez-superior"></div></div><span class="corridor-pct" data-corr-pct="gomez-superior">–</span></div>
               <div class="corridor-row"><span>Corredor central</span><div class="corridor-track"><div class="corridor-fill" data-corr="gomez-central"></div></div><span class="corridor-pct" data-corr-pct="gomez-central">–</span></div>
@@ -960,10 +985,43 @@
             <p class="corridor-summary" data-corr-summary="gomez"></p>
           </div>
         </div>
-        <p class="corridor-method"><strong>Critério:</strong> corredor superior y &lt; 33,3; central 33,3–66,7; inferior &gt; 66,7. Terço final: x &gt; 66,7 (ataque para a direita). Inclui dribles certos e errados.</p>
+        <p class="corridor-method"><strong>Critério:</strong> corredor superior y &lt; 33,3; central 33,3–66,7; inferior &gt; 66,7. Terço final: x &gt; 66,7 (ataque para a direita). O cálculo segue o filtro de dribles.</p>
       </div>
     </div>
-  </section>
+  <div id="videos" class="wrap">
+      <h2 class="section-title">Lances em vídeo</h2>
+      <p>Compilações usadas nas animações 2D. Os vídeos incluem jogos de diferentes competições e temporadas.</p>
+      <nav class="jumps" aria-label="Vídeos no YouTube">
+        <a id="source-m" href="https://www.youtube.com/watch?v=fOYQesHQgJk" target="_blank" rel="noopener">Mosquera · Dribles, gols e assistências ↗</a>
+        <a id="source-g" href="https://www.youtube.com/watch?v=sfryH4q_Y-M" target="_blank" rel="noopener">Gómez · Gols, assistências e dribles ↗</a>
+      </nav>
+    </div>
+  <div class="wrap kpi-wrap">
+    <div class="kpi-strip" aria-label="Números-chave da comparação">
+      <div class="kpi-card" role="group" aria-label="Acerto no drible: Mosquera 59,5%; Gómez 35,7%">
+        <span class="kpi-label">Acerto no drible</span>
+        <div class="kpi-values"><span class="kpi-val kpi-val--m">59,5%</span><span class="kpi-vs">vs</span><span class="kpi-val kpi-val--g">35,7%</span></div>
+        <span class="kpi-sub">DataFut · taxa de acerto</span>
+      </div>
+      <div class="kpi-card" role="group" aria-label="Dribles certos no total: Mosquera 82; Gómez 47">
+        <span class="kpi-label">Dribles certos (total)</span>
+        <div class="kpi-values"><span class="kpi-val kpi-val--m">82</span><span class="kpi-vs">vs</span><span class="kpi-val kpi-val--g">47</span></div>
+        <span class="kpi-sub">DataFut · temporada</span>
+      </div>
+      <div class="kpi-card" role="group" aria-label="Dribles certos no FotMob: Mosquera 95; Gómez 66">
+        <span class="kpi-label">Dribles certos (FotMob)</span>
+        <div class="kpi-values"><span class="kpi-val kpi-val--m">95</span><span class="kpi-vs">vs</span><span class="kpi-val kpi-val--g">66</span></div>
+        <span class="kpi-sub">FotMob · 66,4% vs 40,5%</span>
+      </div>
+      <div class="kpi-card" role="group" aria-label="Chances criadas: Mosquera 44; Gómez 44 — empate">
+        <span class="kpi-label">Chances criadas</span>
+        <div class="kpi-values"><span class="kpi-val kpi-val--m">44</span><span class="kpi-vs">vs</span><span class="kpi-val kpi-val--g">44</span></div>
+        <span class="kpi-sub">FotMob · empate</span>
+      </div>
+    </div>
+    <p class="kpi-foot">Henry Mosquera (verde) x Andrés Gómez (azul-claro) · números oficiais das fontes.</p>
+  </div>
+</section>
   </div>
   <div class="tab-panel" id="panel-mano-a-mano" role="tabpanel" aria-labelledby="tab-mano-a-mano" tabindex="0" hidden>
   <section class="section" id="mano-a-mano" aria-labelledby="titulo-mano">
@@ -983,7 +1041,7 @@
 
       <div class="table-wrap" role="region" aria-labelledby="titulo-mano" tabindex="0">
         <table>
-          <caption>Mosquera (ciano) x Gómez (violeta) — Brasileirão Série A 2026 · em telas pequenas, deslize a tabela para o lado →</caption>
+          <caption>Mosquera (verde) x Gómez (azul-claro) — Brasileirão Série A 2026</caption>
           <thead>
             <tr>
               <th scope="col">Métrica</th>
@@ -1064,7 +1122,7 @@
 
       <div class="table-wrap" role="region" aria-labelledby="titulo-fotmob" tabindex="0">
         <table>
-          <caption>FotMob · Brasileirão Série A 2026 — totais e percentuais · deslize a tabela em telas pequenas →</caption>
+          <caption>FotMob · Brasileirão Série A 2026 — totais e percentuais</caption>
           <thead>
             <tr>
               <th scope="col">Métrica</th>
@@ -1350,8 +1408,8 @@
      Formato: [x, y] em 0–100; x: 0 = próprio gol, 100 = gol adversário; y: 0 = topo, 100 = base. */
 var DRIBBLES = {"mosquera":{"success":[[74.6,4.1],[82.2,5.8],[67.4,5.9],[20.6,6.1],[73.9,6.1],[40.9,6.5],[76.1,6.8],[37.9,8.1],[44.6,8.3],[50.7,8.3],[48.2,8.5],[85.4,8.7],[78.1,9.0],[79.0,9.0],[75.3,9.2],[57.1,9.4],[81.9,9.7],[78.5,10.1],[45.9,11.0],[56.6,11.6],[75.6,11.6],[89.9,11.7],[36.2,12.1],[68.9,12.1],[65.6,12.5],[84.4,12.5],[34.4,12.6],[66.5,12.8],[88.3,13.0],[66.4,13.7],[85.6,13.9],[93.0,13.9],[64.9,14.1],[69.9,14.1],[71.4,14.3],[59.3,15.0],[46.8,15.2],[73.0,16.1],[70.1,17.0],[63.7,17.2],[81.5,17.4],[85.6,17.5],[90.7,18.3],[90.7,19.7],[91.2,19.7],[90.0,20.1],[81.9,23.2],[69.9,23.3],[75.8,23.7],[89.7,24.1],[30.3,24.6],[91.4,25.1],[85.8,25.9],[54.0,26.1],[91.0,26.4],[86.7,26.6],[74.9,27.3],[78.1,29.0],[92.4,29.5],[83.8,29.7],[69.1,30.0],[25.9,33.3],[38.4,33.5],[87.1,35.8],[31.5,36.6],[65.7,38.0],[65.1,39.5],[56.0,42.2],[74.9,42.2],[73.1,43.5],[70.9,71.7],[61.5,77.9],[80.5,78.1],[93.1,86.6],[82.2,87.9],[46.9,89.7],[79.7,89.7],[59.3,91.8],[52.0,92.9],[46.9,93.1],[81.2,93.1],[12.0,94.6]],"fail":[[69.4,2.7],[73.7,2.7],[67.4,2.9],[94.4,3.6],[37.3,3.8],[81.7,4.2],[76.3,4.3],[83.6,4.3],[92.8,4.5],[20.8,4.7],[59.3,5.8],[60.0,5.8],[85.4,6.7],[94.5,6.7],[56.3,6.9],[72.3,6.9],[79.1,7.0],[70.2,7.2],[53.3,7.4],[64.3,7.6],[67.7,7.6],[68.8,7.8],[77.7,7.8],[73.4,8.0],[93.0,8.0],[63.4,8.7],[83.4,9.4],[61.9,9.6],[76.8,9.8],[11.7,9.9],[65.5,10.9],[72.3,10.9],[79.4,11.2],[91.7,11.6],[16.9,12.7],[86.8,12.7],[27.1,13.0],[74.7,14.5],[78.7,14.7],[80.2,16.3],[83.2,19.6],[76.9,20.6],[77.8,20.6],[84.8,21.4],[43.8,22.6],[66.2,23.5],[71.7,23.7],[88.2,26.1],[76.9,28.6],[31.6,41.1],[74.1,69.9],[71.7,78.5],[28.0,78.6],[83.2,91.9],[64.1,93.5],[69.0,97.1]]},"gomez":{"success":[[53.6,4.3],[41.3,7.7],[38.1,7.9],[44.0,8.7],[9.3,8.8],[74.9,11.7],[76.9,13.7],[81.6,14.1],[78.6,14.8],[49.7,18.4],[87.0,21.2],[58.8,22.4],[62.0,22.6],[92.8,23.0],[77.6,23.5],[89.8,24.1],[23.7,24.2],[87.3,24.6],[84.2,25.0],[91.3,25.0],[63.5,25.3],[29.1,26.6],[77.1,27.0],[88.5,28.6],[93.1,28.6],[83.8,28.8],[91.3,30.8],[95.5,32.6],[70.8,34.0],[90.1,37.1],[71.0,41.3],[59.7,41.5],[64.0,42.7],[77.0,46.7],[66.0,50.2],[39.5,57.8],[75.7,59.2],[68.9,63.6],[83.7,65.6],[68.2,66.7],[59.3,73.4],[70.2,78.4],[22.5,80.2],[65.4,82.2],[33.5,84.6],[64.9,86.2],[39.2,89.7],[58.1,92.2],[88.9,92.8],[85.7,93.7]],"fail":[[40.6,3.6],[41.1,3.6],[69.5,4.0],[48.4,4.2],[81.5,4.2],[71.1,4.3],[92.8,4.5],[83.6,4.7],[31.2,4.9],[62.3,5.6],[45.9,5.8],[69.5,5.8],[34.4,6.0],[75.4,6.1],[43.3,6.3],[57.2,6.5],[78.3,6.5],[66.1,7.6],[93.8,7.6],[73.5,7.8],[95.8,7.8],[69.0,8.0],[82.4,8.0],[83.7,8.0],[36.7,8.7],[86.2,9.0],[13.5,9.4],[64.2,9.4],[87.7,9.4],[71.6,9.8],[91.0,9.8],[66.9,9.9],[56.5,10.1],[74.9,10.3],[89.1,10.7],[91.5,11.2],[92.2,11.2],[37.6,11.4],[95.1,11.6],[44.5,11.8],[57.5,11.8],[82.9,12.8],[96.5,13.0],[16.8,13.4],[87.8,13.4],[89.8,13.4],[90.8,16.3],[69.4,16.5],[10.5,17.2],[61.8,17.7],[70.6,18.1],[72.3,18.3],[78.3,18.6],[74.7,20.1],[89.4,21.9],[73.6,22.1],[85.6,23.0],[67.9,24.6],[35.8,26.1],[90.6,28.8],[71.3,29.0],[95.1,29.7],[61.9,30.1],[34.2,31.3],[89.6,31.5],[67.0,32.8],[73.4,35.0],[85.9,35.0],[72.1,36.6],[91.3,38.2],[73.0,46.0],[56.9,48.7],[69.7,50.0],[28.3,53.3],[75.1,54.7],[66.0,62.1],[62.1,63.6],[35.8,63.8],[62.1,65.6],[33.2,66.0],[88.5,66.1],[73.6,66.7],[76.2,68.3],[21.9,69.6],[86.8,69.9],[87.7,72.7],[87.1,74.3],[69.4,75.6],[61.2,76.3],[79.6,76.6],[70.1,77.4],[72.0,81.4],[41.1,81.7],[73.3,83.2],[70.8,83.5],[61.6,84.4],[93.1,84.6],[88.4,85.3],[83.2,86.1],[24.1,86.4],[18.8,86.8],[78.8,87.3],[93.0,87.7],[58.3,88.4],[89.1,89.0],[66.3,89.5],[92.8,90.8],[83.9,91.0],[49.7,95.7],[88.1,96.6]]}};
   var META = {
-    mosquera: { name: "Henry Mosquera", short: "Mosquera", ok: 82, fail: 56, rate: "59,4%", accent: "#38bdf8" },
-    gomez:    { name: "Andrés Gómez",   short: "Gómez",    ok: 50, fail: 110, rate: "31,2%", accent: "#a78bfa" }
+    mosquera: { name: "Henry Mosquera", short: "Mosquera", ok: 82, fail: 56, rate: "59,4%", accent: "#c4f64c" },
+    gomez:    { name: "Andrés Gómez",   short: "Gómez",    ok: 50, fail: 110, rate: "31,2%", accent: "#73caff" }
   };
 
   var state = { mode: "mosquera", layer: "all", sigma: 8 };
@@ -1573,7 +1631,7 @@ var DRIBBLES = {"mosquera":{"success":[[74.6,4.1],[82.2,5.8],[67.4,5.9],[20.6,6.
       drawMarkers(stage, player);
     });
     var labels = { 4: "Baixa", 6: "Suave", 8: "Média", 10: "Alta", 12: "Muito alta", 14: "Intensa" };
-    smoothOut.textContent = labels[state.sigma] || "Média";
+    smoothOut.textContent = (labels[state.sigma] || "Nível") + " · " + state.sigma;
     updateCounters();
   }
 
@@ -1588,7 +1646,7 @@ var DRIBBLES = {"mosquera":{"success":[[74.6,4.1],[82.2,5.8],[67.4,5.9],[20.6,6.
   function fmtPct(n) { return n.toFixed(1).replace(".", ",") + "%"; }
   function renderCorridors() {
     ["mosquera", "gomez"].forEach(function (player) {
-      var pts = getPoints(player, "all");
+      var pts = getPoints(player, state.layer);
       var total = pts.length;
       var counts = { superior: 0, central: 0, inferior: 0, final: 0 };
       pts.forEach(function (p) {
@@ -1614,8 +1672,8 @@ var DRIBBLES = {"mosquera":{"success":[[74.6,4.1],[82.2,5.8],[67.4,5.9],[20.6,6.
       var summary = document.querySelector('[data-corr-summary="' + player + '"]');
       if (summary) {
         summary.textContent = fmtPct(data.superior) + " dos pontos no corredor superior e " +
-          fmtPct(data.final) + " no terço final (" + total + " pontos: " +
-          DRIBBLES[player].success.length + " certos + " + DRIBBLES[player].fail.length + " errados).";
+          fmtPct(data.final) + " no terço final. Filtro ativo: " +
+          {all: "todos", success: "certos", fail: "errados"}[state.layer] + ".";
       }
     });
   }
@@ -1634,6 +1692,7 @@ var DRIBBLES = {"mosquera":{"success":[[74.6,4.1],[82.2,5.8],[67.4,5.9],[20.6,6.
   document.querySelectorAll(".seg-btn[data-layer]").forEach(function (btn) {
     btn.addEventListener("click", function () {
       state.layer = btn.getAttribute("data-layer");
+      renderCorridors();
       document.querySelectorAll(".seg-btn[data-layer]").forEach(function (b) {
         b.setAttribute("aria-pressed", String(b === btn));
       });
@@ -1687,7 +1746,19 @@ var DRIBBLES = {"mosquera":{"success":[[74.6,4.1],[82.2,5.8],[67.4,5.9],[20.6,6.
     }
     stage.addEventListener("pointermove", update);
     stage.addEventListener("pointerdown", update);
-    stage.addEventListener("pointerleave", function () { tip.classList.remove("is-visible"); });
+    stage.addEventListener("pointerleave", function (ev) {
+      if (ev.pointerType === "mouse") tip.classList.remove("is-visible");
+    });
+    var cursor = [50, 50];
+    stage.addEventListener("keydown", function (ev) {
+      if (ev.key === "Escape") return tip.classList.remove("is-visible");
+      var step = {ArrowLeft: [-10,0], ArrowRight: [10,0], ArrowDown: [0,10], ArrowUp: [0,-10]}[ev.key];
+      if (!step) return;
+      ev.preventDefault();
+      var rect = stage.getBoundingClientRect();
+      cursor = cursor.map(function (v,i) { return Math.min(100, Math.max(0,v + step[i])); });
+      update({clientX: rect.left + cursor[0]*rect.width/100, clientY: rect.top + cursor[1]*rect.height/100});
+    });
     stage.addEventListener("blur", function () { tip.classList.remove("is-visible"); });
   }
   function hydrateAllTooltips() {
@@ -1702,7 +1773,7 @@ var DRIBBLES = {"mosquera":{"success":[[74.6,4.1],[82.2,5.8],[67.4,5.9],[20.6,6.
 
   /* ---------- Tabs (ARIA tablist, keyboard, deep-link hash) ---------- */
   var TABS = ["densidade", "mano-a-mano", "fotmob", "perfis", "fontes"];
-  var TAB_ALIASES = { "mapa-original": "fontes", "fotmob-por90": "fotmob", "fontes-footer": "fontes" };
+  var TAB_ALIASES = { "zonas": "densidade", "videos": "densidade", "dribles": "densidade", "mapa-original": "fontes", "fotmob-por90": "fotmob", "fontes-footer": "fontes" };
   var tabButtons = Array.prototype.slice.call(document.querySelectorAll('.tab[role="tab"]'));
   var tabPanels = {};
   TABS.forEach(function (name) { tabPanels[name] = document.getElementById("panel-" + name); });
@@ -1770,7 +1841,8 @@ var DRIBBLES = {"mosquera":{"success":[[74.6,4.1],[82.2,5.8],[67.4,5.9],[20.6,6.
     }
     if (opts.scroll) {
       var activePanel = tabPanels[name];
-      if (activePanel) positionBelowSticky(activePanel);
+      var target = document.getElementById(window.location.hash.slice(1));
+      if (activePanel) positionBelowSticky(activePanel.contains(target) || window.location.hash === "#fontes-footer" ? target : activePanel);
     }
     if (name === "densidade" && typeof renderAll === "function") renderAll();
   }
@@ -1793,7 +1865,7 @@ var DRIBBLES = {"mosquera":{"success":[[74.6,4.1],[82.2,5.8],[67.4,5.9],[20.6,6.
     });
   });
   window.addEventListener("hashchange", function () {
-    activateTab(tabFromHash(), { scroll: true });
+    if (location.hash !== "#conteudo") activateTab(tabFromHash(), { scroll: true, reveal: true });
   });
 
   /* ---------- Init ---------- */
@@ -1815,5 +1887,8 @@ var DRIBBLES = {"mosquera":{"success":[[74.6,4.1],[82.2,5.8],[67.4,5.9],[20.6,6.
 })();
 </script>
 
+<script src="assets/stats.js"></script>
+<script src="assets/replay.js"></script>
+<script src="assets/zones.js"></script>
 </body>
 </html>

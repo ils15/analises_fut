@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Análise comparativa entre Henry Mosquera e Andrés Gómez com dados do DataFut via SuperVasco — Brasileirão Série A 2026.">
-<meta name="theme-color" content="#070d1c">
+<meta name="theme-color" content="#101112">
 <link rel="icon" href="data:,">
 <title>Mosquera x Gómez: a contratação do Vasco em dados</title>
 <style>
@@ -354,7 +354,7 @@
     transform-origin: left center;
   }
   .fill-bar--m { background: linear-gradient(90deg, var(--blue), var(--blue-bright)); }
-  .fill-bar--g { background: linear-gradient(90deg, var(--violet), #c4b5fd); }
+  .fill-bar--g { background: var(--violet); }
   .rank-pos {
     font-variant-numeric: tabular-nums;
     font-weight: 800; font-size: .9rem; text-align: right;
@@ -673,6 +673,7 @@
     color: var(--text-dim); margin-right: .1rem;
   }
 </style>
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
 
@@ -682,18 +683,12 @@
   <header class="site-header">
     <div class="wrap site-header__inner">
       <a class="brand" href="index.html" aria-label="Análises Brasileirão 2026 — página inicial">
-        <span class="brand__mark" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="9"></circle>
-            <path d="M12 7.2l4.3 3.1-1.6 5H9.3l-1.6-5L12 7.2z"></path>
-            <path d="M12 3.2v4M4.4 9.7l3.3.6M19.6 9.7l-3.3.6M6.9 18.1l2.4-2.8M17.1 18.1l-2.4-2.8M12 20.8v-5.5"></path>
-          </svg>
-        </span>
+        <svg class="league-mark" aria-hidden="true" viewBox="0 0 36 36" fill="currentColor"><path d="M1 31 8 14h7L8 31zm10 0L21 6h7L18 31zm10 0 7-17h7l-7 17z"/></svg>
         <span class="brand__text"><strong>Análises</strong><small>Brasileirão 2026</small></span>
       </a>
       <nav class="main-nav" aria-label="Navegação principal">
         <a href="index.html" class="nav-pill" aria-current="page">Visão geral</a>
-        <a href="mapas.html" class="nav-pill">Mapas &amp; densidade</a>
+        <a href="mapas.html" class="nav-pill">Mapas</a>
         <a href="comparacao.html" class="nav-pill">Comparação</a>
         <a href="indice.html" class="nav-pill">Índice</a>
       </nav>
@@ -701,33 +696,64 @@
   </header>
 </div>
 
-<header class="hero">
+<header class="cover">
   <div class="wrap">
-    <span class="pill pill--data">DataFut · Brasileirão Série A 2026</span>
-    <h1>Mosquera <span class="vs">x</span> <span class="accent">Gómez</span>: a contratação do Vasco em dados</h1>
-    <p class="subtitle">
-      O Vasco acertou a contratação do ponta colombiano <strong>Henry Mosquera</strong>, de 25 anos,
-      vindo do Red Bull Bragantino. O <strong>DataFut</strong> comparou seu perfil com o de
-      <strong>Andrés Gómez</strong>, atacante do Vasco, para responder: a contratação faz sentido?
-    </p>
-    <div class="hero-tags">
-      <span class="pill">Análise per 90 min</span>
-      <span class="pill">Brasileirão 2026</span>
-      <span class="pill">Dribles certos · errados</span>
-      <span class="pill">FotMob + DataFut</span>
+    <div class="intro">
+      <p class="kicker">Brasileirão Série A &nbsp; / &nbsp; 2026</p>
+      <h1>Mosquera <span>x</span> Gómez</h1>
+      <p>O que Henry Mosquera acrescenta ao ataque do Vasco? Compare o novo reforço com Andrés Gómez nos dribles, na criação de chances e nas finalizações.</p>
+      <a class="explore" href="comparacao.html">Ver comparação completa <span aria-hidden="true">↗</span></a>
+      <a class="watch-link" href="mapas.html#tatica">▶ Lances em 2D</a>
     </div>
-    <nav class="quick-links" aria-label="Atalhos para as páginas da análise">
-      <span class="quick-links__label">Ir direto ao painel:</span>
-      <a class="quick-link" href="mapas.html#densidade">Densidade de drible</a>
-      <a class="quick-link" href="mapas.html#mano-a-mano">Mano a mano</a>
-      <a class="quick-link" href="mapas.html#fotmob">FotMob</a>
-      <a class="quick-link" href="comparacao.html">Comparação per90</a>
-      <a class="quick-link" href="indice.html">Índice de decisividade</a>
-    </nav>
+    <div class="photos">
+      <img src="assets/mosquera.jpg" alt="Henry Mosquera pelo RB Bragantino">
+      <img src="assets/gomez.jpg" alt="Andrés Gómez pelo Vasco">
+    </div>
   </div>
 </header>
 
 <main id="conteudo">
+  <section class="wrap dashboard" aria-label="Estatísticas do Brasileirão" id="painel" hidden>
+    <article>
+      <div class="chart-heading">
+        <h2>Desempenho</h2>
+        <div class="switch" role="group" aria-label="Unidade das estatísticas">
+          <button aria-pressed="true" value="90">Por 90 min</button>
+          <button aria-pressed="false" value="total">Totais</button>
+        </div>
+      </div>
+      <div class="key"><span>Henry Mosquera</span><span>Andrés Gómez</span></div>
+      <div id="bars" aria-live="polite"></div>
+      <p class="credit">FotMob · Cada linha compara os dois jogadores na mesma escala.</p>
+    </article>
+    <article>
+      <div class="chart-heading">
+        <h2>Finalizações</h2>
+        <select id="shooter" aria-label="Filtrar finalizações por jogador">
+          <option value="all">Ambos</option>
+          <option value="0">Mosquera</option>
+          <option value="1">Gómez</option>
+        </select>
+      </div>
+      <div class="key"><span id="shots-count"></span><span id="goals-count"></span></div>
+      <svg id="field" viewBox="0 0 680 410" role="group" aria-label="Mapa de chutes. Use as setas para percorrer as finalizações." tabindex="0">
+        <g fill="none" stroke="#789785" stroke-width="2">
+          <path d="M0 20H680M140 20V185H540V20M248 20V75H432V20M303 20V4H377V20M267 185A91.5 91.5 0 0 0 413 185"/>
+          <circle cx="340" cy="130" r="3" fill="#789785"/>
+        </g>
+        <g id="dots"></g>
+        <circle id="selection" r="17"/>
+      </svg>
+      <div class="shot-info">
+        <button id="previous" aria-label="Finalização anterior">←</button>
+        <output id="shot-detail"></output>
+        <button id="next" aria-label="Próxima finalização">→</button>
+      </div>
+      <p class="credit">FotMob · Anel branco indica gol. Selecione um chute para ver o valor de gols esperados (xG).</p>
+    </article>
+  </section>
+  <script src="assets/stats.js"></script>
+  <script src="assets/dashboard.js"></script>
 
   <!-- ================= JOGADORES ================= -->
   <section class="section" id="jogadores" aria-labelledby="titulo-jogadores">
@@ -811,7 +837,7 @@
         </article>
       </div>
 
-      <a class="cta-map" href="mapas.html#densidade" aria-label="Abrir a aba de densidade de drible no painel de mapas">
+      <a class="cta-map" href="mapas.html#dribles" aria-label="Abrir a aba de densidade de drible no painel de mapas">
         <div>
           <span class="eyebrow">Explore visualmente</span>
           <strong>Mapas &amp; densidade de drible</strong>
@@ -847,7 +873,7 @@
       <div class="highlight">
         <div class="highlight-head">
           <span class="kicker">O destaque da análise</span>
-          <h2 id="titulo-dribles">A taxa de acerto no drible</h2>
+          <h2 id="titulo-dribles">Acerto no drible segundo o DataFut</h2>
           <p>É aqui que a diferença entre os dois é mais evidente — e onde o DataFut sustenta o veredito.</p>
         </div>
 
@@ -902,7 +928,7 @@
       <div class="highlight">
         <div class="highlight-head">
           <span class="kicker">Outra fonte · Brasileirão 2026</span>
-          <h2 id="titulo-fotmob-resumo">FotMob confirma a leitura</h2>
+          <h2 id="titulo-fotmob-resumo">Dribles segundo o FotMob</h2>
           <p>
             Em chances criadas eles empatam (44); Gómez finaliza muito mais (98 vs 47) e pisa mais na área
             (189 vs 83 toques), mas Mosquera é mais eficiente no drible (66,4% vs 40,5%), no duelo
@@ -1061,8 +1087,9 @@
       SuperVasco (16/12/2026 e 30/09/2026); <strong>FotMob</strong> — Brasileirão Série A 2026
       (acesso em 17/12/2026).
     </p>
+    <p>Fotos de <a href="https://www.flashscore.com.br/jogador/mosquera-henery/zNnUJWGk/">Henry Mosquera (Flashscore)</a> e <a href="https://odia.ig.com.br/esporte/vasco/2025/10/7154070-imprensa-colombiana-destaca-momento-de-andres-gomez-no-vasco-voando.html">Andrés Gómez (O Dia)</a>.</p>
     <div class="footer-links">
-      <a href="mapas.html#densidade">Mapas &amp; densidade de drible →</a>
+      <a href="mapas.html#dribles">Mapas &amp; densidade de drible →</a>
       <a href="comparacao.html">Comparação per90</a>
       <a href="indice.html">Índice de decisividade</a>
       <a href="mapas.html#mano-a-mano">Mano a mano</a>
