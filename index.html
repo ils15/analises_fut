@@ -19,14 +19,15 @@
     --text:          #eef3ff;
     --text-muted:    #a7b4cf;
     --text-dim:      #7d8bab;
-    --blue:          #3b82f6;
-    --blue-bright:   #69a6ff;
-    --blue-soft:     rgba(59, 130, 246, 0.16);
+    --blue:          #38bdf8;
+    --blue-bright:   #7dd3fc;
+    --blue-soft:     rgba(56, 189, 248, 0.14);
     --violet:        #a78bfa;
-    --violet-soft:   rgba(167, 139, 250, 0.16);
-    --red:           #ef4444;
-    --red-soft:      rgba(239, 68, 68, 0.14);
+    --violet-soft:   rgba(167, 139, 250, 0.14);
+    --red:           #fb7185;
+    --red-soft:      rgba(251, 113, 133, 0.14);
     --green:         #34d399;
+    --amber:         #fbbf24;
     --radius:        18px;
     --radius-sm:     12px;
     --shadow:        0 18px 45px rgba(0, 0, 0, 0.35);
@@ -47,7 +48,7 @@
     font-family: var(--font);
     color: var(--text);
     background:
-      radial-gradient(1100px 620px at 12% -8%, rgba(59, 130, 246, 0.18), transparent 62%),
+      radial-gradient(1100px 620px at 12% -8%, rgba(56, 189, 248, 0.16), transparent 62%),
       radial-gradient(900px 560px at 92% 4%, rgba(167, 139, 250, 0.13), transparent 60%),
       linear-gradient(180deg, var(--bg-2) 0%, var(--bg) 55%);
     line-height: 1.55;
@@ -112,9 +113,9 @@
     background: var(--surface);
     color: var(--text-muted);
   }
-  .pill--data { color: var(--blue-bright); border-color: rgba(59, 130, 246, .35); background: var(--blue-soft); }
+  .pill--data { color: var(--blue-bright); border-color: rgba(56, 189, 248, .35); background: var(--blue-soft); }
   .pill--link { color: var(--text-muted); text-decoration: none; transition: color .2s ease, border-color .2s ease, background .2s ease; }
-  .pill--link:hover, .pill--link:focus-visible { color: var(--text); border-color: rgba(59, 130, 246, .45); background: var(--blue-soft); }
+  .pill--link:hover, .pill--link:focus-visible { color: var(--text); border-color: rgba(56, 189, 248, .45); background: var(--blue-soft); }
 
   /* ============================================================
      Hero
@@ -130,7 +131,7 @@
     position: absolute;
     inset: auto 0 0 0;
     height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(59,130,246,.65), rgba(167,139,250,.55), transparent);
+    background: linear-gradient(90deg, transparent, rgba(56,189,248,.65), rgba(167,139,250,.55), transparent);
   }
   .hero .wrap { position: relative; z-index: 1; }
 
@@ -240,9 +241,9 @@
      ============================================================ */
   .highlight {
     border-radius: var(--radius);
-    border: 1px solid rgba(59, 130, 246, .28);
+    border: 1px solid rgba(56, 189, 248, .28);
     background:
-      radial-gradient(700px 300px at 50% -20%, rgba(59,130,246,.14), transparent 70%),
+      radial-gradient(700px 300px at 50% -20%, rgba(56,189,248,.14), transparent 70%),
       var(--surface);
     box-shadow: var(--shadow);
     backdrop-filter: blur(14px);
@@ -255,7 +256,7 @@
     display: inline-block;
     font-size: .72rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase;
     color: var(--blue-bright);
-    border: 1px solid rgba(59,130,246,.4);
+    border: 1px solid rgba(56,189,248,.4);
     background: var(--blue-soft);
     padding: .35rem .8rem; border-radius: 999px;
   }
@@ -296,7 +297,7 @@
     padding: 1rem 1.2rem;
     border-radius: var(--radius-sm);
     background: linear-gradient(100deg, var(--blue-soft), var(--violet-soft));
-    border: 1px solid rgba(59,130,246,.3);
+    border: 1px solid rgba(56,189,248,.3);
   }
   .delta strong { display: block; font-size: clamp(1.25rem, 3.5vw, 1.7rem); font-weight: 800; color: var(--text); }
   .delta span { color: var(--text-muted); font-size: .88rem; }
@@ -473,9 +474,105 @@
   }
 
   :focus-visible { outline: 3px solid var(--blue-bright); outline-offset: 3px; border-radius: 4px; }
+
+  /* ============================================================
+     Sticky shared header & navigation
+     ============================================================ */
+  .skip-link {
+    position: absolute; left: -9999px; top: 0; z-index: 200;
+    padding: .7rem 1rem; border-radius: 0 0 var(--radius-sm) 0;
+    background: var(--blue); color: #04101f; font-weight: 800; text-decoration: none;
+  }
+  .skip-link:focus { left: 0; }
+  section[id], footer[id] { scroll-margin-top: 110px; }
+  .site-header {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(7, 13, 28, 0.88);
+    border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  }
+  .site-header__inner {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: .55rem 1rem; padding-block: .65rem;
+  }
+  .brand { display: inline-flex; align-items: center; gap: .6rem; color: var(--text); text-decoration: none; flex: none; }
+  .brand__mark {
+    display: grid; place-items: center; width: 36px; height: 36px; border-radius: 11px;
+    background: linear-gradient(135deg, var(--blue-soft), var(--violet-soft));
+    border: 1px solid rgba(56, 189, 248, .4); font-size: 1.05rem;
+  }
+  .brand__text { display: grid; line-height: 1.1; }
+  .brand__text strong { font-size: .95rem; font-weight: 800; letter-spacing: -.01em; }
+  .brand__text small { font-size: .7rem; color: var(--text-dim); font-weight: 600; letter-spacing: .04em; }
+  .main-nav { display: flex; align-items: center; gap: .4rem; overflow-x: auto; max-width: 100%; padding-bottom: 2px; scrollbar-width: none; }
+  .main-nav::-webkit-scrollbar { display: none; }
+  .nav-pill {
+    display: inline-flex; align-items: center; gap: .35rem; white-space: nowrap;
+    padding: .46rem .82rem; border-radius: 999px; text-decoration: none;
+    font-size: .82rem; font-weight: 700; color: var(--text-muted);
+    border: 1px solid var(--border); background: var(--surface-2);
+    transition: color .2s ease, border-color .2s ease, background .2s ease;
+  }
+  .nav-pill:hover { color: var(--text); border-color: rgba(56, 189, 248, .45); }
+  .nav-pill[aria-current="page"] {
+    color: #04101f; background: linear-gradient(100deg, var(--blue), #7dd3fc);
+    border-color: transparent; box-shadow: 0 4px 14px rgba(56, 189, 248, .25);
+  }
+
+  /* ============================================================
+     CTA card + enriched player profile bits
+     ============================================================ */
+  .cta-map {
+    display: flex; align-items: center; justify-content: space-between; gap: 1.2rem;
+    margin-top: 1.4rem; padding: 1.25rem 1.4rem; border-radius: var(--radius);
+    text-decoration: none; color: var(--text);
+    border: 1px solid rgba(56, 189, 248, .35);
+    background:
+      radial-gradient(500px 200px at 100% 50%, rgba(167, 139, 250, .16), transparent 70%),
+      linear-gradient(120deg, rgba(56, 189, 248, .12), rgba(167, 139, 250, .08));
+    box-shadow: var(--shadow);
+    transition: transform .2s ease, border-color .2s ease;
+  }
+  .cta-map:hover { transform: translateY(-2px); border-color: rgba(56, 189, 248, .65); }
+  .cta-map .eyebrow { margin-bottom: .45rem; }
+  .cta-map strong { display: block; font-size: clamp(1.05rem, 2.6vw, 1.35rem); font-weight: 800; letter-spacing: -.01em; }
+  .cta-map span.cta-sub { display: block; color: var(--text-muted); font-size: .88rem; margin-top: .25rem; }
+  .cta-map__arrow {
+    flex: none; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center;
+    background: linear-gradient(120deg, var(--blue), var(--violet)); color: #04101f;
+    font-size: 1.35rem; font-weight: 800;
+  }
+  .pc-chips { display: flex; flex-wrap: wrap; gap: .38rem; margin-top: .85rem; }
+  .pc-chips span {
+    display: inline-flex; align-items: center; gap: .25rem;
+    padding: .22rem .55rem; border-radius: 999px; font-size: .69rem; font-weight: 700;
+    color: var(--text-muted); background: rgba(255, 255, 255, .04); border: 1px solid var(--border);
+  }
+  .pc-chips span b { color: var(--pc); }
+  .pc-career { margin-top: .9rem; display: grid; gap: .35rem; font-size: .8rem; color: var(--text-muted); }
+  .pc-career li { display: grid; grid-template-columns: 12px 1fr; gap: .5rem; }
+  .pc-career li::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--pc); margin-top: .4rem; }
+  .pc-career strong { color: var(--text); font-weight: 600; }
+  .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem .9rem; margin-top: .6rem; }
 </style>
 </head>
 <body>
+
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="index.html" aria-label="Análises Brasileirão 2026 — página inicial">
+      <span class="brand__mark" aria-hidden="true">⚽</span>
+      <span class="brand__text"><strong>Análises</strong><small>Brasileirão 2026</small></span>
+    </a>
+    <nav class="main-nav" aria-label="Navegação principal">
+      <a href="index.html" class="nav-pill" aria-current="page">Visão geral</a>
+      <a href="mapas.html" class="nav-pill">Mapas &amp; densidade</a>
+      <a href="#fontes" class="nav-pill">Fontes</a>
+    </nav>
+  </div>
+</header>
 
 <header class="hero">
   <div class="wrap">
@@ -489,13 +586,13 @@
     <div class="hero-tags">
       <span class="pill">📊 Análise per 90 min</span>
       <span class="pill">⚽ Brasileirão 2026</span>
-      <span class="pill">🔵 Dribles certos · 🔴 errados</span>
-      <a class="pill pill--link" href="mapas.html" aria-label="Ver mapas de calor e caminhos de atuação">🗺️ Mapas &amp; caminhos →</a>
+      <span class="pill">🔵 Dribles certos · 🌹 errados</span>
+      <span class="pill">📊 FotMob + DataFut</span>
     </div>
   </div>
 </header>
 
-<main>
+<main id="conteudo">
 
   <!-- ================= JOGADORES ================= -->
   <section class="section" id="jogadores" aria-labelledby="titulo-jogadores">
@@ -512,40 +609,81 @@
           <div class="pc-head">
             <div>
               <div class="pc-name" id="nome-mosquera">Henry Mosquera</div>
-              <div class="pc-role">PONTA · COLOMBIANO</div>
+              <div class="pc-role">PONTA-ESQUERDA (LW/LM) · COLOMBIANO · DESTRO</div>
             </div>
             <div class="pc-badge" aria-hidden="true">HM</div>
           </div>
           <div class="pc-meta">
-            <div><span class="pc-label">Clube atual</span><span class="pc-value">Vasco da Gama</span></div>
-            <div><span class="pc-label">Idade</span><span class="pc-value">25 anos</span></div>
-            <div><span class="pc-label">Origem</span><span class="pc-value">Red Bull Bragantino</span></div>
-            <div><span class="pc-label">Situação</span><span class="pc-value">Novo contratado</span></div>
+            <div><span class="pc-label">Clube / contrato</span><span class="pc-value">RB Bragantino · até 31/12/2027</span></div>
+            <div><span class="pc-label">Idade / nascimento</span><span class="pc-value">25 anos · 14/11/2001</span></div>
+            <div><span class="pc-label">Altura / pé</span><span class="pc-value">175 cm · destro</span></div>
+            <div><span class="pc-label">Valor de mercado</span><span class="pc-value">€3m · pico €5,1m (01/03/2026)</span></div>
+            <div><span class="pc-label">Série A 2026 (FotMob)</span><span class="pc-value">28 jogos · 16 titular · 1.586 min</span></div>
+            <div><span class="pc-label">Produção / nota</span><span class="pc-value">2 gols · 5 assist. · nota 7,13</span></div>
           </div>
           <p class="pc-note">
-            <strong>1°</strong> em dribles certos, dribles tentados e conduções para a área por 90 min.
+            <strong>Perfil de impacto em rotação:</strong> 12 entradas como reserva em 28 jogos, com
+            5,39 dribles certos/90 e 2,50 chances criadas/90. É o <strong>1°</strong> em dribles certos,
+            dribles tentados e conduções para a área por 90 min no DataFut.
           </p>
+          <div class="pc-chips" aria-label="Pontos fortes de Mosquera">
+            <span><b>Drible</b> 66,4%</span>
+            <span><b>Duelos</b> 53,1%</span>
+            <span><b>Cruzamentos</b> 30,8%</span>
+            <span><b>Chances criadas</b> 2,50/90</span>
+          </div>
+          <ul class="pc-career" aria-label="Carreira de Mosquera">
+            <li><span><strong>RB Bragantino</strong> (mar/2023–atual): 151 jogos, 8 gols</span></li>
+            <li><span><strong>Envigado</strong> (dez/2021–mar/2023): 52 jogos, 5 gols</span></li>
+            <li><span><strong>Seleção da Colômbia</strong>: 2 jogos</span></li>
+          </ul>
         </article>
 
         <article class="player-card player-card--gomez" aria-labelledby="nome-gomez">
           <div class="pc-head">
             <div>
               <div class="pc-name" id="nome-gomez">Andrés Gómez</div>
-              <div class="pc-role">ATACANTE</div>
+              <div class="pc-role">PONTA (LW/RW/AM) · COLOMBIANO · DESTRO</div>
             </div>
             <div class="pc-badge" aria-hidden="true">AG</div>
           </div>
           <div class="pc-meta">
-            <div><span class="pc-label">Clube</span><span class="pc-value">Vasco da Gama</span></div>
-            <div><span class="pc-label">Minutagem</span><span class="pc-value">2.593 min</span></div>
-            <div><span class="pc-label">Gols</span><span class="pc-value">5 gols</span></div>
-            <div><span class="pc-label">Titularidades</span><span class="pc-value">30 de 32 jogos</span></div>
+            <div><span class="pc-label">Clube</span><span class="pc-value">Vasco da Gama (jan/2026–atual) · 53 jogos, 8 gols</span></div>
+            <div><span class="pc-label">Idade / nascimento</span><span class="pc-value">24 anos · 11/09/2002</span></div>
+            <div><span class="pc-label">Altura / pé</span><span class="pc-value">destro · atua pelos dois lados e por dentro</span></div>
+            <div><span class="pc-label">Série A 2026 (FotMob)</span><span class="pc-value">32 jogos · 30 titular · 2.593 min</span></div>
+            <div><span class="pc-label">Produção / nota</span><span class="pc-value">5 gols · 4 assist. (5 DataFut) · nota 7,12</span></div>
+            <div><span class="pc-label">Vasco</span><span class="pc-value">antes por empréstimo ago/2025–jan/2026</span></div>
           </div>
           <p class="pc-note">
-            <strong>4°</strong> em finalizações por 90 min — o melhor dos dois nesse fundamento.
+            <strong>Volume e presença de área:</strong> finaliza mais (3,40/90), pisa mais na área
+            (189 toques; 6,56/90) e participa mais da defesa (52 desarmes). Rodou entre ponta-esquerda,
+            direita e meia — é o <strong>4°</strong> em finalizações por 90 min no DataFut.
           </p>
+          <div class="pc-chips" aria-label="Pontos fortes de Gómez">
+            <span><b>Finalizações</b> 3,40/90</span>
+            <span><b>Toques na área</b> 189</span>
+            <span><b>xGOT</b> 7,30</span>
+            <span><b>Desarmes</b> 52</span>
+          </div>
+          <ul class="pc-career" aria-label="Carreira de Gómez">
+            <li><span><strong>Vasco da Gama</strong> (jan/2026–atual): 53 jogos, 8 gols</span></li>
+            <li><span><strong>Rennes</strong>: 19 jogos, 3 gols</span></li>
+            <li><span><strong>Real Salt Lake</strong>: 65 jogos, 15 gols</span></li>
+            <li><span><strong>Millonarios</strong>: 58 jogos, 12 gols</span></li>
+            <li><span><strong>Seleção da Colômbia</strong> (dez/2023–nov/2026): 11 jogos, 2 gols</span></li>
+          </ul>
         </article>
       </div>
+
+      <a class="cta-map" href="mapas.html" aria-label="Abrir página de mapas de densidade de drible">
+        <div>
+          <span class="eyebrow">Explore visualmente</span>
+          <strong>Mapas &amp; densidade de drible</strong>
+          <span class="cta-sub">Campos interativos com heatmap, filtros por certo/errado, comparativo lado a lado, mano a mano e estatísticas completas do FotMob.</span>
+        </div>
+        <span class="cta-map__arrow" aria-hidden="true">→</span>
+      </a>
     </div>
   </section>
 
@@ -600,6 +738,30 @@
           <span><i class="swatch swatch--ok" aria-hidden="true"></i> Dribles Certos</span>
           <span><i class="swatch swatch--err" aria-hidden="true"></i> Dribles Errados</span>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FOTMOB RESUMO ================= -->
+  <section class="section" id="fotmob-resumo" aria-labelledby="titulo-fotmob-resumo">
+    <div class="wrap">
+      <div class="highlight">
+        <div class="highlight-head">
+          <span class="kicker">Outra fonte · Brasileirão 2026</span>
+          <h2 id="titulo-fotmob-resumo">FotMob confirma a leitura</h2>
+          <p>
+            Em chances criadas eles empatam (44); Gómez finaliza muito mais (98 vs 47) e pisa mais na área
+            (189 vs 83 toques), mas Mosquera é mais eficiente no drible (66,4% vs 40,5%), no duelo
+            (53,1% vs 39,8%) e no cruzamento (30,8% vs 14,5%).
+          </p>
+        </div>
+        <div class="delta">
+          <strong>Mosquera: 95 dribles certos · 66,4% de acerto</strong>
+          <span>Gómez: 66 dribles certos · 40,5% — números do FotMob, que diferem do DataFut em contagem, mas apontam a mesma direção.</span>
+        </div>
+        <p style="text-align:center;margin-top:1.2rem">
+          <a class="pill pill--link" href="mapas.html#fotmob">Ver tabela completa do FotMob (totais e por90) →</a>
+        </p>
       </div>
     </div>
   </section>
@@ -738,9 +900,18 @@
 
 </main>
 
-<footer>
+<footer id="fontes">
   <div class="wrap">
-    Dados: <strong>DataFut via SuperVasco</strong> | Brasileirão Série A 2026
+    <p>
+      Fontes: <strong>DataFut / @DataFutebol</strong> via <strong>WhoScored-Opta</strong> —
+      SuperVasco (16/12/2026 e 30/09/2026); <strong>FotMob</strong> — Brasileirão Série A 2026
+      (acesso em 17/12/2026).
+    </p>
+    <div class="footer-links">
+      <a href="mapas.html">Mapas &amp; densidade de drible →</a>
+      <a href="mapas.html#perfis">Perfis completos</a>
+      <a href="mapas.html#fontes">Fontes detalhadas</a>
+    </div>
   </div>
 </footer>
 
